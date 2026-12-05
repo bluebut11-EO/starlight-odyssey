@@ -12,9 +12,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Lexend:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* fonts are bundled in www/fonts so the app works offline (Latin only; Korean falls back to the system font) */
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/orbitron-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/orbitron-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/exo-2-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/exo-2-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/exo-2-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lexend-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/lexend-latin-600-normal.woff2) format('woff2')}
+</style>
 <style>
 :root{
   --bg:#060A1A; --panel:#0E1530; --panel2:#152048; --line:#2A3A70; --ink:#EAF2FF; --muted:#9FB3D9; --cyan:#5CE1FF; --orange:#FF9E40; --gold:#FFC93A; --good:#5CE1A0; --bad:#FF5A6E; --violet:#B39DFF;
@@ -35,7 +43,7 @@ button{font-family:inherit; color:inherit; cursor:pointer; border:none; backgrou
 .btn.violet{background:linear-gradient(180deg,#D4C6FF,#8E72F0)}
 .btn.small{min-height:40px; font-size:15px; padding:0 14px; border-radius:11px}
 .btn[disabled]{filter:grayscale(1) brightness(.6); pointer-events:none}
-.hdr{font-family:Orbitron, sans-serif; font-weight:900; letter-spacing:1.5px}
+.hdr{font-family:Orbitron, system-ui, sans-serif; font-weight:900; letter-spacing:1.5px}
 svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
 
 /* top HUD on the galaxy map */
@@ -64,14 +72,14 @@ svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2
 /* overlays */
 .ov{position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(3,6,16,.72); backdrop-filter:blur(2px)}
 .card{width:100%; max-width:512px; max-height:932px; overflow:auto; background:linear-gradient(180deg,var(--panel2),var(--panel)); border-radius:22px; box-shadow:0 0 0 1.5px var(--line) inset, 0 20px 60px rgba(0,0,0,.5); padding:20px}
-.card h2{margin:0 0 6px; font-family:Orbitron, sans-serif; font-size:24px; letter-spacing:1px}
+.card h2{margin:0 0 6px; font-family:Orbitron, system-ui, sans-serif; font-size:24px; letter-spacing:1px}
 .card .sub{color:var(--muted); font-size:15px; margin-bottom:12px; line-height:1.4}
 .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
 .right{margin-left:auto}
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .box{background:rgba(255,255,255,.04); border-radius:14px; box-shadow:0 0 0 1px var(--line) inset; padding:12px}
 .box .k{font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.5px; text-transform:uppercase}
-.box .v{font-family:Orbitron, sans-serif; font-size:22px; margin-top:4px}
+.box .v{font-family:Orbitron, system-ui, sans-serif; font-size:22px; margin-top:4px}
 .bar{height:10px; border-radius:5px; background:#1A2244; overflow:hidden}
 .bar i{display:block; height:100%}
 .chip{display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 10px; border-radius:8px; font-size:12px; font-weight:800; letter-spacing:.5px; color:#04101E}
@@ -79,8 +87,8 @@ svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2
 /* dialogue */
 #dlg{position:absolute; left:10px; right:10px; bottom:12px; z-index:30; display:flex; gap:12px; padding:14px; min-height:170px; border-radius:20px; background:linear-gradient(180deg,rgba(21,32,72,.97),rgba(14,21,48,.97)); box-shadow:0 0 0 1.5px var(--line) inset, 0 10px 40px rgba(0,0,0,.5); cursor:pointer}
 #dlgFace{width:110px; height:110px; flex:none; border-radius:16px; background:radial-gradient(circle at 50% 40%, #233466, #0B1230); box-shadow:0 0 0 1.5px var(--line) inset}
-#dlgName{font-family:Orbitron, sans-serif; font-size:14px; letter-spacing:1px; margin-bottom:6px}
-#dlgText{font-family:Lexend, sans-serif; font-size:19px; line-height:1.45; min-height:80px}
+#dlgName{font-family:Orbitron, system-ui, sans-serif; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+#dlgText{font-family:Lexend, system-ui, sans-serif; font-size:19px; line-height:1.45; min-height:80px}
 #dlgNext{position:absolute; right:16px; bottom:10px; font-size:12px; color:var(--muted); animation:bob 1s infinite}
 #dlgSkip{position:absolute; right:12px; top:-44px; pointer-events:auto}
 @keyframes bob{50%{transform:translateY(-3px)}}
@@ -95,22 +103,22 @@ svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2
 .qDiff i{width:9px; height:9px; border-radius:2px; background:#2A3A70; transform:rotate(45deg)}
 .qDiff i.on{background:var(--gold)}
 #qWho{font-size:14px; font-weight:700; color:var(--cyan); margin-bottom:6px}
-#qText{font-family:Lexend, sans-serif; font-size:21px; line-height:1.45; white-space:pre-line; margin:2px 0 14px; display:flex; gap:10px; align-items:flex-start}
+#qText{font-family:Lexend, system-ui, sans-serif; font-size:21px; line-height:1.45; white-space:pre-line; margin:2px 0 14px; display:flex; gap:10px; align-items:flex-start}
 #qText span{flex:1}
 #qChoices{display:grid; gap:10px}
-.choice{display:flex; align-items:center; gap:12px; text-align:left; min-height:56px; padding:10px 14px; border-radius:14px; background:rgba(255,255,255,.05); box-shadow:0 0 0 1.5px var(--line) inset; font-family:Lexend, sans-serif; font-size:18px; line-height:1.3; transition:background .12s}
+.choice{display:flex; align-items:center; gap:12px; text-align:left; min-height:56px; padding:10px 14px; border-radius:14px; background:rgba(255,255,255,.05); box-shadow:0 0 0 1.5px var(--line) inset; font-family:Lexend, system-ui, sans-serif; font-size:18px; line-height:1.3; transition:background .12s}
 .choice:hover{background:rgba(92,225,255,.08)}
-.choice .key{flex:none; width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-family:Orbitron, sans-serif; font-size:13px; background:#1A2244; color:var(--cyan)}
+.choice .key{flex:none; width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-family:Orbitron, system-ui, sans-serif; font-size:13px; background:#1A2244; color:var(--cyan)}
 .choice.ok{background:rgba(92,225,160,.18); box-shadow:0 0 0 2px var(--good) inset}
 .choice.ok .key{background:var(--good); color:#04101E}
 .choice.no{background:rgba(255,90,110,.14); box-shadow:0 0 0 2px var(--bad) inset; opacity:.85}
 .choice.gone{opacity:.25; pointer-events:none; text-decoration:line-through}
 .choice[disabled]{pointer-events:none}
-#qFeed{margin-top:12px; border-radius:14px; padding:12px 14px; font-family:Lexend, sans-serif; font-size:16px; line-height:1.5}
+#qFeed{margin-top:12px; border-radius:14px; padding:12px 14px; font-family:Lexend, system-ui, sans-serif; font-size:16px; line-height:1.5}
 #qFeed.good{background:rgba(92,225,160,.12); box-shadow:0 0 0 1.5px rgba(92,225,160,.5) inset}
 #qFeed.bad{background:rgba(255,90,110,.1); box-shadow:0 0 0 1.5px rgba(255,90,110,.45) inset}
-#qFeed b{font-family:'Exo 2', sans-serif; font-size:18px}
-#qFeed .rw{margin-top:8px; font-family:'Exo 2', sans-serif; font-weight:800; color:var(--gold); font-size:14px}
+#qFeed b{font-family:'Exo 2', system-ui, sans-serif; font-size:18px}
+#qFeed .rw{margin-top:8px; font-family:'Exo 2', system-ui, sans-serif; font-weight:800; color:var(--gold); font-size:14px}
 .qBar{display:flex; gap:8px; align-items:center; margin-top:14px}
 #qTimer{width:40px; height:40px; position:relative; flex:none}
 #qTimer svg{width:40px; height:40px; transform:rotate(-90deg)}
@@ -125,7 +133,7 @@ svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2
 .pcard:active{transform:scale(.97)}
 .pcard .tier{font-size:11px; font-weight:800; letter-spacing:1px; color:var(--tc)}
 .pcard canvas{width:84px; height:84px}
-.pcard .nm{font-family:Orbitron, sans-serif; font-size:15px; line-height:1.2}
+.pcard .nm{font-family:Orbitron, system-ui, sans-serif; font-size:15px; line-height:1.2}
 .pcard .ds{font-size:14px; color:#C9D6FF; line-height:1.35}
 @keyframes deal{from{transform:translateY(30px) scale(.9); opacity:0}}
 #cardsTitle{text-align:center; margin-bottom:14px}
@@ -148,11 +156,11 @@ svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2
 .codexGrid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .cdx{border-radius:12px; padding:10px; min-height:96px; font-size:13px; line-height:1.4; background:rgba(255,255,255,.04); box-shadow:0 0 0 1px var(--line) inset}
 .cdx b{display:block; font-size:14px; margin-bottom:4px}
-.cdx.locked{color:#4A5A80; display:flex; align-items:center; justify-content:center; font-family:Orbitron, sans-serif}
+.cdx.locked{color:#4A5A80; display:flex; align-items:center; justify-content:center; font-family:Orbitron, system-ui, sans-serif}
 table.rep{width:100%; border-collapse:collapse; font-size:14px}
 table.rep th, table.rep td{padding:8px 4px; text-align:left; border-bottom:1px solid #1E2A55}
 table.rep th{color:var(--muted); font-size:12px; font-weight:700}
-.mist{padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.04); box-shadow:0 0 0 1px var(--line) inset; margin-bottom:8px; font-size:14px; line-height:1.45; font-family:Lexend, sans-serif}
+.mist{padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.04); box-shadow:0 0 0 1px var(--line) inset; margin-bottom:8px; font-size:14px; line-height:1.45; font-family:Lexend, system-ui, sans-serif}
 .days{display:flex; gap:6px; align-items:flex-end; height:90px; margin-top:8px}
 .days div{flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--muted)}
 .days i{display:block; width:100%; border-radius:6px 6px 2px 2px; background:linear-gradient(180deg,#5CE1FF,#2C6BED); min-height:3px}
@@ -169,8 +177,8 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 #title{position:absolute; inset:0; z-index:15; pointer-events:none; display:flex; flex-direction:column; align-items:center}
 #title > *{pointer-events:auto}
 .logo{margin-top:120px; text-align:center}
-.logo .a{font-family:Orbitron, sans-serif; font-weight:900; font-size:50px; line-height:1; letter-spacing:3px; background:linear-gradient(180deg,#FFFFFF,#8CF0FF 55%,#2C6BED); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 18px rgba(92,225,255,.45))}
-.logo .b{font-family:Orbitron, sans-serif; font-weight:900; font-size:52px; line-height:1.05; letter-spacing:4px; color:var(--orange); filter:drop-shadow(0 0 14px rgba(255,158,64,.5))}
+.logo .a{font-family:Orbitron, system-ui, sans-serif; font-weight:900; font-size:50px; line-height:1; letter-spacing:3px; background:linear-gradient(180deg,#FFFFFF,#8CF0FF 55%,#2C6BED); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 18px rgba(92,225,255,.45))}
+.logo .b{font-family:Orbitron, system-ui, sans-serif; font-weight:900; font-size:52px; line-height:1.05; letter-spacing:4px; color:var(--orange); filter:drop-shadow(0 0 14px rgba(255,158,64,.5))}
 .logo .c{margin-top:10px; font-weight:800; font-size:18px; letter-spacing:6px; color:#C9D6FF}
 .tBtns{position:absolute; left:44px; right:44px; bottom:46px; display:flex; flex-direction:column; gap:10px}
 .tInfo{text-align:center; font-size:14px; color:var(--muted); min-height:20px; line-height:1.4}
@@ -179,7 +187,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 #toast{position:absolute; left:50%; top:92px; transform:translateX(-50%); z-index:40; max-width:500px; padding:10px 16px; border-radius:14px; background:rgba(14,21,48,.95); box-shadow:0 0 0 1.5px var(--cyan) inset; font-size:15px; font-weight:700; text-align:center; pointer-events:none; transition:opacity .3s}
 #nodeInfo{position:absolute; left:10px; right:10px; bottom:80px; z-index:7}
 #nodeInfo .card{padding:16px}
-.nodeType{font-family:Orbitron, sans-serif; font-size:20px}
+.nodeType{font-family:Orbitron, system-ui, sans-serif; font-size:20px}
 
 
 
@@ -2692,9 +2700,11 @@ const show = (id, on = true) => { const e = typeof id === 'string' ? $(id) : id;
 const fmtTime = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const today = () => new Date().toISOString().slice(0, 10);
 
+const SAFE = (() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(d); return d; })();
 function fit(){
-  const vw = innerWidth, vh = innerHeight; KS = Math.min(vw / W, vh / H);
-  stage.style.transform = `scale(${KS})`; stage.style.left = Math.round((vw - W * KS) / 2) + 'px'; stage.style.top = Math.round((vh - H * KS) / 2) + 'px';
+  const cs = getComputedStyle(SAFE), st = parseFloat(cs.paddingTop) || 0, sr = parseFloat(cs.paddingRight) || 0, sb = parseFloat(cs.paddingBottom) || 0, sl = parseFloat(cs.paddingLeft) || 0;
+  const vw = innerWidth - sl - sr, vh = innerHeight - st - sb; KS = Math.min(vw / W, vh / H);
+  stage.style.transform = `scale(${KS})`; stage.style.left = Math.round(sl + (vw - W * KS) / 2) + 'px'; stage.style.top = Math.round(st + (vh - H * KS) / 2) + 'px';
   const dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * KS * dpr); cv.height = Math.round(H * KS * dpr); g.setTransform(KS * dpr, 0, 0, KS * dpr, 0, 0);
 }
 addEventListener('resize', fit);
@@ -3172,7 +3182,7 @@ function runAnomaly(n){
   return new Promise(res => {
     AudioSys.play('event');
     const A = pick(ANOMALIES); FREEPOOL = 1;
-    $('panelBody').innerHTML = `<div class="row"><h2 style="color:#FFC93A">${A.title.toUpperCase()}</h2></div><canvas id="anoArt" width="944" height="320" style="width:100%;height:160px;border-radius:16px;margin:6px 0 10px"></canvas><div class="sub" style="font-family:Lexend;color:#C9D6FF;font-size:17px">${A.text}</div>
+    $('panelBody').innerHTML = `<div class="row"><h2 style="color:#FFC93A">${A.title.toUpperCase()}</h2></div><canvas id="anoArt" width="944" height="320" style="width:100%;height:160px;border-radius:16px;margin:6px 0 10px"></canvas><div class="sub" style="font-family:Lexend,system-ui,sans-serif;color:#C9D6FF;font-size:17px">${A.text}</div>
       <div class="row" style="margin-top:12px"><button class="btn ghost small" id="anoSkip">Move on</button><button class="btn orange right" data-auto="1" id="anoGo">${A.ask}</button></div>`;
     const art = $('anoArt').getContext('2d'); art.scale(2, 2); drawSpaceBG(art, 472, 160, curSector(), TT, 0); drawPlanet(art, 360, 80, 46, curSector().hue + 40, true, 0); drawPortrait(art, 'nova', 70, 84, 120, TT, 'neutral');
     if (A.id === 'freighter' || A.id === 'archive') drawEnemy(art, 'carrier', 230, 80, 40, 0, '#FFC93A', 0);
@@ -3193,7 +3203,7 @@ function runAnomaly(n){
       if (rw.common){ P.scrap += 15; lines.push('+15 scrap'); }
       if (rw.heal){ P.hull = Math.min(maxHull(), P.hull + maxHull() * rw.heal); lines.push(rw.heal >= 1 ? 'Hull fully repaired' : 'Hull partly repaired'); }
       if (rw.damage){ P.hull = Math.max(maxHull() * .4, P.hull - maxHull() * rw.damage); lines.push('Hull damaged'); }
-      await infoPanel(r.ok ? 'SUCCESS' : 'PARTIAL SUCCESS', `<div class="sub" style="font-family:Lexend;font-size:17px;color:#C9D6FF">${r.ok ? A.good : A.bad}</div><div class="box"><div class="k">Rewards</div><div style="margin-top:6px;font-weight:800;color:#FFC93A;line-height:1.6">${lines.join('<br>')}</div></div>`);
+      await infoPanel(r.ok ? 'SUCCESS' : 'PARTIAL SUCCESS', `<div class="sub" style="font-family:Lexend,system-ui,sans-serif;font-size:17px;color:#C9D6FF">${r.ok ? A.good : A.bad}</div><div class="box"><div class="k">Rewards</div><div style="margin-top:6px;font-weight:800;color:#FFC93A;line-height:1.6">${lines.join('<br>')}</div></div>`);
       updateHUD(); done();
     };
   });
@@ -3231,7 +3241,7 @@ function shiftComplete(){
     $('panelBody').innerHTML = `<h2>SHIFT COMPLETE</h2><div class="sub">Great work today, Cadet. NOVA saved your progress.</div>
       <div class="grid2"><div class="box"><div class="k">Time</div><div class="v">${fmtTime(SESSION.activeMs)}</div></div><div class="box"><div class="k">Missions</div><div class="v">${SESSION.missions}</div></div>
       <div class="box"><div class="k">Questions</div><div class="v">${SESSION.qOk}/${SESSION.qAsked} <span style="font-size:13px;color:#9FB3D9">${acc}%</span></div></div><div class="box"><div class="k">Level</div><div class="v">${SESSION.lv0} → ${P.level}</div></div></div>
-      <div class="box" style="margin-top:12px"><div class="k">Next time on Starlight Odyssey</div><div style="margin-top:6px;font-family:Lexend;line-height:1.5">${nextTeaser()}</div></div>
+      <div class="box" style="margin-top:12px"><div class="k">Next time on Starlight Odyssey</div><div style="margin-top:6px;font-family:Lexend,system-ui,sans-serif;line-height:1.5">${nextTeaser()}</div></div>
       <div class="box" style="margin-top:10px;box-shadow:0 0 0 2px #5CE1A0 inset"><div class="k" style="color:#5CE1A0">Rested bonus</div><div style="margin-top:4px">Take a break for at least an hour, and your first mission next time earns <b>×1.5 XP</b>. Tomorrow's Daily Supply Drop will be waiting too.</div></div>
       <div class="row" style="margin-top:16px"><button class="btn ghost small" id="shMore">One more mission</button><button class="btn orange right" data-auto="1" id="shEnd">Save &amp; End Shift</button></div>`;
     show('panel', true); AudioSys.sfx('chime');
@@ -3353,7 +3363,7 @@ async function startNew(grade, shift){
   show('title', false); SCENE = 'story'; AudioSys.play('story');
   await say(PROLOGUE);
   P.prologue = true; P.daily.last = today(); P.daily.streak = 1; saveGame();
-  await infoPanel('HOW TO PLAY', `<div style="font-family:Lexend;line-height:1.6;font-size:16px">
+  await infoPanel('HOW TO PLAY', `<div style="font-family:Lexend,system-ui,sans-serif;line-height:1.6;font-size:16px">
     <b style="color:#5CE1FF">Fly:</b> drag anywhere on the screen (or use arrow keys / WASD). Your ship fires automatically.<br>
     <b style="color:#5CE1FF">Data Caches:</b> fly into the glowing DATA crystals. Answer the question: correct = choose a power-up card. Harder questions give rarer cards!<br>
     <b style="color:#5CE1FF">Streaks:</b> 3 correct in a row charges <b>Overdrive</b>. 5 in a row unlocks a <b>Codex</b> entry.<br>
@@ -3440,6 +3450,32 @@ addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCas
 addEventListener('blur', () => { Battle.input.keys = {}; });
 addEventListener('pagehide', () => saveGame());
 document.addEventListener('visibilitychange', () => { if (document.hidden){ saveGame(); if (SCENE === 'battle' && Battle.B && !Battle.paused && !anyOverlay()) pauseMenu(); } });
+
+/* ---------------- Android back button / browser back ---------------- */
+function handleBack(){
+  AudioSys.init();
+  if (!$('q').hidden || !$('cards').hidden) return true;            // finish the question / pick a card first
+  if (!$('dlg').hidden){ $('dlg').click(); return true; }
+  if (!$('nodeInfo').hidden){ $('niCancel').click(); return true; }
+  if (!$('panel').hidden){
+    const close = ['sClose', 'spClose', 'crClose', 'cxClose', 'rpClose', 'ngBack', 'chClose', 'langClose'].map(id => $(id)).find(b => b && b.offsetParent !== null);
+    if (close){ close.click(); return true; }
+    return true;                                                       // story / result panels: stay put
+  }
+  if (SCENE === 'battle' || SCENE === 'map'){ pauseMenu(); return true; }
+  if (SCENE === 'title') return false;                                // let the app close
+  return true;
+}
+(function setupBack(){
+  const Cap = window.Capacitor, App = Cap && Cap.Plugins && Cap.Plugins.App;
+  if (App && Cap.isNativePlatform && Cap.isNativePlatform()){
+    App.addListener('backButton', () => { if (!handleBack()) App.exitApp(); });
+    App.addListener('pause', () => { saveGame(); if (SCENE === 'battle' && Battle.B && !Battle.paused && !anyOverlay()) pauseMenu(); });
+  } else if (location.protocol.startsWith('http')){
+    try { history.pushState({ star: 1 }, ''); } catch (e) {}
+    addEventListener('popstate', () => { if (handleBack()){ try { history.pushState({ star: 1 }, ''); } catch (e) {} } });
+  }
+})();
 
 $('btnOD').onclick = () => Battle.overdrive();
 $('btnBomb').onclick = () => Battle.bomb();
