@@ -239,7 +239,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
   </div>
 
   <div id="title" hidden>
-    <div id="titleMedia" aria-hidden="true" data-img='["media/title.png", "https://d8j0ntlcm91z4.cloudfront.net/user_3KkGGOriAdCX1K3K6BvMto6W8aM/hf_20261016_192145_3df6b395-0015-41d2-86df-13ad9b80aca1.png"]' data-vid='["media/title.mp4", "https://d8j0ntlcm91z4.cloudfront.net/user_3KkGGOriAdCX1K3K6BvMto6W8aM/hf_20261016_193333_77d88e18-a0f8-40c8-865f-2b5f5efcf9f9.mp4"]'><img class="blur" alt=""><img class="main" alt=""><video muted loop playsinline preload="auto"></video><div class="shade"></div></div>
+    <div id="titleMedia" aria-hidden="true" data-img='["media/title.png"]' data-vid='["media/title.mp4"]'><img class="blur" alt=""><img class="main" alt=""><video muted loop playsinline preload="auto"></video><div class="shade"></div></div>
     
     
     
@@ -320,7 +320,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 
 /* Character voice lines made with Higgsfield (ElevenLabs v4 voices). */
 const Clips = (() => {
-  const LIB = {"title": [{"l": "media/voice/title1.mp3", "r": "https://d8j0ntlcm91z4.cloudfront.net/user_3KkGGOriAdCX1K3K6BvMto6W8aM/hf_20261016_194136_8ebd71ae-fa24-4a65-8059-6e191ff513c1.mp3"}], "ok": [{"l": "media/voice/ok1.mp3", "r": "https://d8j0ntlcm91z4.cloudfront.net/user_3KkGGOriAdCX1K3K6BvMto6W8aM/hf_20261016_194142_6d1d8064-3852-41d5-ac08-d0efd3253a58.mp3"}, {"l": "media/voice/ok2.mp3", "r": "https://d8j0ntlcm91z4.cloudfront.net/user_3KkGGOriAdCX1K3K6BvMto6W8aM/hf_20261016_194124_6c50fc53-3e0b-4f0a-8ff1-35b863e6d04a.mp3"}], "no": [{"l": "media/voice/no1.mp3", "r": "https://d8j0ntlcm91z4.cloudfront.net/user_3KkGGOriAdCX1K3K6BvMto6W8aM/hf_20261016_194142_800d1b22-eeaa-4c33-b2d5-95840944e7b0.mp3"}], "win": [{"l": "media/voice/win1.mp3", "r": "https://d8j0ntlcm91z4.cloudfront.net/user_3KkGGOriAdCX1K3K6BvMto6W8aM/hf_20261016_194127_7985b62c-109c-48f7-ab5e-000c1ca2d3b5.mp3"}]};
+  const LIB = {"title": [{"l": "media/voice/title1.mp3", "r": "media/voice/title1.mp3"}], "ok": [{"l": "media/voice/ok1.mp3", "r": "media/voice/ok1.mp3"}, {"l": "media/voice/ok2.mp3", "r": "media/voice/ok2.mp3"}], "no": [{"l": "media/voice/no1.mp3", "r": "media/voice/no1.mp3"}], "win": [{"l": "media/voice/win1.mp3", "r": "media/voice/win1.mp3"}]};
   const cache = {}; let cur = null, last = 0, okFn = () => true;
   const make = c => { const a = new Audio(); a.preload = 'auto'; let tried = 0; a.addEventListener('error', () => { if (tried++ === 0){ a.src = c.r; if (a._want) a.play().catch(() => {}); } }); a.src = c.l; return a; };
   return {
