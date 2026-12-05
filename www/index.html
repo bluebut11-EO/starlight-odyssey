@@ -33,7 +33,13 @@ html,body{margin:0; height:100%; overflow:hidden; background:var(--bg); touch-ac
 body{font-family:'Exo 2', system-ui, sans-serif; color:var(--ink)}
 #wrap{position:fixed; inset:0; background:radial-gradient(ellipse at 50% 30%, #18214A 0%, #060A1A 70%)}
 #stage{position:absolute; width:540px; height:960px; transform-origin:0 0; overflow:hidden; background:#060A1A; box-shadow:0 0 80px rgba(92,225,255,.08)}
-#cv{position:absolute; left:0; top:0; width:540px; height:960px; display:block}
+#cv, #bg3d{position:absolute; left:0; top:0; width:540px; height:960px; display:block}
+#chartUI{position:absolute; inset:0; z-index:9; pointer-events:none}
+#chartUI .chTop{position:absolute; left:0; right:0; top:0; padding:20px 18px 40px; text-align:center; background:linear-gradient(180deg,rgba(6,10,26,.92),rgba(6,10,26,0))}
+#chartUI .chTop .hdr{font-size:24px; color:#8CF0FF}
+#chartUI .chTop .sub{color:var(--muted); font-size:13px; margin-top:4px}
+#chartCard{position:absolute; left:10px; right:10px; bottom:12px; width:auto; pointer-events:auto; padding:14px 16px}
+body.ko .hdr, body.ko .card h2{letter-spacing:0}
 button{font-family:inherit; color:inherit; cursor:pointer; border:none; background:none; padding:0}
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:0 22px; border-radius:14px; font-weight:800; font-size:18px; letter-spacing:.5px; color:#04101E;
   background:linear-gradient(180deg,#8CF0FF,#36B8E8); box-shadow:0 0 0 2px rgba(255,255,255,.15) inset, 0 6px 18px rgba(54,184,232,.35); transition:transform .08s, filter .15s}
@@ -206,7 +212,9 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 <body>
 <div id="wrap">
 <div id="stage">
+  <canvas id="bg3d" width="540" height="960" style="visibility:hidden"></canvas>
   <canvas id="cv" width="540" height="960"></canvas>
+  <div id="chartUI" hidden><div class="chTop"><div class="hdr" data-i18n="chartTitle">STAR CHART</div><div class="sub" data-i18n="chartInfo"></div></div><div class="card" id="chartCard"><div id="chartInfo"></div><div class="row" style="margin-top:10px"><button class="btn orange right" id="chClose" data-i18n="close">Close</button></div></div></div>
 
   <div id="mapHud" hidden>
     <div class="pill" id="hudLv"><span><span class="k">LV</span> <b id="hudLvN">1</b> <span class="k" id="hudRank">CADET</span></span><span class="bar"><i id="hudXp" style="width:0%"></i></span></div>
@@ -219,6 +227,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
     <button class="btn ghost" id="mbCrew"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c.3-2.6 1.7-4.5 4-4.5 1.3 0 2 .5 2 .5"/></svg><span data-i18n="crew">Crew</span></button>
     <button class="btn ghost" id="mbCodex"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h6"/></svg><span data-i18n="codex">Codex</span></button>
     <button class="btn ghost" id="mbLog"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="log">Log</span></button>
+    <button class="btn ghost" id="mbChart"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/><circle cx="20" cy="6" r="1.2"/></svg><span data-i18n="starChart">Chart</span></button>
     <button class="btn ghost" id="mbMenu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="menu">Menu</span></button>
   </div>
   <div id="nodeInfo" hidden><div class="card"><div class="row"><div class="nodeType" id="niType"></div><span class="chip right" id="niChip"></span></div><div class="sub" id="niDesc" style="margin:8px 0 12px"></div><div class="row"><button class="btn ghost small" id="niCancel" data-i18n="back">Back</button><button class="btn orange right" id="niGo">Launch</button></div></div></div>
@@ -263,6 +272,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 </div>
 </div>
 
+<script src="vendor/three.min.js"></script>
 <script>
 (() => {
 /* Title art & motion: local media/ copy first, online copy second, drawn title if both fail. */
@@ -1992,7 +2002,7 @@ const STR = {
     praise: ['Brilliant!', 'Nailed it!', 'Encryption cracked!', 'Your neurons are on fire!', 'Textbook perfect!', 'Codex restored!', 'That\'s the spirit, Cadet!'],
     encourage: ['Close one. Let\'s learn it.', 'Mistakes are data. Read the explanation!', 'Even captains miss sometimes.', 'We\'ll see this one again — you\'ll get it.', 'Shake it off, Hajun.'],
     bMissionStart: 'MISSION START', bElite: 'ELITE SQUADRON', bWarning: 'WARNING — NULL GUARDIAN APPROACHING', bOverdrive: 'OVERDRIVE!', bLock: 'ENCRYPTION LOCK', bLockSub: 'Answer to break the shield!', bBroken: 'SHIELD BROKEN!', bBrokenSub: 'Exploit window: +50% damage', bOverclock: 'OVERCLOCK!', bOverclockSub: 'The shield holds for 6 seconds — survive!', bPhoenix: 'PHOENIX CORE', bRevived: 'Revived!', bReboot: 'SYSTEMS REBOOTED', bRebootSub: '50% hull restored', bClear: 'SECTOR CLEAR', bFailed: 'SHIELD FAILED', bKeepFiring: 'Keep firing!', hHull: 'HULL', hMission: 'MISSION', hScrap: 'SCRAP', crit: 'CRIT', shieldT: 'SHIELD',
-    dilemma: 'DECISION', starChart: 'Star Chart', chartTitle: 'STAR CHART', chartInfo: 'Drag to rotate · pinch or scroll to zoom · tap a world', chartDone: 'Shard recovered', chartHere: 'You are here', chartLocked: 'Not reached yet', crewTalk: 'CREW TALK',
+    dilemma: 'DECISION', starChart: 'Chart', chartTitle: 'STAR CHART', chartInfo: 'Drag to rotate · pinch or scroll to zoom · tap a world', chartDone: 'Shard recovered', chartHere: 'You are here', chartLocked: 'Not reached yet', crewTalk: 'CREW TALK',
   },
   ko: {
     continue: '이어하기', newGame: '새 게임', codex: '코덱스', parentReport: '부모 리포트', settings: '설정', language: '언어',
@@ -2419,6 +2429,7 @@ function nebulaCanvas(sec){
   BG_CACHE[sec.id] = c; return c;
 }
 function drawSpaceBG(g, W, H, sec, t, scroll){
+  if (BG3D.on && W === 540 && H === 960){ drawProps(g, W, H, sec, t, scroll); return; }
   const neb = nebulaCanvas(sec), y0 = (scroll * .15) % 1400;
   g.drawImage(neb, 0, y0 - 1400); g.drawImage(neb, 0, y0);
   STARS.forEach((layer, L) => {
@@ -2987,6 +2998,191 @@ const Battle = {
 };
 
 /* =========================================================
+   3D layer (Three.js, www/vendor/three.min.js): a WebGL canvas behind the 2D game canvas.
+   - map: lit, rotating sector planet + deep star field + nebula clouds
+   - battle: stars and nebula streaming past in depth, a planet drifting by
+   - Star Chart: all 7 sector worlds in 3D (drag to rotate, pinch/wheel to zoom, tap for info)
+   Falls back to the 2D painter when WebGL or the library is missing, or when turned off in Settings.
+   ========================================================= */
+const BG3D = {
+  ok: false, on: false, want: store.get('star-3d', true), r: null, chart: null, secId: null, t: 0,
+  init(){
+    if (this.r || !window.THREE) return;
+    try {
+      const T = window.THREE, cvs = document.getElementById('bg3d');
+      const r = new T.WebGLRenderer({ canvas: cvs, antialias: false, alpha: false, powerPreference: 'low-power' });
+      r.setClearColor(0x060A1A, 1); r.outputColorSpace = T.SRGBColorSpace;
+      this.r = r; this.T = T; this.ok = true;
+      this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(50, W / H, .1, 500);
+      this.scene.add(new T.AmbientLight(0x6070A0, .55));
+      this.sun = new T.DirectionalLight(0xFFF0DD, 2.4); this.sun.position.set(-4, 3, 4); this.scene.add(this.sun);
+      // star field: 3 depth bands
+      const N = 1400, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++){ pos[i * 3] = rand(-70, 70); pos[i * 3 + 1] = rand(-110, 110); pos[i * 3 + 2] = -rand(8, 220); const w = .6 + Math.random() * .4, b = Math.random() < .15; col[i * 3] = b ? .7 : w; col[i * 3 + 1] = b ? .85 : w; col[i * 3 + 2] = 1; }
+      const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); sg.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+      this.stars = new T.Points(sg, new T.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: .9, depthWrite: false }));
+      this.scene.add(this.stars);
+      // nebula clouds (soft sprites, tinted per sector)
+      this.cloudTex = new T.CanvasTexture(this.cloudCanvas()); this.cloudTex.colorSpace = T.SRGBColorSpace;
+      this.clouds = [];
+      for (let i = 0; i < 5; i++){ const m = new T.SpriteMaterial({ map: this.cloudTex, transparent: true, opacity: .35, blending: T.AdditiveBlending, depthWrite: false }); const s = new T.Sprite(m); const k = rand(60, 120); s.scale.set(k, k, 1); s.position.set(rand(-40, 40), rand(-90, 90), -rand(120, 190)); s.material.rotation = rand(0, TAU); this.scene.add(s); this.clouds.push(s); }
+      // the sector planet
+      this.planet = new T.Group(); this.scene.add(this.planet);
+      this.globe = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshStandardMaterial({ roughness: .85, metalness: 0 })); this.planet.add(this.globe);
+      this.atmo = new T.Mesh(new T.SphereGeometry(1.12, 32, 24), this.atmoMat(0x5CE1FF)); this.planet.add(this.atmo);
+      this.ring = new T.Mesh(new T.RingGeometry(1.45, 2.15, 64), new T.MeshBasicMaterial({ transparent: true, opacity: .55, side: T.DoubleSide, depthWrite: false })); this.ring.rotation.x = 1.25; this.ring.rotation.y = -.35; this.planet.add(this.ring);
+      this.texCache = {};
+      cvs.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ok = false; });
+      this.resize();
+    } catch (e){ this.ok = false; this.r = null; }
+  },
+  cloudCanvas(){
+    const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+    for (let i = 0; i < 9; i++){ const px = 64 + rand(-26, 26), py = 64 + rand(-26, 26), rr2 = rand(20, 46); const gr = x.createRadialGradient(px, py, 0, px, py, rr2); gr.addColorStop(0, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); }
+    return c;
+  },
+  atmoMat(color){
+    const T = this.T;
+    return new T.ShaderMaterial({ uniforms: { c: { value: new T.Color(color) } }, transparent: true, depthWrite: false, side: T.BackSide, blending: T.AdditiveBlending,
+      vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1. - abs(dot(vN, vV)), 2.2); gl_FragColor = vec4(c * f * 1.6, f); }' });
+  },
+  planetTex(hue, seed, kind){
+    const key = hue + ':' + seed + ':' + kind; if (this.texCache[key]) return this.texCache[key];
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d'), rnd = mulberry32(seed * 131 + 7);
+    const gr = x.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, hslHex(hue, 55, 30)); gr.addColorStop(.5, hslHex(hue + 12, 60, 52)); gr.addColorStop(1, hslHex(hue - 10, 55, 28)); x.fillStyle = gr; x.fillRect(0, 0, 256, 128);
+    for (let i = 0; i < 26; i++){ const y = rnd() * 128, h = 2 + rnd() * 9; x.fillStyle = hslHex(hue + (rnd() - .5) * 40, 50 + rnd() * 20, 25 + rnd() * 45); x.globalAlpha = .25 + rnd() * .35; x.fillRect(0, y, 256, h); }
+    x.globalAlpha = 1;
+    for (let i = 0; i < (kind === 'rock' ? 90 : 30); i++){ const px = rnd() * 256, py = rnd() * 128, r = 2 + rnd() * (kind === 'rock' ? 9 : 16); x.fillStyle = kind === 'rock' ? 'rgba(0,0,0,.22)' : `hsla(${hue + 30},70%,75%,.18)`; x.beginPath(); x.ellipse(px, py, r * 1.6, r, 0, 0, TAU); x.fill(); }
+    if (kind === 'core'){ x.strokeStyle = 'rgba(255,61,110,.8)'; x.lineWidth = 1.5; for (let i = 0; i < 14; i++){ x.beginPath(); let px = rnd() * 256, py = rnd() * 128; x.moveTo(px, py); for (let j = 0; j < 6; j++){ px += (rnd() - .5) * 30; py += (rnd() - .5) * 20; x.lineTo(px, py); } x.stroke(); } }
+    const tx = new this.T.CanvasTexture(c); tx.colorSpace = this.T.SRGBColorSpace; this.texCache[key] = tx; return tx;
+  },
+  setSector(sec){
+    if (!this.ok || this.secId === sec.id) return; this.secId = sec.id;
+    const idx = SECTORS.findIndex(s => s.id === sec.id), hue = sec.hue;
+    this.globe.material.map = this.planetTex(hue, idx + 1, sec.id === 'core' ? 'core' : idx % 2 ? 'rock' : 'gas'); this.globe.material.needsUpdate = true;
+    this.atmo.material.uniforms.c.value.set(sec.id === 'core' ? '#FF3D6E' : hslHex(hue + 20, 80, 65));
+    this.ring.visible = idx % 2 === 0; this.ring.material.color.set(hslHex(hue + 30, 50, 75));
+    const tint = new this.T.Color(hslHex(hue, 70, 45));
+    this.clouds.forEach((s, i) => { s.material.color.copy(tint).offsetHSL((i % 3 - 1) * .06, 0, 0); s.material.opacity = sec.id === 'core' ? .45 : .32; });
+  },
+  resize(){
+    if (!this.r) return;
+    const pr = Math.min(1.25, Math.max(.6, (window.devicePixelRatio || 1) * (KS || 1))) * (this.q || 1);
+    this.r.setPixelRatio(pr); this.r.setSize(W, H, false);
+  },
+  active(){ return this.ok && this.want && !this.slow && !document.hidden; },
+  /* adaptive quality: lower the 3D resolution on slow phones, and fall back to 2D if still slow */
+  perf(dt){ this.ema = this.ema == null ? dt : this.ema * .95 + dt * .05; this.pt = (this.pt || 0) + dt; if (this.pt < 3) return; this.pt = 0;
+    if (this.ema > 1 / 40){ if ((this.q || 1) > .55){ this.q = (this.q || 1) * .75; this.resize(); } else { this.slow = true; console.info('3D background turned off for speed'); } } },
+  /* called every frame from the main loop */
+  frame(dt, scene){
+    const on = this.active() && (scene === 'map' || scene === 'battle' || scene === 'story' || CHART.open);
+    if (on !== this.on){ this.on = on; document.getElementById('bg3d').style.visibility = on ? 'visible' : 'hidden'; }
+    if (!on) return;
+    if (!CHART.open) this.perf(dt);
+    if (CHART.open){ CHART.frame(dt); this.r.render(CHART.scene, CHART.cam); return; }
+    this.t += dt;
+    const sec = P ? curSector() : SECTORS[0]; this.setSector(sec);
+    const battle = scene === 'battle' && Battle.B, speed = battle ? (Battle.paused ? 0 : 14) : 1.2;
+    const p = this.stars.geometry.attributes.position, a = p.array;
+    for (let i = 1; i < a.length; i += 3){ a[i] -= speed * dt * (1 + 110 / -a[i + 1]) * .5; if (a[i] < -110) a[i] += 220; }
+    p.needsUpdate = true;
+    this.clouds.forEach((s, i) => { s.position.y -= speed * dt * .12; if (s.position.y < -110) s.position.y += 220; s.material.rotation += dt * .01 * (i % 2 ? 1 : -1); });
+    const g = this.planet;
+    if (battle){ if (!Battle.paused) this.bt = (this.bt || 0) + dt; const y = 50 - ((this.bt * .9) % 150); g.position.set(-14, y, -80); g.scale.setScalar(10); }
+    else { g.position.set(4.3, 9.3, -30); g.scale.setScalar(1.75); }
+    this.globe.rotation.y += dt * .08; this.ring.rotation.z += dt * .02;
+    this.cam.position.set(0, 0, 0); this.cam.lookAt(0, 0, -1);
+    this.r.render(this.scene, this.cam);
+  },
+};
+
+/* ---------------- Star Chart (3D galaxy map of the seven sectors) ---------------- */
+const CHART = {
+  open: false, built: false, rotY: .5, rotX: .5, dist: 34, vel: 0, sel: -1, ptrs: new Map(), pinch0: 0,
+  build(){
+    const T = BG3D.T; this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(48, W / H, .1, 400);
+    this.scene.add(new T.AmbientLight(0x8090C0, .7)); const core = new T.PointLight(0xFFE0C0, 60, 0, 1.6); this.scene.add(core);
+    this.scene.add(new T.Points(BG3D.stars.geometry, BG3D.stars.material));
+    this.root = new T.Group(); this.scene.add(this.root);
+    // galactic core glow + spiral dust
+    const glowM = new T.SpriteMaterial({ map: BG3D.cloudTex, color: 0xFFC98A, transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false });
+    const glowS = new T.Sprite(glowM); glowS.scale.set(6, 6, 1); glowM.opacity = .55; this.root.add(glowS);
+    const N = 900, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++){ const arm = i % 2, t = Math.random(), a = t * 4.2 + arm * Math.PI, r = 2 + t * 15; pos[i * 3] = Math.cos(a) * r + rand(-1.2, 1.2); pos[i * 3 + 1] = rand(-.5, .5); pos[i * 3 + 2] = Math.sin(a) * r + rand(-1.2, 1.2); const c = new T.Color().setHSL(.6 + t * .3, .6, .55 + Math.random() * .3); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    const dg = new T.BufferGeometry(); dg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); dg.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    this.root.add(new T.Points(dg, new T.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: .8, depthWrite: false, blending: T.AdditiveBlending })));
+    // the seven worlds along the spiral
+    this.worlds = SECTORS.map((sec, i) => {
+      const a = .6 + i * .78, r = 4.5 + i * 1.7, g = new T.Group(); g.position.set(Math.cos(a) * r, (i % 2 ? .6 : -.4), Math.sin(a) * r); this.root.add(g);
+      const size = sec.id === 'core' ? 1.25 : .75 + (i % 3) * .12;
+      const m = new T.Mesh(new T.SphereGeometry(size, 32, 20), new T.MeshStandardMaterial({ map: BG3D.planetTex(sec.hue, i + 1, sec.id === 'core' ? 'core' : i % 2 ? 'rock' : 'gas'), roughness: .8 })); m.userData.i = i; g.add(m);
+      const at = new T.Mesh(new T.SphereGeometry(size * 1.14, 24, 16), BG3D.atmoMat(sec.id === 'core' ? '#FF3D6E' : hslHex(sec.hue + 20, 80, 65))); g.add(at);
+      if (i % 2 === 0 && sec.id !== 'core'){ const ring = new T.Mesh(new T.RingGeometry(size * 1.4, size * 2, 48), new T.MeshBasicMaterial({ color: hslHex(sec.hue + 30, 50, 75), transparent: true, opacity: .5, side: T.DoubleSide, depthWrite: false })); ring.rotation.x = 1.2; g.add(ring); }
+      const shard = new T.Sprite(new T.SpriteMaterial({ map: BG3D.cloudTex, color: 0x5CE1FF, transparent: true, blending: T.AdditiveBlending, depthWrite: false })); shard.scale.set(1.1, 1.1, 1); g.add(shard);
+      const label = new T.Sprite(new T.SpriteMaterial({ transparent: true, depthWrite: false })); label.position.y = size + 1.1; label.scale.set(5.2, 1.3, 1); g.add(label);
+      return { g, m, at, shard, label, size };
+    });
+    const pts = this.worlds.map(w => w.g.position.clone());
+    this.path = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0x5CE1FF, transparent: true, opacity: .35 })); this.root.add(this.path);
+    this.ray = new T.Raycaster(); this.built = true;
+  },
+  labelTex(text, color, dim){
+    const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d');
+    x.font = `800 54px "Exo 2", system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.shadowColor = 'rgba(0,0,0,.9)'; x.shadowBlur = 12; x.fillStyle = dim ? '#56648C' : color; x.fillText(text, 256, 64);
+    const t = new BG3D.T.CanvasTexture(c); t.colorSpace = BG3D.T.SRGBColorSpace; return t;
+  },
+  refresh(){
+    const p = P, cur = p ? p.sector : 0, shards = p ? Math.max(p.shards, p.loop ? 7 : 0) : 0;
+    this.worlds.forEach((w, i) => {
+      const sec = SECTORS[i], reached = i <= cur || i < shards, done = i < shards;
+      w.m.material.color.set(reached ? 0xFFFFFF : 0x6070A0); w.at.visible = reached; w.shard.visible = done;
+      if (w.label.material.map) w.label.material.map.dispose();
+      w.label.material.map = this.labelTex(reached ? SECTOR_NAME(sec) : '? ? ?', sec.accent, !reached); w.label.material.needsUpdate = true;
+    });
+  },
+  show(){
+    if (!BG3D.ok){ return false; }
+    if (!this.built) this.build();
+    this.refresh(); this.open = true; this.sel = P ? P.sector : 0; this.focusTo(this.sel);
+    show('chartUI', true); show('mapHud', false); show('mapBar', false); this.info(this.sel); AudioSys.sfx('warp');
+    return true;
+  },
+  hide(){ this.open = false; show('chartUI', false); if (SCENE === 'map'){ show('mapHud', true); show('mapBar', true); } AudioSys.sfx('tap'); },
+  focusTo(i){ const w = this.worlds[i]; if (!w) return; this.targetRot = Math.atan2(w.g.position.x, w.g.position.z); },
+  info(i){
+    const sec = SECTORS[i], p = P, cur = p ? p.sector : 0, shards = p ? p.shards : 0, reached = i <= cur || i < shards || (p && p.loop), done = i < shards || (p && p.loop);
+    const crewId = sec.crew, intro = sec.intro && sec.intro[0];
+    $('chartInfo').innerHTML = `<div class="row"><div class="hdr" style="font-size:20px;color:${sec.accent}">${reached ? SECTOR_NAME(sec).toUpperCase() : '? ? ?'}</div><span class="chip right" style="background:${done ? '#5CE1A0' : i === cur ? '#FFC93A' : '#56648C'}">${done ? tr('chartDone') : i === cur ? tr('chartHere') : tr('chartLocked')}</span></div>
+      <div class="sub" style="margin:6px 0 0">${tr('sectorN', { n: i + 1 })} · ${sec.subj === 'mix' ? tr('allSubjects') : subjName(sec.subj)}${reached ? ` · ${tr('guardian')} ${bossName(sec.boss)}` : ''}</div>
+      ${reached && intro ? `<div style="font-family:Lexend,system-ui,sans-serif;font-size:14px;line-height:1.45;color:#C9D6FF;margin-top:6px">${esc(loc(intro[1]))}</div>` : ''}
+      ${done && crewId ? `<div class="sub" style="margin:6px 0 0">${tr('crew')}: <b style="color:${CHARS[crewId].color}">${loc(CHARS[crewId].name)}</b></div>` : ''}`;
+  },
+  frame(dt){
+    if (this.targetRot != null){ let d = this.targetRot - this.rotY; d = Math.atan2(Math.sin(d), Math.cos(d)); this.rotY += d * Math.min(1, dt * 3); if (Math.abs(d) < .002) this.targetRot = null; }
+    else { this.rotY += this.vel * dt; this.vel *= Math.pow(.05, dt); if (Math.abs(this.vel) < .02) this.rotY += dt * .04; }
+    this.root.rotation.y = this.rotY;
+    const cx = Math.sin(0) * 0; this.cam.position.set(0, Math.sin(this.rotX) * this.dist, Math.cos(this.rotX) * this.dist); this.cam.lookAt(0, cx, 0);
+    const tt = performance.now() / 1000;
+    this.worlds.forEach((w, i) => { w.m.rotation.y += dt * .25; w.shard.position.set(Math.cos(tt * 1.4 + i) * w.size * 1.6, .3, Math.sin(tt * 1.4 + i) * w.size * 1.6); const s = i === this.sel ? 1.15 + .05 * Math.sin(tt * 4) : 1; w.g.scale.setScalar(s); });
+  },
+  down(e){ this.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() }); if (this.ptrs.size === 2){ const [a, b] = [...this.ptrs.values()]; this.pinch0 = Math.hypot(a.x - b.x, a.y - b.y); this.dist0 = this.dist; } this.targetRot = null; },
+  move(e){ const p = this.ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (this.ptrs.size === 2){ const [a, b] = [...this.ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (this.pinch0) this.dist = clamp(this.dist0 * this.pinch0 / d, 12, 44); return; }
+    this.rotY += dx / KS * .008; this.vel = dx / KS * .4; this.rotX = clamp(this.rotX + dy / KS * .004, .12, 1.25); },
+  up(e){ const p = this.ptrs.get(e.pointerId); this.ptrs.delete(e.pointerId); if (!p || this.ptrs.size) return;
+    if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 10 && performance.now() - p.t < 400) this.tap(e); },
+  wheel(e){ this.dist = clamp(this.dist * (e.deltaY > 0 ? 1.08 : .93), 12, 44); },
+  tap(e){
+    const r = $('stage').getBoundingClientRect(), v = new BG3D.T.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    this.ray.setFromCamera(v, this.cam); const hit = this.ray.intersectObjects(this.worlds.map(w => w.m), false)[0];
+    if (hit){ this.sel = hit.object.userData.i; this.info(this.sel); this.focusTo(this.sel); AudioSys.sfx('select'); }
+  },
+};
+
+/* =========================================================
    Game flow: profile, galaxy map, missions, questions & rewards,
    stations, anomalies, sessions (shifts), reports, title, loop
    ========================================================= */
@@ -3001,7 +3197,7 @@ const SAFE = (() => { const d = document.createElement('div'); d.style.cssText =
 function fit(){
   const cs = getComputedStyle(SAFE), st = parseFloat(cs.paddingTop) || 0, sr = parseFloat(cs.paddingRight) || 0, sb = parseFloat(cs.paddingBottom) || 0, sl = parseFloat(cs.paddingLeft) || 0;
   const vw = innerWidth - sl - sr, vh = innerHeight - st - sb; KS = Math.min(vw / W, vh / H);
-  stage.style.transform = `scale(${KS})`; stage.style.left = Math.round(sl + (vw - W * KS) / 2) + 'px'; stage.style.top = Math.round(st + (vh - H * KS) / 2) + 'px';
+  stage.style.transform = `scale(${KS})`; if (typeof BG3D !== 'undefined') BG3D.resize(); stage.style.left = Math.round(sl + (vw - W * KS) / 2) + 'px'; stage.style.top = Math.round(st + (vh - H * KS) / 2) + 'px';
   const dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * KS * dpr); cv.height = Math.round(H * KS * dpr); g.setTransform(KS * dpr, 0, 0, KS * dpr, 0, 0);
 }
 addEventListener('resize', fit);
@@ -3065,7 +3261,7 @@ function drawMap(dt){
   const sec = curSector();
   drawSpaceBG(g, W, H, sec, TT, TT * 12);
   // sector planet & shard
-  drawPlanet(g, 400, 150, 70, sec.hue, P.sector % 2 === 0, TT);
+  if (!BG3D.on) drawPlanet(g, 400, 150, 70, sec.hue, P.sector % 2 === 0, TT);
   if (P.shards <= P.sector){ glow(g, 400, 150, 40 + 6 * Math.sin(TT * 3), '#5CE1FF', .5); }
   g.fillStyle = '#FFFFFF'; g.font = '900 22px Orbitron, sans-serif'; g.textAlign = 'left'; g.fillText(SECTOR_NAME(sec).toUpperCase(), 20, 108);
   g.fillStyle = sec.subj === 'mix' ? '#FF3D6E' : SUBJECTS[sec.subj].color; g.font = '700 13px "Exo 2", sans-serif'; g.fillText(`${tr('sectorN', { n: P.sector + 1 })}${P.loop ? ` · ${tr('patrolN', { n: P.loop + 1 })}` : ''} · ${tr('focusUp')}: ${sec.subj === 'mix' ? tr('allSubjUp') : subjName(sec.subj).toUpperCase()}`, 20, 128);
@@ -3101,7 +3297,7 @@ function drawNodeIcon(type, x, y, r, c){
   g.restore();
 }
 function mapTap(x, y){
-  if (!P || SCENE !== 'map' || anyOverlay()) return;
+  if (!P || SCENE !== 'map' || anyOverlay() || CHART.open) return;
   const avail = availableNodes();
   for (const n of avail){ if (Math.hypot(n.x - x, n.y - y) < (n.type === 'boss' ? 44 : 36)){ selectNode(n); return; } }
 }
@@ -3687,12 +3883,14 @@ function settingsPanel(fromBattle){
       <div class="setRow"><span>${tr('sfx')}</span><input type="range" min="0" max="1" step=".05" value="${AudioSys.sfxVol}" id="sSfx"></div>
       <div class="setRow"><span>${tr('mute')}</span><button class="tgl ${AudioSys.muted ? 'on' : ''}" id="sMute"></button></div>
       <div class="setRow"><span>${tr('readAloud')}</span><button class="tgl ${Voice.on ? 'on' : ''}" id="sVoice"></button></div>
+      ${BG3D.ok ? `<div class="setRow"><span>${tr('effects3d')}</span><button class="tgl ${BG3D.want ? 'on' : ''}" id="s3d"></button></div>` : ''}
       ${P ? `<div class="setRow"><span>${tr('shake')}</span><button class="tgl ${P.settings.shake ? 'on' : ''}" id="sShake"></button></div>
       <div class="setRow" style="display:block"><div style="margin-bottom:8px">${tr('shiftLen')}</div><div class="seg" id="sShift">${[20, 30, 45, 60].map(m => `<button data-m="${m}" class="${P.shiftMin === m ? 'on' : ''}">${tr('minShort', { n: m })}</button>`).join('')}</div></div>` : ''}
       <div class="row" style="margin-top:16px">${fromBattle ? `<button class="btn ghost small" id="sQuit">${tr('abandon')}</button>` : P && SCENE === 'map' ? `<button class="btn ghost small" id="sTitle">${tr('saveQuit')}</button>` : ''}<button class="btn orange right" data-auto="1" id="sClose">${fromBattle ? tr('resume') : tr('close')}</button></div>`;
     $('sMusic').oninput = e => AudioSys.setMusic(+e.target.value);
     $('sSfx').oninput = e => { AudioSys.setSfx(+e.target.value); AudioSys.sfx('tap'); };
     $('sVoice').onclick = () => { Voice.on = !Voice.on; store.set('star-voice', Voice.on); render(); };
+    if ($('s3d')) $('s3d').onclick = () => { BG3D.want = !BG3D.want; store.set('star-3d', BG3D.want); render(); };
     $('sMute').onclick = () => { AudioSys.setMuted(!AudioSys.muted); render(); };
     $('panelBody').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); AudioSys.sfx('tap'); render(); });
     if ($('sShake')) $('sShake').onclick = () => { P.settings.shake = !P.settings.shake; saveGame(); render(); };
@@ -3771,6 +3969,7 @@ function drawTitle(){
 let last = performance.now();
 function frame(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now; TT += dt;
+  try { BG3D.frame(dt, SCENE); } catch (err){ BG3D.ok = false; console.warn('3D off', err); }
   try { tick(dt); } catch (err){ console.error(err); window.__starErr = String(err && err.stack || err); }
   requestAnimationFrame(frame);
 }
@@ -3792,15 +3991,17 @@ function tick(dt){
     }
     return;
   }
+  if (CHART.open) return;
   if (P && P.map){ drawMap(dt); return; }
   drawTitle();
 }
 
 /* ---------------- input ---------------- */
 function toStage(e){ const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / KS, y: (e.clientY - r.top) / KS }; }
-cv.addEventListener('pointerdown', e => { AudioSys.init(); const p = toStage(e); if (SCENE === 'battle'){ Battle.pointerDown(p.x, p.y); cv.setPointerCapture(e.pointerId); } else if (SCENE === 'map') mapTap(p.x, p.y); });
-cv.addEventListener('pointermove', e => { if (SCENE === 'battle'){ const p = toStage(e); Battle.pointerMove(p.x, p.y); } });
-cv.addEventListener('pointerup', () => Battle.pointerUp()); cv.addEventListener('pointercancel', () => Battle.pointerUp());
+cv.addEventListener('pointerdown', e => { AudioSys.init(); if (CHART.open){ CHART.down(e); cv.setPointerCapture(e.pointerId); return; } const p = toStage(e); if (SCENE === 'battle'){ Battle.pointerDown(p.x, p.y); cv.setPointerCapture(e.pointerId); } else if (SCENE === 'map') mapTap(p.x, p.y); });
+cv.addEventListener('pointermove', e => { if (CHART.open){ CHART.move(e); return; } if (SCENE === 'battle'){ const p = toStage(e); Battle.pointerMove(p.x, p.y); } });
+cv.addEventListener('pointerup', e => { if (CHART.open) CHART.up(e); Battle.pointerUp(); }); cv.addEventListener('pointercancel', e => { CHART.ptrs.delete(e.pointerId); Battle.pointerUp(); });
+cv.addEventListener('wheel', e => { if (CHART.open){ e.preventDefault(); CHART.wheel(e); } }, { passive: false });
 document.addEventListener('pointerdown', () => AudioSys.init(), { capture: true });
 addEventListener('keydown', e => {
   AudioSys.init();
@@ -3822,6 +4023,7 @@ function handleBack(){
   AudioSys.init();
   if (!$('q').hidden || !$('cards').hidden) return true;            // finish the question / pick a card first
   if (!$('dlg').hidden){ $('dlg').click(); return true; }
+  if (CHART.open){ CHART.hide(); return true; }
   if (!$('nodeInfo').hidden){ $('niCancel').click(); return true; }
   if (!$('panel').hidden){
     const close = ['sClose', 'spClose', 'crClose', 'cxClose', 'rpClose', 'ngBack', 'chClose', 'langClose'].map(id => $(id)).find(b => b && b.offsetParent !== null);
@@ -3856,6 +4058,8 @@ $('mbCrew').onclick = () => crewPanel();
 $('mbCodex').onclick = () => codexPanel();
 $('mbLog').onclick = () => reportPanel();
 $('mbMenu').onclick = () => pauseMenu();
+$('mbChart').onclick = () => { show('nodeInfo', false); SEL = null; if (!CHART.show()) toast('3D is not available on this device.'); };
+$('chClose').onclick = () => CHART.hide();
 $('tNew').onclick = () => { AudioSys.init(); AudioSys.sfx('confirm'); newGamePanel(); };
 $('tContinue').onclick = () => { AudioSys.init(); AudioSys.sfx('confirm'); continueGame(); };
 $('tReport').onclick = () => { AudioSys.init(); reportPanel(loadGame()); };
@@ -3884,6 +4088,7 @@ window.__star = {
 const _dmg = Battle.damagePlayer.bind(Battle); Battle.damagePlayer = function(a){ if (GOD) return; return _dmg(a); };
 
 /* ---------------- boot ---------------- */
+BG3D.init(); if (!BG3D.ok) show('mbChart', false);
 fit();
 applyI18n();
 goTitle();
