@@ -1713,8 +1713,9 @@ const SUBJ_KEYS = Object.keys(SUBJECTS);
 const ITEM_ELO = d => 750 + d * 150;               // d1=900 … d5=1500
 const START_ELO = { 6: 1150, 7: 1300, 8: 1450 };
 const RANKS = [[0, 'Cadet'], [1000, 'Ensign'], [1150, 'Lieutenant'], [1300, 'Commander'], [1450, 'Captain'], [1600, 'Admiral']];
-const rankOf = r => RANKS.filter(x => r >= x[0]).pop()[1];
-const gradeEst = r => r < 1050 ? 'Grade 6 (building)' : r < 1200 ? 'Grade 6' : r < 1350 ? 'Grade 7' : r < 1500 ? 'Grade 8' : 'Beyond Grade 8';
+const RANKS_KO = { Cadet: '생도', Ensign: '소위', Lieutenant: '중위', Commander: '중령', Captain: '선장', Admiral: '제독' };
+const rankOf = r => { const k = RANKS.filter(x => r >= x[0]).pop()[1]; return typeof LANG !== 'undefined' && LANG === 'ko' ? RANKS_KO[k] : k; };
+const gradeEst = r => { const ko = typeof LANG !== 'undefined' && LANG === 'ko'; return r < 1050 ? (ko ? '6학년 (기초)' : 'Grade 6 (building)') : r < 1200 ? (ko ? '6학년' : 'Grade 6') : r < 1350 ? (ko ? '7학년' : 'Grade 7') : r < 1500 ? (ko ? '8학년' : 'Grade 8') : (ko ? '8학년 이상' : 'Beyond Grade 8'); };
 
 // Build static item index once
 const ITEMS = {};
@@ -2948,7 +2949,7 @@ const Battle = {
     const p = B.p;
     for (let i = 0; i < B.m.drones; i++){ const s = i % 2 ? 1 : -1, off = 44 + Math.floor(i / 2) * 26; drawShip(g, p.x + s * off, p.y + 10 + Math.sin(t * 4 + i) * 3, 22, t, { weapon: 'pulse' }); }
     for (let i = 0; i < B.m.orbs; i++){ const a = B.t * 3 + i * TAU / B.m.orbs; glow(g, p.x + Math.cos(a) * 58, p.y + Math.sin(a) * 58, 16, '#5CE1FF', .9); ell(g, p.x + Math.cos(a) * 58, p.y + Math.sin(a) * 58, 5, 5); g.fillStyle = '#FFF'; g.fill(); }
-    if (p.hp > 0 || !B.ended){ if (!(p.inv > 0 && Math.floor(t * 20) % 2)) drawShip(g, p.x, p.y, 50, t, { weapon: B.cfg.weapon, tilt: p.tilt, shield: p.shield, od: B.odOn > 0, thrust: p.tx !== undefined ? 1 : 0 }); }
+    if (p.hp > 0 || !B.ended){ { g.save(); if (p.inv > 0) g.globalAlpha = .6 + .4 * Math.cos(t * 12); drawShip(g, p.x, p.y, 50, t, { weapon: B.cfg.weapon, tilt: p.tilt, shield: p.shield, od: B.odOn > 0, thrust: p.tx !== undefined ? 1 : 0 }); g.restore(); }; }
     // enemy shots
     for (const s of B.eshots){ glow(g, s.x, s.y, s.r * 2.6, s.c, .8); ell(g, s.x, s.y, s.r * .55, s.r * .55); g.fillStyle = '#FFFFFF'; g.fill(); }
     // fx
@@ -2962,7 +2963,7 @@ const Battle = {
     g.font = '800 16px "Exo 2", sans-serif'; g.textAlign = 'center';
     for (const tx of B.texts){ g.globalAlpha = Math.min(1, tx.life * 2); g.fillStyle = tx.c; g.fillText(tx.s, tx.x, tx.y); } g.globalAlpha = 1;
     g.restore();
-    if (B.flash > 0){ g.fillStyle = `rgba(255,255,255,${B.flash * .5})`; g.fillRect(0, 0, W, H); }
+    if (B.flash > 0){ g.fillStyle = `rgba(255,255,255,${B.flash * .32})`; g.fillRect(0, 0, W, H); }
     this.renderHUD(g, t);
   },
   renderHUD(g, t){
@@ -3940,7 +3941,7 @@ async function continueGame(){
   await dailyDrop();
 }
 function goTitle(ended){
-  SCENE = 'title'; show('title', true); ['mapHud', 'mapBar', 'bBtns', 'nodeInfo'].forEach(id => show(id, false));
+  SCENE = 'title'; show('title', true); ['mapHud', 'mapBar', 'bBtns', 'nodeInfo', 'chartUI', 'dlg', 'cards'].forEach(id => show(id, false)); CHART.open = false; DLG = null;
   refreshTitleInfo(ended);
   AudioSys.play('title');
 }
@@ -4026,7 +4027,7 @@ function handleBack(){
   if (CHART.open){ CHART.hide(); return true; }
   if (!$('nodeInfo').hidden){ $('niCancel').click(); return true; }
   if (!$('panel').hidden){
-    const close = ['sClose', 'spClose', 'crClose', 'cxClose', 'rpClose', 'ngBack', 'chClose', 'langClose'].map(id => $(id)).find(b => b && b.offsetParent !== null);
+    const close = ['sClose', 'spClose', 'crClose', 'cxClose', 'rpClose', 'ngBack', 'ipOk', 'resOk'].map(id => $(id)).find(b => b && b.offsetParent !== null);
     if (close){ close.click(); return true; }
     return true;                                                       // story / result panels: stay put
   }
