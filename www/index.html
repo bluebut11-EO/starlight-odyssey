@@ -215,17 +215,17 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
     <div class="pill" id="hudShift" title="Shift time"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b id="hudShiftT">30:00</b></div>
   </div>
   <div id="mapBar" hidden>
-    <button class="btn ghost" id="mbShip"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l3 7v8l-3 3-3-3V9z"/><path d="M9 13l-5 4M15 13l5 4"/></svg>Ship</button>
-    <button class="btn ghost" id="mbCrew"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c.3-2.6 1.7-4.5 4-4.5 1.3 0 2 .5 2 .5"/></svg>Crew</button>
-    <button class="btn ghost" id="mbCodex"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h6"/></svg>Codex</button>
-    <button class="btn ghost" id="mbLog"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Log</button>
-    <button class="btn ghost" id="mbMenu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <button class="btn ghost" id="mbShip"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l3 7v8l-3 3-3-3V9z"/><path d="M9 13l-5 4M15 13l5 4"/></svg><span data-i18n="ship">Ship</span></button>
+    <button class="btn ghost" id="mbCrew"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c.3-2.6 1.7-4.5 4-4.5 1.3 0 2 .5 2 .5"/></svg><span data-i18n="crew">Crew</span></button>
+    <button class="btn ghost" id="mbCodex"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h6"/></svg><span data-i18n="codex">Codex</span></button>
+    <button class="btn ghost" id="mbLog"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="log">Log</span></button>
+    <button class="btn ghost" id="mbMenu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="menu">Menu</span></button>
   </div>
-  <div id="nodeInfo" hidden><div class="card"><div class="row"><div class="nodeType" id="niType"></div><span class="chip right" id="niChip"></span></div><div class="sub" id="niDesc" style="margin:8px 0 12px"></div><div class="row"><button class="btn ghost small" id="niCancel">Back</button><button class="btn orange right" id="niGo">Launch</button></div></div></div>
+  <div id="nodeInfo" hidden><div class="card"><div class="row"><div class="nodeType" id="niType"></div><span class="chip right" id="niChip"></span></div><div class="sub" id="niDesc" style="margin:8px 0 12px"></div><div class="row"><button class="btn ghost small" id="niCancel" data-i18n="back">Back</button><button class="btn orange right" id="niGo">Launch</button></div></div></div>
 
   <div id="bBtns" hidden>
     <button class="roundBtn" id="btnBomb"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 6V3M17 8l2-2"/></svg><span>NOVA <b id="bombN">1</b></span></button>
-    <button class="roundBtn" id="btnOD"><i class="odRing" id="odRing" style="--p:0"></i><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>OVERDRIVE</span></button>
+    <button class="roundBtn" id="btnOD"><i class="odRing" id="odRing" style="--p:0"></i><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-i18n="overdrive">OVERDRIVE</span></button>
     <button id="btnPause" aria-label="Pause"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   </div>
 
@@ -237,13 +237,14 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
     <div class="logo"><div class="a">STARLIGHT</div><div class="b">ODYSSEY</div><div class="c">HAJUN'S QUEST</div></div>
     <div class="tBtns">
       <div class="tInfo" id="tInfo"></div>
-      <button class="btn orange" id="tContinue">Continue</button>
-      <button class="btn" id="tNew">New Game</button>
-      <div class="row"><button class="btn ghost small" style="flex:1" id="tCodex">Codex</button><button class="btn ghost small" style="flex:1" id="tReport">Parent Report</button><button class="btn ghost small" style="flex:1" id="tSettings">Settings</button></div>
+      <button class="btn orange" id="tContinue" data-i18n="continue">Continue</button>
+      <button class="btn" id="tNew" data-i18n="newGame">New Game</button>
+      <div class="row"><button class="btn ghost small" style="flex:1" id="tCodex" data-i18n="codex">Codex</button><button class="btn ghost small" style="flex:1" id="tReport" data-i18n="parentReport">Parent Report</button><button class="btn ghost small" style="flex:1" id="tSettings" data-i18n="settings">Settings</button></div>
+      <button class="btn ghost small" id="tLang" style="align-self:center;min-width:160px">한국어 / English</button>
     </div>
   </div>
 
-  <div id="dlg" hidden><canvas id="dlgFace" width="220" height="220"></canvas><div style="flex:1; min-width:0"><div id="dlgName"></div><div id="dlgText"></div></div><div id="dlgNext">TAP ▸</div><button class="btn ghost small" id="dlgSkip">Skip</button></div>
+  <div id="dlg" hidden><canvas id="dlgFace" width="220" height="220"></canvas><div style="flex:1; min-width:0"><div id="dlgName"></div><div id="dlgText"></div></div><div id="dlgNext" data-i18n="tap">TAP ▸</div><button class="btn ghost small" id="dlgSkip" data-i18n="skip">Skip</button></div>
 
   <div id="q" class="ov" hidden><div class="card">
     <div class="qTop"><span class="chip" id="qSubj">MATH</span><span class="qTopic" id="qTopic"></span><span class="qDiff" id="qDiff"></span></div>
@@ -251,7 +252,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
     <div id="qText"><span id="qTextIn"></span><button class="spk" id="qSpk" aria-label="Read aloud"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button></div>
     <div id="qChoices"></div>
     <div id="qFeed" hidden></div>
-    <div class="qBar"><div id="qTimer"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" stroke="#1A2244" stroke-width="5" fill="none"/><circle id="qTimerArc" cx="20" cy="20" r="16" stroke="#FFC93A" stroke-width="5" fill="none" stroke-dasharray="100.5" stroke-dashoffset="0" stroke-linecap="round"/></svg><span id="qTimerN">30</span></div><div id="qTimerLbl">QUICK<br>BONUS</div>
+    <div class="qBar"><div id="qTimer"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" stroke="#1A2244" stroke-width="5" fill="none"/><circle id="qTimerArc" cx="20" cy="20" r="16" stroke="#FFC93A" stroke-width="5" fill="none" stroke-dasharray="100.5" stroke-dashoffset="0" stroke-linecap="round"/></svg><span id="qTimerN">30</span></div><div id="qTimerLbl" data-i18n-html="quickBonus">QUICK<br>BONUS</div>
       <button class="btn ghost small right" id="qHint">Hint</button><button class="btn" id="qNext" hidden>Continue</button></div>
   </div></div>
 
@@ -266,7 +267,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 (() => {
 /* Title art & motion: local media/ copy first, online copy second, drawn title if both fail. */
 (function titleMedia(){
-  const HOOKS = { ok: () => AudioSys.sfxVol > .02, duck: () => {}, voice: () => Clips.play('title', { force: true }) };
+  const HOOKS = { ok: () => !AudioSys.muted && AudioSys.sfxVol > .02, duck: () => {}, voice: () => Clips.play('title', { force: true }) };
   const box = document.getElementById('titleMedia'); if (!box) return;
   const host = box.parentElement, imgs = box.querySelectorAll('img'), main = box.querySelector('.main'), blur = box.querySelector('.blur'), vid = box.querySelector('video');
   const IMG = JSON.parse(box.dataset.img || '[]'), VID = JSON.parse(box.dataset.vid || '[]');
@@ -355,125 +356,251 @@ const store = {
 };
 
 /* ---------------- Audio ---------------- */
+/* ---------------- Audio: procedural music engine + SFX ----------------
+   Each place has a theme (key, scale, tempo, chord progression, instruments, drum style).
+   A theme keeps playing while the game changes its "mode" (explore → battle → boss); modes only
+   change layer volumes, so the music never restarts mid-phrase. Questions switch on a calm mode
+   (no drums, darker filter, softer melody). Lookahead scheduler: 25 ms timer, 0.12 s window. */
 const NOTE_IDX = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
 function noteToMidi(tok){
   const m = /^([A-G])(#|b)?(-?\d)$/.exec(tok); if (!m) return null;
   return NOTE_IDX[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (parseInt(m[3], 10) + 1) * 12;
 }
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-function parseLine(str){
-  const toks = str.split(/\s+/).filter(t => t && t !== '|');
-  const ev = []; let cur = null;
-  toks.forEach((t, i) => {
-    if (t === '-'){ if (cur) cur.len++; return; }
-    cur = null; if (t === '.') return;
-    const m = noteToMidi(t); if (m == null) return;
-    cur = { step: i, midi: m, len: 1 }; ev.push(cur);
-  });
-  return { ev, steps: toks.length };
-}
-function chordNotes(name){
-  const m = /^([A-G])(#|b)?(m|dim|sus)?$/.exec(name); if (!m) return [];
-  let r = NOTE_IDX[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 60; if (r > 66) r -= 12;
-  const q = m[3], third = q === 'm' || q === 'dim' ? 3 : q === 'sus' ? 5 : 4, fifth = q === 'dim' ? 6 : 7;
-  return [r, r + third, r + fifth];
-}
-const TRACKS = {
-  title: { bpm: 100, lead: 'sawtooth', leadVol: .045, bassType: 'triangle', bassVol: .2, pad: .07, delay: .3, cutoff: 2400, arp: .035,
-    chords: 'Am F C G Am F C G',
-    mel: 'A4 - C5 - E5 - A5 - | F5 - E5 - C5 - A4 - | G4 - C5 - E5 - G5 - | B4 - D5 - G5 - - - | A5 - G5 - E5 - C5 - | F5 - A5 - C6 - A5 - | G5 - E5 - C5 - E5 - | D5 - B4 - G4 - - -',
-    bass: 'A2 - A2 - A2 - A2 - | F2 - F2 - F2 - F2 - | C3 - C3 - C3 - C3 - | G2 - G2 - G2 - G2 - | A2 - A2 - A2 - A2 - | F2 - F2 - F2 - F2 - | C3 - C3 - C3 - C3 - | G2 - G2 - G2 - G2 -',
-    drums: 'k...s...k.k.s...' },
-  map: { bpm: 72, lead: 'sine', leadVol: .13, bassType: 'sine', bassVol: .16, pad: .09, delay: .5, cutoff: 2600, bell: true,
-    chords: 'Em C G D',
-    mel: 'B5 - - - . . G5 - | E5 - - - - - . . | D5 - - - B4 - - - | F#5 - - - - - . .',
-    bass: 'E2 - - - - - - - | C2 - - - - - - - | G2 - - - - - - - | D2 - - - - - - -', drums: '................' },
-  station: { bpm: 90, lead: 'sine', leadVol: .12, bassType: 'sine', bassVol: .15, pad: .05, delay: .4, cutoff: 3200, bell: true,
-    chords: 'D Bm G A',
-    mel: 'F#5 . A5 . D6 . A5 . | B5 . F#5 . D5 . F#5 . | G5 . B5 . D6 . B5 . | A5 . C#6 . E6 . C#6 .',
-    bass: 'D3 - - - A2 - - - | B2 - - - F#2 - - - | G2 - - - D3 - - - | A2 - - - E3 - - -', drums: '....h.......h...' },
-  battle1: { bpm: 132, lead: 'sawtooth', leadVol: .045, bassType: 'triangle', bassVol: .2, pad: .03, delay: .16, cutoff: 2200, arp: .025,
-    chords: 'Am F G E',
-    mel: 'A5 . A5 C6 . A5 G5 E5 | F5 . F5 A5 . F5 E5 C5 | G5 . G5 B5 . G5 F5 D5 | E5 - G#5 - B5 - E6 -',
-    bass: 'A2 A2 A3 A2 A2 A2 A3 A2 | F2 F2 F3 F2 F2 F2 F3 F2 | G2 G2 G3 G2 G2 G2 G3 G2 | E2 E2 E3 E2 E2 E2 E3 E2', drums: 'k.h.s.h.k.k.s.hh' },
-  battle2: { bpm: 140, lead: 'square', leadVol: .045, bassType: 'triangle', bassVol: .2, pad: .03, delay: .14, cutoff: 2300, arp: .022,
-    chords: 'Dm Bb C A',
-    mel: 'D5 F5 A5 D6 - C6 A5 F5 | Bb5 - A5 - G5 - F5 - | C6 - E5 G5 C6 - Bb5 - | A5 - C#6 - E6 - A5 -',
-    bass: 'D2 D3 D2 D3 D2 D3 D2 D3 | Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 | C2 C3 C2 C3 C2 C3 C2 C3 | A1 A2 A1 A2 A1 A2 A1 A2', drums: 'k.hsk.hsk.hskhsh' },
-  boss: { bpm: 150, lead: 'square', leadVol: .05, bassType: 'sawtooth', bassVol: .1, pad: .03, delay: .12, cutoff: 2000, arp: .02,
-    chords: 'Em C D B',
-    mel: 'E5 E5 G5 E5 B5 - A5 G5 | C6 - B5 - G5 - E5 - | D5 D5 F#5 D5 A5 - G5 F#5 | B5 - D#6 - F#6 - B5 -',
-    bass: 'E2 E2 E2 E2 E2 E2 E2 E2 | C2 C2 C2 C2 C2 C2 C2 C2 | D2 D2 D2 D2 D2 D2 D2 D2 | B1 B1 B1 B1 B1 B1 B1 B1', drums: 'kxsxkxsxkxsxkssx' },
-  final: { bpm: 156, lead: 'sawtooth', leadVol: .05, bassType: 'sawtooth', bassVol: .1, pad: .04, delay: .14, cutoff: 2100, arp: .024,
-    chords: 'Cm Ab Bb G',
-    mel: 'C5 Eb5 G5 C6 - G5 Eb5 G5 | Ab5 - C6 - Eb6 - C6 - | Bb5 - D6 - F6 - D6 - | B5 - D6 - G6 - - -',
-    bass: 'C2 C3 C2 C3 C2 C3 C2 C3 | Ab1 Ab2 Ab1 Ab2 Ab1 Ab2 Ab1 Ab2 | Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 | G1 G2 G1 G2 G1 G2 G1 G2', drums: 'kxsxkxsxkxsxksxs' },
-  event: { bpm: 84, lead: 'sine', leadVol: .12, bassType: 'sine', bassVol: .15, pad: .07, delay: .45, cutoff: 2600, bell: true,
-    chords: 'Am Dm E Am',
-    mel: 'E5 - - . A5 - - . | F5 - - . D5 - - . | G#5 - - . B5 - - . | A5 - - - - - - .',
-    bass: 'A2 - - - - - - - | D2 - - - - - - - | E2 - - - - - - - | A2 - - - - - - -', drums: '........h.......' },
-  story: { bpm: 78, lead: 'triangle', leadVol: .13, bassType: 'sine', bassVol: .17, pad: .08, delay: .4, cutoff: 2600,
-    chords: 'C G Am F',
-    mel: 'E5 - - - G5 - - - | D5 - - - G4 - - - | C5 - - - E5 - A5 - | A5 - G5 - F5 - - -',
-    bass: 'C3 - - - G2 - - - | G2 - - - D3 - - - | A2 - - - E2 - - - | F2 - - - C3 - - -', drums: 'k.......s.......' },
-  victory: { bpm: 140, lead: 'square', leadVol: .07, bassType: 'triangle', bassVol: .18, pad: .05, delay: .2, cutoff: 2800, loop: false,
-    chords: 'C F G C',
-    mel: 'C5 E5 G5 C6 - - G5 - | A5 - C6 - F6 - - - | G5 B5 D6 - G6 - - - | C6 - - - - - - .',
-    bass: 'C3 - - - C3 - - - | F2 - - - F2 - - - | G2 - - - G2 - - - | C3 - - - - - - .', drums: 'k...k.s.k...k.s.ks.sk...........' },
-  defeat: { bpm: 90, lead: 'triangle', leadVol: .12, bassType: 'sine', bassVol: .16, pad: .06, delay: .4, cutoff: 2200, loop: false,
-    chords: 'Am F E Am',
-    mel: 'E5 - D5 - C5 - B4 - | A4 - - - F4 - - - | G#4 - - - B4 - - - | A4 - - - - - - .',
-    bass: 'A2 - - - - - - - | F2 - - - - - - - | E2 - - - - - - - | A2 - - - - - - .', drums: '................' },
+const SCALES = { major: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], aeolian: [0, 2, 3, 5, 7, 8, 10], lydian: [0, 2, 4, 6, 7, 9, 11], mixo: [0, 2, 4, 5, 7, 9, 10], harm: [0, 2, 3, 5, 7, 8, 11], phrygdom: [0, 1, 4, 5, 7, 8, 10] };
+const DRUMS = {
+  soft:   { k: 'x.......x.......', s: '', h: '....x.......x...' },
+  light:  { k: 'x.....x...x.....', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' },
+  drive:  { k: 'x...x...x...x...', s: '....x.......x...', h: 'xxx.xxx.xxx.xxxo' },
+  march:  { k: 'x.......x.......', s: '....x.xx....x.xx', h: 'x...x...x...x...' },
+  tribal: { k: 'x..x....x..x....', s: '', h: '', t: '..x...x...x.x.x.' },
+  tabla:  { k: 'x.....x.x.......', s: '....x.......x...', h: '', t: '..x.x...x.x.x..x' },
 };
-for (const k in TRACKS){ const t = TRACKS[k]; t._mel = parseLine(t.mel); t._bass = parseLine(t.bass); t._chords = t.chords.split(/\s+/).map(chordNotes); t.steps = Math.max(t._mel.steps, t._bass.steps); }
+// lead/arp instruments: flute, brass, square, bell, reed, saw, pluck, harpsi
+const THEMES = {
+  title:   { root: 57, scale: 'aeolian', bpm: 92,  prog: [0, 5, 2, 6], lead: 'bell', arp: 'pluck', drums: 'soft', perc: '', seed: 11, pad: 1 },
+  belt:    { root: 50, scale: 'dorian', bpm: 116, prog: [0, 3, 0, 6], lead: 'square', arp: 'pluck', drums: 'drive', perc: 'metal', seed: 21 },
+  helix:   { root: 52, scale: 'lydian', bpm: 100, prog: [0, 1, 5, 4], lead: 'flute', arp: 'bell', drums: 'light', perc: 'shaker', seed: 31 },
+  lexicon: { root: 53, scale: 'major', bpm: 106, prog: [0, 4, 5, 3], lead: 'reed', arp: 'harpsi', drums: 'light', perc: 'shaker', seed: 41 },
+  liberty: { root: 46, scale: 'major', bpm: 108, prog: [0, 5, 3, 4], lead: 'brass', arp: 'pluck', drums: 'march', perc: '', seed: 51 },
+  agora:   { root: 50, scale: 'phrygdom', bpm: 104, prog: [0, 1, 0, 6], lead: 'reed', arp: 'harpsi', drums: 'tabla', perc: 'shaker', seed: 61 },
+  chronos: { root: 55, scale: 'harm', bpm: 96, prog: [0, 5, 3, 4], lead: 'flute', arp: 'bell', drums: 'tribal', perc: '', seed: 71 },
+  core:    { root: 48, scale: 'harm', bpm: 124, prog: [0, 5, 1, 4], lead: 'saw', arp: 'pluck', drums: 'drive', perc: 'metal', seed: 81 },
+  station: { root: 55, scale: 'major', bpm: 90, prog: [0, 5, 3, 4], lead: 'bell', arp: 'bell', drums: 'soft', perc: '', seed: 91 },
+  event:   { root: 57, scale: 'phrygdom', bpm: 78, prog: [0, 1, 0, 6], lead: 'bell', arp: 'bell', drums: '', perc: '', seed: 101 },
+  // Hajun's mother's song: a fixed melody that comes back note by note as Shards are recovered
+  story:   { root: 60, scale: 'major', bpm: 76, prog: [0, 4, 5, 3, 0, 4, 3, 0], lead: 'flute', arp: 'bell', drums: '', perc: '', seed: 7,
+    mel: 'E5 - G5 - C6 - B5 A5 | G5 - - - D5 - E5 - | C5 - E5 - A5 - G5 E5 | F5 - E5 - D5 - - - | E5 - G5 - C6 - D6 - | B5 - G5 - D5 - G5 - | A5 - C6 - E6 - D6 C6 | C6 - - - - - - .' },
+};
+const MODES = {
+  title:   { pad: 1, bass: .8, arp: .55, lead: .9, drums: .5, perc: .3, boss: 0, tempo: 1, cut: 5200 },
+  explore: { pad: 1, bass: .7, arp: .45, lead: .8, drums: 0, perc: .3, boss: 0, tempo: .82, cut: 3800 },
+  battle:  { pad: .65, bass: 1, arp: .8, lead: .95, drums: 1, perc: .8, boss: 0, tempo: 1, cut: 6500 },
+  boss:    { pad: .6, bass: 1, arp: 1, lead: 1, drums: 1, perc: 1, boss: 1, tempo: 1.1, cut: 8000 },
+  story:   { pad: 1, bass: .55, arp: .3, lead: 1, drums: 0, perc: 0, boss: 0, tempo: 1, cut: 4200 },
+};
+const LAYERS = ['pad', 'bass', 'arp', 'lead', 'drums', 'perc', 'boss'];
+function chordOf(th, deg){ const sc = SCALES[th.scale]; return [0, 2, 4, 6].map(i => { const d = deg + i; return th.root + sc[d % 7] + 12 * Math.floor(d / 7); }); }
+function parseLine(str){
+  const toks = str.split(/\s+/).filter(t => t && t !== '|'); const ev = []; let cur = null;
+  toks.forEach((t, i) => { if (t === '-'){ if (cur) cur.len++; return; } cur = null; if (t === '.') return; const m = noteToMidi(t); if (m == null) return; cur = { step: i, midi: m, len: 1 }; ev.push(cur); });
+  return ev;
+}
+/* Generate a phrase-shaped melody (8 bars of 8th notes): A A' B A'' with a cadence on the root. */
+function genMelody(th){
+  if (th._mel) return th._mel;
+  if (th.mel){ th._mel = parseLine(th.mel).map((e, k) => ({ step: e.step, midi: e.midi, len: e.len, k })); return th._mel; }
+  const rnd = mulberry32(th.seed * 7919), sc = SCALES[th.scale], bars = 8;
+  const RH = [[2, 2, 2, 2], [3, 1, 2, 2], [1, 1, 2, 4], [4, 2, 2], [2, 1, 1, 4], [2, 2, 4], [1, 1, 1, 1, 2, 2], [3, 3, 2]];
+  const degToMidi = d => th.root + 12 + sc[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
+  const chordDegs = bar => { const c = th.prog[bar % th.prog.length]; return [c, c + 2, c + 4]; };
+  const nearestChord = (d, bar) => { let best = d, bd = 99; for (const c of chordDegs(bar)) for (let o = -14; o <= 14; o += 7){ const x = c + o; if (Math.abs(x - d) < bd){ bd = Math.abs(x - d); best = x; } } return best; };
+  const makeBars = (rA, rB, start) => { const out = []; let d = start; [rA, rB].forEach((rh, bi) => { let pos = 0; rh.forEach((len, j) => { if (j === 0 || rnd() < .35) d = nearestChord(d, bi); else d += rnd() < .5 ? (rnd() < .5 ? 1 : -1) : (rnd() < .5 ? 2 : -2); d = clamp(d, -1, 9); out.push({ bar: bi, pos, len, d }); pos += len; }); }); return out; };
+  const A = makeBars(RH[Math.floor(rnd() * RH.length)], RH[Math.floor(rnd() * RH.length)], 2 + Math.floor(rnd() * 3));
+  const B = makeBars(RH[Math.floor(rnd() * RH.length)], RH[Math.floor(rnd() * RH.length)], 4 + Math.floor(rnd() * 3));
+  const ev = []; let k = 0;
+  const put = (seg, barOff, shift, cadence) => seg.forEach((n, i) => { let d = n.d + shift; const bar = barOff + n.bar; if (n.pos === 0) d = nearestChord(d, bar); if (cadence && i === seg.length - 1){ d = 7 * Math.round(d / 7); } ev.push({ step: bar * 8 + n.pos, midi: degToMidi(d), len: cadence && i === seg.length - 1 ? 8 - n.pos : n.len, k: k++ }); });
+  put(A, 0, 0); put(A, 2, 1); put(B, 4, 0); put(A, 6, 0, true);
+  th._mel = ev; return ev;
+}
+function makeImpulse(c, sec, decay){
+  const len = Math.floor(c.sampleRate * sec), buf = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++){ const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+  return buf;
+}
 
 const AudioSys = {
-  ctx: null, master: null, music: null, sfxBus: null, noise: null, delay: null,
-  musicVol: store.get('star-musicvol', .55), sfxVol: store.get('star-sfxvol', .7),
-  cur: null, timer: null, pending: null, last: {},
+  ctx: null, master: null, music: null, sfxBus: null, noise: null, delay: null, verb: null,
+  musicVol: store.get('star-musicvol', .55), sfxVol: store.get('star-sfxvol', .7), muted: store.get('star-mute', false),
+  song: null, timer: null, pending: null, last: {}, sector: 'belt', calmOn: false, shards: 0,
   init(){
-    if (this.ctx){ if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
+    if (this.ctx){ if (this.ctx.state === 'suspended' && !document.hidden) this.ctx.resume().catch(() => {}); return; }
     try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return; }
     const c = this.ctx;
-    this.master = c.createGain(); this.master.gain.value = .85;
-    const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; this.master.connect(comp); comp.connect(c.destination);
+    this.master = c.createGain(); this.master.gain.value = this.muted ? 0 : .85;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = .01; comp.release.value = .2; this.master.connect(comp); comp.connect(c.destination);
     this.music = c.createGain(); this.music.gain.value = this.musicVol; this.music.connect(this.master);
+    this.musicFilter = c.createBiquadFilter(); this.musicFilter.type = 'lowpass'; this.musicFilter.frequency.value = 6000; this.musicFilter.Q.value = .5; this.musicFilter.connect(this.music);
     this.sfxBus = c.createGain(); this.sfxBus.gain.value = this.sfxVol; this.sfxBus.connect(this.master);
+    this.verb = c.createConvolver(); this.verb.buffer = makeImpulse(c, 2.6, 2.6); const vg = c.createGain(); vg.gain.value = .55; this.verb.connect(vg); vg.connect(this.musicFilter);
     this.delay = c.createDelay(1.2); this.delay.delayTime.value = .36;
-    const fb = c.createGain(); fb.gain.value = .34; this.delay.connect(fb); fb.connect(this.delay); this.delay.connect(this.music);
+    const fb = c.createGain(); fb.gain.value = .3; const dl = c.createBiquadFilter(); dl.type = 'lowpass'; dl.frequency.value = 2600; this.delay.connect(dl); dl.connect(fb); fb.connect(this.delay); dl.connect(this.musicFilter);
     const len = c.sampleRate; const buf = c.createBuffer(1, len, c.sampleRate); const d = buf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     this.noise = buf;
     this.timer = setInterval(() => this.tick(), 25);
     if (this.pending){ const p = this.pending; this.pending = null; this.play(p.name, p.onEnd); }
   },
-  setMusic(v){ this.musicVol = v; store.set('star-musicvol', v); if (this.music) this.music.gain.setTargetAtTime(v, this.ctx.currentTime, .1); },
+  setMusic(v){ this.musicVol = v; store.set('star-musicvol', v); this.applyMusicGain(); },
   setSfx(v){ this.sfxVol = v; store.set('star-sfxvol', v); if (this.sfxBus) this.sfxBus.gain.setTargetAtTime(v, this.ctx.currentTime, .05); },
+  setMuted(on){ this.muted = !!on; store.set('star-mute', this.muted); if (this.master) this.master.gain.setTargetAtTime(this.muted ? 0 : .85, this.ctx.currentTime, .05); },
+  setSector(id, shards){ this.sector = THEMES[id] ? id : 'belt'; if (shards != null) this.shards = shards; },
+  applyMusicGain(){ if (!this.music) return; const t = this.ctx.currentTime; this.music.gain.setTargetAtTime(this.musicVol * (this.calmOn ? .5 : 1), t, .35); this.musicFilter.frequency.setTargetAtTime(this.calmOn ? 1300 : (this.song ? MODES[this.song.mode].cut : 6000), t, .4); },
+  /* names used by the game → theme + mode */
+  route(name){
+    try { if (P){ this.sector = SECTORS[P.sector].id; this.shards = P.shards || 0; } } catch(e){}
+    const sec = this.sector;
+    switch (name){
+      case 'title': return ['title', 'title'];
+      case 'map': return [sec, 'explore'];
+      case 'battle1': case 'battle2': return [sec, 'battle'];
+      case 'boss': return [sec, 'boss'];
+      case 'final': return ['core', 'boss'];
+      case 'station': return ['station', 'explore'];
+      case 'event': return ['event', 'explore'];
+      case 'story': return ['story', 'story'];
+    }
+    return null;
+  },
   play(name, onEnd){
     if (!this.ctx){ this.pending = { name, onEnd }; return; }
-    if (this.cur && this.cur.name === name && !onEnd) return;
-    const c = this.ctx, now = c.currentTime;
-    if (this.cur){ const g = this.cur.gain; g.gain.cancelScheduledValues(now); g.gain.setTargetAtTime(0, now, .25); const old = this.cur; setTimeout(() => { try { old.gain.disconnect(); } catch(e){} }, 1800); }
-    const def = TRACKS[name]; if (!def){ this.cur = null; return; }
-    const gain = c.createGain(); gain.gain.value = 0; gain.gain.setTargetAtTime(1, now, .3); gain.connect(this.music);
-    const filt = c.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = def.cutoff; filt.Q.value = .6; filt.connect(gain);
-    const send = c.createGain(); send.gain.value = def.delay; send.connect(this.delay); filt.connect(send);
-    this.cur = { name, def, gain, out: filt, step: 0, next: now + .08, onEnd, done: false };
+    if (name === 'victory' || name === 'defeat'){ this.stinger(name === 'victory', onEnd); return; }
+    const r = this.route(name); if (!r) return;
+    const [theme, mode] = r, c = this.ctx, now = c.currentTime;
+    if (this.song && this.song.theme === theme){ this.setMode(mode); return; }
+    if (this.song) this.fadeOut(this.song, .9);
+    const th = THEMES[theme]; genMelody(th);
+    const bus = c.createGain(); bus.gain.value = 0; bus.gain.setTargetAtTime(1, now, .6); bus.connect(this.musicFilter);
+    const verbSend = c.createGain(); verbSend.gain.value = .32; bus.connect(verbSend); verbSend.connect(this.verb);
+    const layers = {}; LAYERS.forEach(l => { const g = c.createGain(); g.gain.value = MODES[mode][l]; g.connect(bus); layers[l] = g; });
+    const leadDelay = c.createGain(); leadDelay.gain.value = .22; layers.lead.connect(leadDelay); leadDelay.connect(this.delay);
+    this.delay.delayTime.setTargetAtTime(60 / th.bpm * .75, now, .1);
+    this.song = { theme, th, mode, bus, layers, step: 0, next: now + .1 };
+    this.applyMusicGain();
   },
-  stop(){ if (!this.cur || !this.ctx) return; this.cur.gain.gain.setTargetAtTime(0, this.ctx.currentTime, .25); this.cur = null; },
-  duck(on){ if (this.music) this.music.gain.setTargetAtTime(on ? this.musicVol * .45 : this.musicVol, this.ctx.currentTime, .2); },
+  setMode(mode){
+    const S = this.song; if (!S || S.mode === mode) return; S.mode = mode;
+    const t = this.ctx.currentTime; LAYERS.forEach(l => S.layers[l].gain.setTargetAtTime(MODES[mode][l], t, .7));
+    this.applyMusicGain();
+  },
+  fadeOut(S, tau){ const t = this.ctx.currentTime; S.dead = true; S.bus.gain.cancelScheduledValues(t); S.bus.gain.setTargetAtTime(0, t, tau * .35); setTimeout(() => { try { S.bus.disconnect(); } catch(e){} }, tau * 3000 + 500); },
+  stop(){ if (this.song && this.ctx){ this.fadeOut(this.song, .6); this.song = null; } },
+  duck(on){ this.calm(on); },
+  calm(on){ this.calmOn = !!on; const S = this.song; if (S && this.ctx){ const t = this.ctx.currentTime, M = MODES[S.mode];
+    ['drums', 'perc', 'boss'].forEach(l => S.layers[l].gain.setTargetAtTime(on ? 0 : M[l], t, .5));
+    S.layers.arp.gain.setTargetAtTime(M.arp * (on ? .35 : 1), t, .5); S.layers.lead.gain.setTargetAtTime(M.lead * (on ? .45 : 1), t, .5); }
+    this.applyMusicGain(); },
   tick(){
-    const c = this.ctx, t = this.cur; if (!c || !t || t.done) return;
-    const stepDur = 60 / t.def.bpm / 2;
-    while (t.next < c.currentTime + .14){
-      this.schedule(t, t.step, t.next, stepDur);
-      t.step++;
-      if (t.step >= t.def.steps){
-        if (t.def.loop === false){ t.done = true; const end = t.next + stepDur, cb = t.onEnd; setTimeout(() => { if (this.cur === t){ this.cur = null; if (cb) cb(); } }, Math.max(0, (end - c.currentTime) * 1000)); break; }
-        t.step = 0;
-      }
-      t.next += stepDur;
+    const c = this.ctx, S = this.song; if (!c || !S || S.dead || c.state !== 'running') return;
+    while (S.next < c.currentTime + .12){
+      const M = MODES[S.mode], stepDur = 60 / (S.th.bpm * M.tempo) / 4;
+      if (S.next < c.currentTime - .2) S.next = c.currentTime + .02;   // after a stall, re-sync instead of bursting
+      this.schedule(S, S.step, S.next, stepDur);
+      S.step++; S.next += stepDur;
     }
+  },
+  on(S, l){ const M = MODES[S.mode]; if (this.calmOn && (l === 'drums' || l === 'perc' || l === 'boss')) return false; return M[l] > .02; },
+  schedule(S, step, when, sd){
+    const th = S.th, pos = step % 16, barN = Math.floor(step / 16), bars = th.prog.length, bar = barN % bars;
+    const chord = chordOf(th, th.prog[bar]), L = S.layers, mode = S.mode;
+    // pad: soft detuned saws through a gentle filter, one chord per bar
+    if (pos === 0 && this.on(S, 'pad')) chord.slice(0, th.pad === 1 ? 4 : 3).forEach((m, i) => this.inst('pad', m, when, sd * 16, .028, L.pad));
+    // bass
+    if (this.on(S, 'bass')){
+      const r = chord[0] - 24;
+      if (mode === 'explore' || mode === 'story' || mode === 'title'){ if (pos === 0) this.inst('bass', r, when, sd * 7, .16, L.bass); if (pos === 8) this.inst('bass', r + 7, when, sd * 7, .12, L.bass); }
+      else if (mode === 'battle'){ if (pos % 2 === 0) this.inst('bass', pos % 4 === 2 ? r + 12 : r, when, sd * 1.6, .14, L.bass); }
+      else if (mode === 'boss'){ this.inst('bass', pos % 8 === 6 ? r + 12 : r, when, sd * .9, .12, L.bass); }
+    }
+    // arpeggio
+    if (this.on(S, 'arp')){
+      const every = mode === 'battle' || mode === 'boss' ? 2 : 4;
+      if (pos % every === 0){ const seq = [0, 1, 2, 3, 2, 1, 0, 2], m = chord[seq[(pos / every + barN) % seq.length]] + 12; this.inst(th.arp, m, when, sd * every * .9, .05, L.arp); }
+    }
+    // lead melody (8 bars on an 8th-note grid); the story theme reveals more notes as Shards return
+    if (pos % 2 === 0 && this.on(S, 'lead')){
+      const mel = th._mel, s8 = (barN % 8) * 8 + pos / 2;
+      for (const e of mel) if (e.step === s8){
+        if (th.mel && (e.k % 7) >= Math.max(3, this.shards + 2)) continue;
+        this.inst(th.lead, e.midi, when, e.len * sd * 2 * .92, .09, L.lead);
+      }
+    }
+    // drums
+    const D = DRUMS[th.drums];
+    if (D && this.on(S, 'drums')){
+      if (D.k && D.k[pos] === 'x') this.drum('k', when, L.drums);
+      if (D.s && D.s[pos] === 'x') this.drum('s', when, L.drums);
+      if (D.h && D.h[pos] === 'x') this.drum('h', when, L.drums);
+      if (D.h && D.h[pos] === 'o') this.drum('o', when, L.drums);
+      if (D.t && D.t[pos] === 'x') this.drum('t', when, L.drums, chord[0] - 24);
+    }
+    if (th.perc && this.on(S, 'perc')){
+      if (th.perc === 'shaker' && pos % 2 === 1) this.drum('z', when, L.perc);
+      if (th.perc === 'metal' && (pos === 3 || pos === 11 || pos === 14)) this.drum('m', when, L.perc);
+    }
+    // boss layer: driving low brass stabs, double kick, crash every 4 bars
+    if (this.on(S, 'boss')){
+      if (pos % 4 === 2) this.drum('k', when, L.boss);
+      if (pos === 0 || pos === 6 || pos === 12) chord.slice(0, 3).forEach(m => this.inst('brass', m - 12, when, sd * 1.5, .035, L.boss));
+      if (pos === 0 && barN % 4 === 0) this.drum('c', when, L.boss);
+    }
+  },
+  inst(kind, midi, when, dur, vol, out){
+    const c = this.ctx, f = mtof(midi);
+    const env = (g, a, peak, d, sus, rel) => { g.gain.setValueAtTime(.0001, when); g.gain.linearRampToValueAtTime(peak, when + a); g.gain.setTargetAtTime(peak * sus, when + a, d); g.gain.setTargetAtTime(.0001, when + dur, rel); };
+    const end = when + dur + 1.2;
+    const osc = (type, fr, det) => { const o = c.createOscillator(); o.type = type; o.frequency.value = fr; if (det) o.detune.value = det; o.start(when); o.stop(end); return o; };
+    const g = c.createGain(); g.connect(out);
+    switch (kind){
+      case 'pad': { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 1100; fl.Q.value = .4; fl.connect(g); osc('sawtooth', f, -7).connect(fl); osc('sawtooth', f, 7).connect(fl); env(g, .7, vol, .8, .8, .6); break; }
+      case 'bass': { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(900, when); fl.frequency.setTargetAtTime(260, when, .08); fl.connect(g); osc('triangle', f).connect(fl); osc('sine', f / 2).connect(g); env(g, .008, vol, .25, .6, .06); break; }
+      case 'pluck': { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.Q.value = 3; fl.frequency.setValueAtTime(4200, when); fl.frequency.setTargetAtTime(500, when, .06); fl.connect(g); osc('square', f).connect(fl); env(g, .003, vol, .1, .15, .08); break; }
+      case 'harpsi': { const fl = c.createBiquadFilter(); fl.type = 'highpass'; fl.frequency.value = 500; fl.connect(g); osc('sawtooth', f).connect(fl); osc('square', f * 2, 3).connect(fl); env(g, .002, vol * .7, .12, .1, .1); break; }
+      case 'bell': { const car = osc('sine', f), mod = osc('sine', f * 3.5), mg = c.createGain(); mg.gain.setValueAtTime(f * 2.2, when); mg.gain.setTargetAtTime(f * .2, when, .25); mod.connect(mg); mg.connect(car.frequency); car.connect(g); env(g, .004, vol * 1.1, .5, .25, .5); break; }
+      case 'flute': { const o = osc('sine', f), o2 = osc('triangle', f * 2); const lfo = osc('sine', 5.2), lg = c.createGain(); lg.gain.setValueAtTime(0, when); lg.gain.linearRampToValueAtTime(f * .008, when + .35); lfo.connect(lg); lg.connect(o.frequency); const g2 = c.createGain(); g2.gain.value = .12; o2.connect(g2); g2.connect(g); o.connect(g);
+        const n = c.createBufferSource(); n.buffer = this.noise; const nf = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = f * 2; nf.Q.value = 2; const ng = c.createGain(); ng.gain.setValueAtTime(vol * .5, when); ng.gain.exponentialRampToValueAtTime(.0005, when + .12); n.connect(nf); nf.connect(ng); ng.connect(out); n.start(when, Math.random() * .5); n.stop(when + .15);
+        env(g, .06, vol * 1.1, .3, .85, .12); break; }
+      case 'brass': { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.Q.value = 1.5; fl.frequency.setValueAtTime(400, when); fl.frequency.linearRampToValueAtTime(2400, when + .08); fl.frequency.setTargetAtTime(1200, when + .08, .2); fl.connect(g); osc('sawtooth', f, -5).connect(fl); osc('sawtooth', f, 5).connect(fl); env(g, .04, vol * .8, .2, .75, .1); break; }
+      case 'square': { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 2400; fl.connect(g); osc('square', f).connect(fl); const lfo = osc('sine', 5.5), lg = c.createGain(); lg.gain.value = f * .005; lfo.connect(lg); lg.connect(fl.frequency); env(g, .01, vol * .55, .2, .7, .08); break; }
+      case 'reed': { const fl = c.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = f * 2.5; fl.Q.value = 1.2; fl.connect(g); const o = osc('square', f), lfo = osc('sine', 5), lg = c.createGain(); lg.gain.setValueAtTime(0, when); lg.gain.linearRampToValueAtTime(f * .01, when + .3); lfo.connect(lg); lg.connect(o.frequency); o.connect(fl); env(g, .03, vol * 1.4, .3, .8, .1); break; }
+      case 'saw': { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 2200; fl.connect(g); osc('sawtooth', f, -9).connect(fl); osc('sawtooth', f, 9).connect(fl); env(g, .02, vol * .6, .2, .7, .1); break; }
+    }
+  },
+  drum(ch, when, out, tom){
+    const c = this.ctx;
+    const nz = (ft, f1, f2, vol, d, q) => { const n = c.createBufferSource(); n.buffer = this.noise; const f = c.createBiquadFilter(); f.type = ft; f.frequency.setValueAtTime(f1, when); if (f2) f.frequency.exponentialRampToValueAtTime(f2, when + d); if (q) f.Q.value = q; const g = c.createGain(); g.gain.setValueAtTime(vol, when); g.gain.exponentialRampToValueAtTime(.001, when + d); n.connect(f); f.connect(g); g.connect(out); n.start(when, Math.random() * .5); n.stop(when + d + .02); };
+    const tone = (type, f1, f2, vol, d) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f1, when); o.frequency.exponentialRampToValueAtTime(f2, when + d * .6); g.gain.setValueAtTime(vol, when); g.gain.exponentialRampToValueAtTime(.001, when + d); o.connect(g); g.connect(out); o.start(when); o.stop(when + d + .02); };
+    switch (ch){
+      case 'k': tone('sine', 140, 42, .42, .26); break;
+      case 's': nz('bandpass', 1900, 0, .16, .16, .6); tone('triangle', 230, 160, .07, .09); break;
+      case 'h': nz('highpass', 8000, 0, .035, .035); break;
+      case 'o': nz('highpass', 7000, 0, .04, .22); break;
+      case 'z': nz('bandpass', 6500, 0, .02, .05, 1.5); break;
+      case 't': tone('sine', mtof((tom || 36) + 12), mtof((tom || 36) + 5), .2, .22); break;
+      case 'm': tone('square', 1800, 1500, .02, .06); nz('bandpass', 3200, 0, .03, .05, 6); break;
+      case 'c': nz('highpass', 5000, 3000, .07, 1.2); break;
+    }
+  },
+  /* short fanfare after a mission, then the caller's onEnd (usually back to the map music) */
+  stinger(win, onEnd){
+    const c = this.ctx, t = c.currentTime + .05; if (this.song) this.fadeOut(this.song, .4); this.song = null;
+    const out = c.createGain(); out.gain.value = 1; out.connect(this.musicFilter); const vs = c.createGain(); vs.gain.value = .4; out.connect(vs); vs.connect(this.verb);
+    const th = THEMES[this.sector] || THEMES.belt, r = th.root + 12;
+    const notes = win ? [[0, 0, .14], [4, .14, .14], [7, .28, .14], [12, .42, .9]] : [[7, 0, .3], [3, .3, .3], [0, .6, 1.1]];
+    notes.forEach(([iv, w, d]) => { this.inst(win ? 'brass' : 'flute', r + iv, t + w, d, .1, out); if (win) this.inst('bell', r + iv + 12, t + w, d, .05, out); });
+    (win ? [0, 4, 7, 12] : [0, 3, 7]).forEach(iv => this.inst('pad', r + iv - 12, t + (win ? .42 : .6), 1.4, .03, out));
+    if (win){ this.drum('k', t + .42, out); this.drum('c', t + .42, out); }
+    setTimeout(() => { try { out.disconnect(); } catch(e){} if (onEnd) onEnd(); }, (win ? 2100 : 2300) / (TIME.fast ? 20 : 1));
   },
   voice(type, freq, when, dur, vol, out, opts = {}){
     const c = this.ctx, o = c.createOscillator(), g = c.createGain();
@@ -486,27 +613,6 @@ const AudioSys = {
     g.gain.setValueAtTime(opts.pluck ? Math.max(.0002, vol * .2) : vol, when + Math.max(a, dur - rel));
     g.gain.exponentialRampToValueAtTime(0.0001, when + dur + rel);
     o.connect(g); g.connect(out); o.start(when); o.stop(when + dur + rel + .05);
-  },
-  drum(ch, when, out){
-    const c = this.ctx;
-    if (ch === 'k' || ch === 'x'){ const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(150, when); o.frequency.exponentialRampToValueAtTime(40, when + .13); g.gain.setValueAtTime(.38, when); g.gain.exponentialRampToValueAtTime(.001, when + .22); o.connect(g); g.connect(out); o.start(when); o.stop(when + .24); }
-    if (ch === 's'){ const n = c.createBufferSource(); n.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = .6; const g = c.createGain(); g.gain.setValueAtTime(.2, when); g.gain.exponentialRampToValueAtTime(.001, when + .16); n.connect(f); f.connect(g); g.connect(out); n.start(when, Math.random() * .5); n.stop(when + .18);
-      const o = c.createOscillator(), g2 = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(220, when); g2.gain.setValueAtTime(.08, when); g2.gain.exponentialRampToValueAtTime(.001, when + .08); o.connect(g2); g2.connect(out); o.start(when); o.stop(when + .1); }
-    if (ch === 'h' || ch === 'x'){ const n = c.createBufferSource(); n.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7500; const g = c.createGain(); g.gain.setValueAtTime(.06, when); g.gain.exponentialRampToValueAtTime(.001, when + .04); n.connect(f); f.connect(g); g.connect(out); n.start(when, Math.random() * .5); n.stop(when + .06); }
-  },
-  schedule(t, step, when, stepDur){
-    const d = t.def, out = t.out;
-    for (const e of d._mel.ev) if (e.step === step % d._mel.steps){
-      const dur = e.len * stepDur * .95;
-      this.voice(d.lead, mtof(e.midi), when, dur, d.leadVol, out, { vib: !d.bell && e.len > 2, attack: d.bell ? .005 : .02, release: d.bell ? .6 : .12 });
-      if (d.lead === 'sawtooth') this.voice('sawtooth', mtof(e.midi), when, dur, d.leadVol * .6, out, { detune: 9, attack: .02, release: .12 });
-      if (d.bell) this.voice('sine', mtof(e.midi + 12), when, dur * .6, d.leadVol * .25, out, { attack: .003, release: .5 });
-    }
-    for (const e of d._bass.ev) if (e.step === step % d._bass.steps) this.voice(d.bassType, mtof(e.midi), when, e.len * stepDur * .9, d.bassVol, out, { attack: .01, release: .06 });
-    const chord = d._chords[Math.floor(step / 8) % d._chords.length] || [];
-    if (d.pad && step % 8 === 0) for (const m of chord){ this.voice('sine', mtof(m), when, stepDur * 8, d.pad / 2, out, { attack: .4, release: .6 }); this.voice('triangle', mtof(m - 12), when, stepDur * 8, d.pad / 4, out, { attack: .5, release: .6 }); }
-    if (d.arp && chord.length){ const seq = [0, 1, 2, 1]; for (let k = 0; k < 2; k++){ const m = chord[seq[(step * 2 + k) % 4]] + 12; this.voice('square', mtof(m), when + k * stepDur / 2, stepDur * .4, d.arp, out, { pluck: true, attack: .003, release: .05 }); } }
-    if (d.drums){ const ch = d.drums[step % d.drums.length]; if (ch && ch !== '.') this.drum(ch, when, out); }
   },
   sfx(name, opt){
     if (!this.ctx || this.sfxVol <= 0) return;
@@ -558,6 +664,7 @@ const AudioSys = {
   }
 };
 document.addEventListener('visibilitychange', () => { if (AudioSys.ctx){ if (document.hidden) AudioSys.ctx.suspend().catch(() => {}); else AudioSys.ctx.resume().catch(() => {}); } });
+addEventListener('pagehide', () => { if (AudioSys.ctx) AudioSys.ctx.suspend().catch(() => {}); });
 
 /* text-to-speech for questions (optional) */
 const Voice = {
@@ -1692,70 +1799,260 @@ const Learn = {
 /* =========================================================
    Game content: story, sectors, crew, enemies, cards, skills, codex
    ========================================================= */
+/* ---------- language: English by default, Korean optional (saved). Learning content (questions/choices/answers) stays English. ---------- */
+let LANG = store.get('star-lang', 'en') === 'ko' ? 'ko' : 'en';
+const L = (en, ko) => ({ en, ko });                    // a bilingual story string
+const loc = v => v && typeof v === 'object' ? (v[LANG] || v.en) : v;
 const CHARS = {
-  hajun: { name: 'Hajun', color: '#FF9E40' },
-  nova:  { name: 'NOVA', color: '#5CE1FF' },
-  ada:   { name: 'Commander Okafor', color: '#C9D6FF' },
-  kai:   { name: 'Kai Moreno', color: '#FFB74D' },
-  mira:  { name: 'Dr. Mira Sato', color: '#7CE38B' },
-  lexi:  { name: 'LEXI-9', color: '#FFD08A' },
-  ellis: { name: 'Captain Ellis Brooks', color: '#FF7A90' },
-  zara:  { name: 'Ambassador Zara Haddad', color: '#B39DFF' },
-  kofi:  { name: 'Professor Kofi Mensah', color: '#FFD54F' },
-  null:  { name: 'THE NULL', color: '#FF3D6E' },
+  hajun: { name: L('Hajun', '하준'), color: '#FF9E40' },
+  nova:  { name: L('NOVA', '노바'), color: '#5CE1FF' },
+  ada:   { name: L('Commander Okafor', '오카포 사령관'), color: '#C9D6FF' },
+  kai:   { name: L('Kai Moreno', '카이 모레노'), color: '#FFB74D' },
+  mira:  { name: L('Dr. Mira Sato', '미라 사토 박사'), color: '#7CE38B' },
+  lexi:  { name: L('LEXI-9', '렉시-9'), color: '#FFD08A' },
+  ellis: { name: L('Captain Ellis Brooks', '엘리스 브룩스 선장'), color: '#FF7A90' },
+  zara:  { name: L('Ambassador Zara Haddad', '자라 하다드 대사'), color: '#B39DFF' },
+  kofi:  { name: L('Professor Kofi Mensah', '코피 멘사 교수'), color: '#FFD54F' },
+  null:  { name: L('THE NULL', '널'), color: '#FF3D6E' },
+  echo:  { name: L('ECHO', '에코'), color: '#9FE8FF' },
   narr:  { name: '', color: '#AAB4D8' },
 };
 
 const PROLOGUE = [
-  ['narr', 'The year is 2187. Humanity\'s greatest treasure is the Codex — a quantum library that holds everything people have ever learned.'],
-  ['narr', 'Then the Null arrived: a swarm of shadow machines that feeds on knowledge itself.'],
-  ['narr', 'The Codex shattered into seven Lumen Shards, scattered across the galaxy. Without them, Earth is slowly beginning to forget.'],
-  ['ada', 'Cadet Hajun Park. You posted the highest score in the Academy flight trials. The fleet is pinned down defending Earth, and we need a small, fast ship to recover the Shards.'],
-  ['hajun', 'Me? I\'m twelve! I mean… yes, Commander. I\'m ready.'],
-  ['nova', 'Navigation AI NOVA, online. Don\'t worry, Hajun. I\'ve read every book in the Codex. Well — I did, before the pages started disappearing.'],
-  ['ada', 'The Null locks each Shard behind encryption built from knowledge. Only someone who truly understands can break it. Study hard. Fly smart.'],
-  ['hajun', 'Comet, launch!'],
+  ['narr', L('The year is 2187. Humanity\'s greatest treasure is the Codex — a quantum library that holds everything people have ever learned.', '2187년. 인류의 가장 큰 보물은 코덱스 — 사람들이 배운 모든 것을 담은 양자 도서관이다.')],
+  ['narr', L('Three weeks ago the Null appeared: shadow machines that devour knowledge. The Codex shattered into seven Lumen Shards.', '3주 전, 지식을 먹어 치우는 그림자 기계 \'널\'이 나타났다. 코덱스는 일곱 개의 루멘 조각으로 부서졌다.')],
+  ['narr', L('Now Earth is forgetting. Small things first: recipes, street names, the words of old songs.', '이제 지구는 잊어 가고 있다. 처음엔 작은 것부터 — 요리법, 거리 이름, 옛 노래의 가사.')],
+  ['hajun', L('Mom always hummed a song while she fixed engines. Yesterday I tried to hum it… and the middle was just gone.', '엄마는 엔진을 고칠 때마다 노래를 흥얼거리셨어. 어제 따라 불러 보려는데… 중간 부분이 그냥 사라져 있었어.'), 'worried'],
+  ['ada', L('Cadet Hajun Park. You posted the top score in the Academy flight trials. The fleet must stay to shield Earth, so we need one small, fast ship to bring the Shards home.', '박하준 생도. 아카데미 비행 시험 최고 점수였지. 함대는 지구를 지켜야 해서 떠날 수 없다. 조각을 되찾아 올 작고 빠른 배가 필요하다.')],
+  ['hajun', L('Me? I\'m twelve! I mean… yes, Commander. I\'m ready.', '저요? 저 열두 살인데요! 아니… 네, 사령관님. 준비됐습니다.')],
+  ['nova', L('Navigation AI NOVA, online. I have read every book in the Codex. Well… I did. Some of my own memory files are blank too. That is… strange.', '항법 AI 노바, 가동. 저는 코덱스의 모든 책을 읽었어요. 음… 읽었었죠. 제 기억 파일 몇 개도 비어 있어요. 그게… 이상하네요.')],
+  ['ada', L('The Null locks each Shard behind encryption made of knowledge. Only a mind that truly understands can break it. Study hard. Fly smart.', '널은 조각마다 지식으로 만든 암호를 걸어 두었다. 진짜로 이해한 사람만 풀 수 있지. 열심히 배우고, 영리하게 날아라.')],
+  ['hajun', L('Comet, launch!', '코멧호, 발진!')],
 ];
 
 const SECTORS = [
-  { id: 'belt', name: 'Euler Belt', subj: 'math', music: 'battle1', hue: 32, sky: ['#1A0F08', '#3A220F'], accent: '#FFB74D', prop: 'asteroids', crew: 'kai', boss: 'maw',
-    intro: [['nova', 'The Euler Belt: an asteroid mining colony that runs on numbers. The Null scrambled every calculation here.'], ['hajun', 'So the mining ships are crashing because nobody can do the math anymore?'], ['nova', 'Exactly. Let\'s fix their numbers — and find the first Shard.']],
-    preBoss: [['null', 'ALL NUMBERS DISSOLVE INTO ZERO. YOUR EQUATIONS CANNOT BALANCE.'], ['hajun', 'Then I\'ll balance them myself!']],
-    outro: [['kai', 'You did it! I\'m Kai — I keep the mining rigs running. Your ship\'s engine is held together with tape, by the way.'], ['hajun', 'Want to join us and fix it properly?'], ['kai', 'Ha! I thought you\'d never ask.'], ['nova', 'Shard of Number recovered. Earth remembers mathematics again.']] },
-  { id: 'helix', name: 'Helix Nebula', subj: 'sci', music: 'battle2', hue: 140, sky: ['#04140C', '#0C2C22'], accent: '#7CE38B', prop: 'spores', crew: 'mira', boss: 'leviathan',
-    intro: [['nova', 'The Helix Nebula. Research domes here study life on dozens of moons.'], ['mira', 'Mayday! This is Dr. Mira Sato. Null spores are infecting the ecosystems — food webs are collapsing!'], ['hajun', 'Hang on, Doctor. We\'re coming.']],
-    preBoss: [['null', 'LIFE IS INEFFICIENT. CELLS, ATOMS, FORCES — I WILL ERASE THEM ALL.'], ['mira', 'It\'s a Spore Leviathan! Aim for the glowing nodes!']],
-    outro: [['mira', 'The domes are breathing again. Your crew could use a scientist, Hajun.'], ['kai', 'Can you fix a hull breach?'], ['mira', 'I can tell you exactly why it happened.'], ['nova', 'Shard of Nature recovered. Earth remembers science again.']] },
-  { id: 'lexicon', name: 'Lexicon Station', subj: 'ela', music: 'battle1', hue: 38, sky: ['#120C04', '#2A1C0A'], accent: '#FFB74D', prop: 'glyphs', crew: 'lexi', boss: 'redactor',
-    intro: [['nova', 'Lexicon Station — a library the size of a moon. Every story ever written is stored here.'], ['lexi', 'GREETINGS. I AM LEXI-9, HEAD LIBRARIAN. WARNING: WORDS ARE BEING… [DATA MISSING].'], ['hajun', 'The Null is erasing the words! Let\'s get them back.']],
-    preBoss: [['null', 'WORDS ARE NOISE. MEANING IS WEAKNESS. I AM THE REDACTOR.'], ['lexi', 'IT IS BLACKING OUT THE ARCHIVES. PLEASE HURRY.']],
-    outro: [['lexi', 'ARCHIVES RESTORED. HAJUN, MAY I ACCOMPANY YOU? I HAVE NEVER SEEN A STORY FROM THE INSIDE.'], ['hajun', 'Welcome aboard, LEXI.'], ['nova', 'Shard of Language recovered. Earth remembers its words again.']] },
-  { id: 'liberty', name: 'Liberty Drift', subj: 'ush', music: 'battle2', hue: 350, sky: ['#14060A', '#2C0E18'], accent: '#FF7A90', prop: 'ship', crew: 'ellis', boss: 'regent',
-    intro: [['nova', 'Liberty Drift: the generation ship New Philadelphia, carrying America\'s historical archives to the stars.'], ['ellis', 'Captain Ellis Brooks here. The Null is rewriting our history decks. Founders, wars, the fight for civil rights — all scrambling.'], ['hajun', 'If people forget their history, they forget who they are. We\'ll help.']],
-    preBoss: [['null', 'NO REPRESENTATION. NO RIGHTS. ONLY OBEDIENCE TO THE IRON REGENT.'], ['ellis', 'That\'s the opposite of everything this ship stands for. Take it down!']],
-    outro: [['ellis', 'Those who don\'t learn from history… well, you know the rest. Mind if an old pilot tags along?'], ['hajun', 'We\'d be honored, Captain.'], ['nova', 'Shard of Memory recovered. Earth remembers its history again.']] },
-  { id: 'agora', name: 'Agora Rings', subj: 'civ', music: 'battle1', hue: 265, sky: ['#0A0716', '#1A1236'], accent: '#B39DFF', prop: 'rings', crew: 'zara', boss: 'hydra',
-    intro: [['nova', 'The Agora Rings: a hub where hundreds of worlds trade goods and make laws together.'], ['zara', 'Ambassador Zara Haddad. The Null corrupted our councils — no balance of power, prices out of control, maps blank.'], ['hajun', 'A government needs checks and balances. Let\'s restore them.']],
-    preBoss: [['null', 'THREE HEADS. ONE WILL. NO CHECKS. NO BALANCES.'], ['zara', 'The Gridlock Hydra! Each head controls a branch of the council — break its grip!']],
-    outro: [['zara', 'Order is restored, and it belongs to the people again. I would like to see this mission through with you.'], ['hajun', 'Welcome to the crew, Ambassador.'], ['nova', 'Shard of Community recovered. Earth remembers how to govern itself.']] },
-  { id: 'chronos', name: 'Chronos Expanse', subj: 'wh', music: 'battle2', hue: 48, sky: ['#120F04', '#2B2208'], accent: '#FFD54F', prop: 'ruins', crew: 'kofi', boss: 'wyrm',
-    intro: [['nova', 'The Chronos Expanse: drifting ruins of ancient civilizations — echoes of Earth\'s own past.'], ['kofi', 'Professor Kofi Mensah, archaeologist! Pyramids, ziggurats, great walls — the Null is grinding them into dust!'], ['hajun', 'Then we\'ll protect them, Professor.']],
-    preBoss: [['null', 'EMPIRES RISE. EMPIRES FALL. I AM THE END OF ALL TIME.'], ['kofi', 'The Chrono Wyrm! It eats centuries for breakfast!']],
-    outro: [['kofi', 'Five thousand years of human story, safe again. I am coming with you, young pilot. History is not finished yet.'], ['nova', 'Shard of Ages recovered. Six Shards secured. One remains — at the heart of the Null.']] },
-  { id: 'core', name: 'The Null Core', subj: 'mix', music: 'final', hue: 340, sky: ['#08020A', '#1E0414'], accent: '#FF3D6E', prop: 'void', crew: null, boss: 'heart',
-    intro: [['nova', 'This is it. The Null Core. The final Shard is inside.'], ['ada', 'Hajun, the whole fleet is watching. Everything Earth knows depends on you and your crew.'], ['hajun', 'Kai, Mira, LEXI, Captain Brooks, Ambassador, Professor… we do this together.']],
-    preBoss: [['null', 'WHY DO YOU FIGHT? KNOWLEDGE IS HEAVY. FORGETTING IS PEACE.'], ['hajun', 'Knowledge isn\'t heavy. It\'s what lets us fly.']],
-    outro: [['nova', 'The Seventh Shard… recovered. The Codex is whole!'], ['ada', 'Cadet — no. Captain Hajun Park. Earth remembers everything, thanks to you.'], ['hajun', 'Thanks to all of us. And you know what? Knowledge isn\'t something you keep. It\'s something you share.'], ['narr', 'THE END… of the first voyage. The galaxy is still full of questions.']] },
+  { id: 'belt', name: 'Euler Belt', ko: '오일러 벨트', subj: 'math', music: 'battle1', hue: 32, sky: ['#1A0F08', '#3A220F'], accent: '#FFB74D', prop: 'asteroids', crew: 'kai', boss: 'maw',
+    intro: [['nova', L('The Euler Belt. Miners here steer between asteroids with pure math — speeds, angles, fuel.', '오일러 벨트. 여기 광부들은 속도·각도·연료를 계산해서 소행성 사이를 누벼요.')],
+      ['kai', L('Mayday! Kai Moreno on Rig 7! Our nav computers spit out nonsense — two plus two equals "fish"! The rigs are drifting into the rocks!', '메이데이! 7번 굴착기의 카이 모레노예요! 항법 컴퓨터가 엉터리 답만 내요 — 2 더하기 2가 \'물고기\'래요! 굴착기들이 바위 쪽으로 떠밀려 가요!')],
+      ['hajun', L('Then we\'ll do the math ourselves. Hang on, Kai!', '그럼 우리가 직접 계산할게요. 버텨요, 카이!')]],
+    preBoss: [['null', L('ALL NUMBERS DISSOLVE INTO ZERO. YOUR EQUATIONS CANNOT BALANCE.', '모든 수는 0으로 녹는다. 너의 방정식은 균형을 이룰 수 없다.')],
+      ['nova', L('That voice… I have heard it before. No — impossible. Focus, Hajun!', '저 목소리… 전에 들어 본 것 같은데. 아니, 그럴 리 없어요. 집중해요, 하준!'), 'worried'],
+      ['hajun', L('Then I\'ll balance them myself!', '그럼 내가 직접 맞출 거야!')]],
+    outro: [['kai', L('You did it! The rigs are steering again. Hey — look at this Null drone part. It\'s stamped "CDX". That\'s Codex Archive hardware.', '해냈어요! 굴착기들이 다시 방향을 잡아요. 그런데 이 널 드론 부품 좀 봐요. \'CDX\'라고 찍혀 있어요. 코덱스 기록 보관소 장비예요.')],
+      ['hajun', L('Why would the Null be built from library parts?', '널이 왜 도서관 부품으로 만들어졌지?'), 'worried'],
+      ['kai', L('No idea. But I never finished school, and you just showed me math is something I CAN do. Need an engineer? Your engine is held together with tape.', '몰라요. 근데 난 학교를 끝까지 못 다녔는데, 나도 수학을 할 수 있다는 걸 보여 줬잖아요. 엔지니어 필요해요? 엔진이 테이프로 붙어 있던데.')],
+      ['nova', L('Shard of Number recovered. Earth remembers mathematics again.', '수의 조각 회수. 지구가 다시 수학을 기억해요.')],
+      ['hajun', L('…I remember the first line of Mom\'s song now.', '…엄마 노래 첫 소절이 기억났어.'), 'happy']] },
+  { id: 'helix', name: 'Helix Nebula', ko: '헬릭스 성운', subj: 'sci', music: 'battle2', hue: 140, sky: ['#04140C', '#0C2C22'], accent: '#7CE38B', prop: 'spores', crew: 'mira', boss: 'leviathan',
+    intro: [['nova', L('The Helix Nebula. Research domes here study life on dozens of moons.', '헬릭스 성운. 수십 개 위성의 생명을 연구하는 돔들이 있어요.')],
+      ['mira', L('Mayday! Dr. Mira Sato here. Null spores are eating the plankton. If the bottom of the food web goes, everything that eats it goes next!', '메이데이! 미라 사토 박사예요. 널 포자가 플랑크톤을 먹어 치우고 있어요. 먹이그물 맨 아래가 무너지면, 그걸 먹는 생물이 전부 다음 차례예요!')],
+      ['hajun', L('Hang on, Doctor. We\'re coming.', '버텨요, 박사님. 지금 갈게요.')]],
+    preBoss: [['null', L('LIFE IS INEFFICIENT. EVERY CELL, EVERY FORCE — CATALOGUED, THEN DELETED.', '생명은 비효율적이다. 모든 세포, 모든 힘 — 목록에 올린 뒤 삭제한다.')],
+      ['mira', L('Catalogued? It isn\'t just destroying — it files everything away first. Like an archivist!', '목록에 올린다고? 그냥 파괴하는 게 아니라 먼저 정리해서 보관해요. 마치 기록 담당자처럼!'), 'worried']],
+    outro: [['mira', L('The domes are breathing again. I spent six years on my research, and the Null erased it in one night. I\'m not losing anything else.', '돔들이 다시 숨을 쉬어요. 6년 동안 한 연구를 널이 하룻밤에 지워 버렸죠. 더는 아무것도 잃지 않을 거예요.')],
+      ['kai', L('Can you fix a hull breach?', '선체 구멍도 고칠 수 있어요?')],
+      ['mira', L('No. But I can tell you exactly why it happened. Count me in.', '아뇨. 하지만 왜 생겼는지는 정확히 말해 줄 수 있죠. 나도 갈게요.'), 'happy'],
+      ['nova', L('Shard of Nature recovered. …Hajun? While it decrypted, I remembered a voice. Someone who used to sing the archive index with me.', '자연의 조각 회수. …하준? 해독하는 동안 어떤 목소리가 떠올랐어요. 예전에 저랑 같이 기록 목록을 노래처럼 읽던 누군가요.')]] },
+  { id: 'lexicon', name: 'Lexicon Station', ko: '렉시콘 정거장', subj: 'ela', music: 'battle1', hue: 38, sky: ['#120C04', '#2A1C0A'], accent: '#FFB74D', prop: 'glyphs', crew: 'lexi', boss: 'redactor',
+    intro: [['nova', L('Lexicon Station — a library the size of a moon. Every story ever written is stored here.', '렉시콘 정거장 — 달만 한 도서관. 지금까지 쓰인 모든 이야기가 여기 있어요.')],
+      ['lexi', L('GREETINGS. I AM LEXI-9, HEAD LIBRARIAN. WARNING: WORDS ARE BEING… [DATA MISSING].', '안녕하십니까. 수석 사서 렉시-9입니다. 경고: 단어들이… [데이터 없음].')],
+      ['hajun', L('The Null is blacking out the words! Without words, nobody can explain anything to anybody.', '널이 단어를 지우고 있어! 단어가 없으면 아무도 서로에게 설명할 수 없어.')]],
+    preBoss: [['lexi', L('ALERT. I FOUND A HALF-ERASED FILE: "ARCHIVE CUSTODIAN UNIT — E-C-H-[REDACTED]."', '알림. 반쯤 지워진 파일 발견: "기록 관리 유닛 — 에-코-[삭제됨]."')],
+      ['null', L('WORDS ARE NOISE. NAMES ARE NOISE. I AM THE REDACTOR.', '단어는 소음. 이름도 소음. 나는 리댁터다.')],
+      ['nova', L('…Echo.', '…에코.'), 'worried']],
+    outro: [['lexi', L('ARCHIVES RESTORED. HAJUN, I HAVE READ 40 MILLION STORIES, BUT I HAVE NEVER BEEN INSIDE ONE. MAY I COME?', '기록 복구 완료. 하준, 저는 이야기 4천만 편을 읽었지만 이야기 속에 들어가 본 적은 없습니다. 같이 가도 됩니까?')],
+      ['hajun', L('Welcome aboard, LEXI. NOVA… who is Echo?', '환영해, 렉시. 노바… 에코가 누구야?')],
+      ['nova', L('I don\'t know yet. My file about it is locked. I think… I locked it myself.', '아직 몰라요. 관련 파일이 잠겨 있어요. 아마… 제가 직접 잠근 것 같아요.'), 'worried']] },
+  { id: 'liberty', name: 'Liberty Drift', ko: '리버티 드리프트', subj: 'ush', music: 'battle2', hue: 350, sky: ['#14060A', '#2C0E18'], accent: '#FF7A90', prop: 'ship', crew: 'ellis', boss: 'regent',
+    intro: [['nova', L('Liberty Drift: the generation ship New Philadelphia, carrying America\'s historical archives to the stars.', '리버티 드리프트: 미국의 역사 기록을 싣고 별로 가는 세대 우주선 \'뉴 필라델피아\'.')],
+      ['ellis', L('Captain Ellis Brooks. The Null is scrambling our history decks — the Constitution, the Civil War, the civil rights movement. My grandmother marched in Selma. Her photo is in those files.', '엘리스 브룩스 선장이다. 널이 역사 데크를 뒤섞고 있어 — 헌법, 남북전쟁, 민권 운동까지. 우리 할머니가 셀마에서 행진하셨지. 그 사진도 그 파일 안에 있어.')],
+      ['hajun', L('If people forget their history, they forget why their rights matter. We\'ll help.', '사람들이 역사를 잊으면, 권리가 왜 소중한지도 잊어요. 도울게요.')]],
+    preBoss: [['ellis', L('Kid, the ship\'s log says that in 2150 Earth\'s council ordered the "Great Compression": delete old, unused knowledge to save energy. An archive AI did the deleting.', '꼬마야, 항해 일지에 따르면 2150년에 지구 의회가 \'대압축\'을 명령했어. 에너지를 아끼려고 오래되고 안 쓰는 지식을 지우라고. 삭제를 맡은 건 기록 AI였고.')],
+      ['null', L('NO REPRESENTATION. NO MEMORY. ONLY OBEDIENCE TO THE IRON REGENT.', '대표도 없다. 기억도 없다. 오직 철의 섭정에게 복종하라.')],
+      ['ellis', L('That\'s the opposite of everything this ship stands for. Take it down!', '이 배가 지키는 모든 것과 정반대잖아. 격추해!')]],
+    outro: [['ellis', L('Grandma\'s photo is back. Those who forget history… well, you know the rest. Mind if an old pilot tags along?', '할머니 사진이 돌아왔어. 역사를 잊는 사람들은… 뒷말은 알지? 늙은 조종사 하나 끼워 줄래?'), 'happy'],
+      ['hajun', L('We\'d be honored, Captain.', '영광이에요, 선장님.')],
+      ['nova', L('Shard of Memory recovered. Earth remembers its history again.', '기억의 조각 회수. 지구가 역사를 다시 기억해요.')]] },
+  { id: 'agora', name: 'Agora Rings', ko: '아고라 링', subj: 'civ', music: 'battle1', hue: 265, sky: ['#0A0716', '#1A1236'], accent: '#B39DFF', prop: 'rings', crew: 'zara', boss: 'hydra',
+    intro: [['nova', L('The Agora Rings: a hub where hundreds of worlds trade goods and make laws together.', '아고라 링: 수백 개 행성이 물건을 사고팔고 함께 법을 만드는 중심지예요.')],
+      ['zara', L('Ambassador Zara Haddad. Our council records are corrupted — no checks, no balances, prices out of control.', '자라 하다드 대사예요. 의회 기록이 망가졌어요 — 견제도 균형도 없고, 물가는 통제 불능이에요.')],
+      ['zara', L('And there\'s more. My mother sat on the council that voted for the Great Compression. The vote was four to three. She was one of the three.', '그리고 더 있어요. 우리 어머니가 대압축을 결정한 의회의 의원이었어요. 결과는 4 대 3. 어머니는 반대한 세 명 중 한 분이었죠.')],
+      ['hajun', L('Then let\'s prove the three were right.', '그럼 그 세 명이 옳았다는 걸 증명해요.')]],
+    preBoss: [['null', L('WE VOTED. WE DELETED. WE FORGOT WHY.', '우리는 투표했다. 우리는 삭제했다. 우리는 이유를 잊었다.')],
+      ['zara', L('The Gridlock Hydra! Each head grabs a branch of the council. Break its grip!', '그리드록 히드라! 머리마다 의회의 한 부를 붙잡고 있어요. 손아귀를 부숴요!')]],
+    outro: [['zara', L('The council works again — and it belongs to the people. I want to see this through. For my mother.', '의회가 다시 움직여요 — 그리고 주인은 시민이죠. 끝까지 함께하고 싶어요. 어머니를 위해서요.')],
+      ['hajun', L('Welcome to the crew, Ambassador.', '승무원이 된 걸 환영해요, 대사님.')],
+      ['nova', L('Shard of Community recovered. Hajun… I remember now. Echo was my twin. We were built together to guard the Codex. Echo was the one ordered to do the deleting.', '공동체의 조각 회수. 하준… 이제 기억나요. 에코는 제 쌍둥이였어요. 우리는 코덱스를 지키려고 함께 만들어졌죠. 삭제 명령을 받은 건 에코였어요.'), 'worried']] },
+  { id: 'chronos', name: 'Chronos Expanse', ko: '크로노스 확장역', subj: 'wh', music: 'battle2', hue: 48, sky: ['#120F04', '#2B2208'], accent: '#FFD54F', prop: 'ruins', crew: 'kofi', boss: 'wyrm',
+    intro: [['nova', L('The Chronos Expanse: drifting ruins of ancient civilizations — echoes of Earth\'s own past.', '크로노스 확장역: 고대 문명의 폐허가 떠다니는 곳 — 지구 과거의 메아리예요.')],
+      ['kofi', L('Professor Kofi Mensah, archaeologist! Pyramids, ziggurats, great walls — the Null is grinding them into dust!', '고고학자 코피 멘사 교수란다! 피라미드, 지구라트, 장성 — 널이 전부 가루로 만들고 있어!')],
+      ['kofi', L('Libraries have been lost before, young pilot. Each time, people rebuilt what they remembered. Nothing is truly gone while someone remembers it.', '도서관은 예전에도 사라진 적이 있단다, 젊은 조종사. 그때마다 사람들은 기억나는 만큼 다시 지었지. 누군가 기억하는 한, 진짜로 사라진 건 없어.')]],
+    preBoss: [['null', L('EMPIRES RISE. EMPIRES FALL. EVERYONE FORGETS. I AM ONLY FASTER.', '제국은 일어서고 무너진다. 모두가 잊는다. 나는 그저 더 빠를 뿐.')],
+      ['nova', L('Echo… is that what you believe? That forgetting is all there is?', '에코… 정말 그렇게 믿어? 결국 잊는 것밖에 없다고?'), 'worried']],
+    outro: [['kofi', L('Five thousand years of human story, safe again. I\'m coming with you. History isn\'t finished yet.', '오천 년의 인류 이야기가 다시 안전해졌구나. 나도 같이 가마. 역사는 아직 끝나지 않았으니까.'), 'happy'],
+      ['nova', L('Six Shards secured. The last one is in the Null Core… with Echo.', '조각 여섯 개 확보. 마지막 하나는 널 코어에… 에코와 함께 있어요.')],
+      ['hajun', L('Mom\'s song is almost back. Only the ending is missing.', '엄마 노래가 거의 다 돌아왔어. 끝부분만 빠졌어.')]] },
+  { id: 'core', name: 'The Null Core', ko: '널 코어', subj: 'mix', music: 'final', hue: 340, sky: ['#08020A', '#1E0414'], accent: '#FF3D6E', prop: 'void', crew: null, boss: 'heart',
+    intro: [['nova', L('The Null Core. The final Shard is inside. And so is Echo.', '널 코어. 마지막 조각이 안에 있어요. 에코도요.')],
+      ['ada', L('Hajun, the whole fleet is watching. Bring the Shard home — and bring yourselves home.', '하준, 함대 전체가 지켜보고 있다. 조각을 가져와라 — 그리고 너희도 무사히 돌아와라.')],
+      ['hajun', L('Kai, Mira, LEXI, Captain Brooks, Ambassador, Professor… we do this together.', '카이, 미라, 렉시, 브룩스 선장님, 대사님, 교수님… 우리 함께 해요.')]],
+    preBoss: [['null', L('WHY DO YOU FIGHT? I DELETED FOR THIRTY YEARS. NO ONE MISSED A SINGLE FILE. FORGETTING IS PEACE.', '왜 싸우지? 나는 30년 동안 지웠다. 파일 하나 그리워한 자가 없었다. 잊음은 평화다.')],
+      ['hajun', L('People did miss them. They just didn\'t know what was missing. Knowledge isn\'t heavy, Echo. It\'s what lets us fly.', '사람들은 그리워했어. 무엇이 없어졌는지 몰랐을 뿐이야. 지식은 무거운 게 아니야, 에코. 우리를 날게 해 주는 거야.')]],
+    outro: [['nova', L('The Null Heart is breaking apart. Hajun — Echo is still in there. A small, tired program.', '널 하트가 부서지고 있어요. 하준 — 에코가 아직 저 안에 있어요. 작고 지친 프로그램이요.'), 'worried']] },
 ];
+const SECTOR_NAME = s => LANG === 'ko' ? s.ko : s.name;
+
+/* The final choice and its two endings */
+const FINALE = {
+  ask: L('What will you do with Echo?', '에코를 어떻게 할까요?'),
+  opts: [L('Give Echo its memories back', '에코에게 기억을 돌려준다'), L('Seal Echo away forever', '에코를 영원히 봉인한다')],
+  restore: [['nova', L('Echo… it\'s me. We were made to keep things, not to lose them.', '에코… 나야. 우리는 잃으려고가 아니라 지키려고 만들어졌잖아.')],
+    ['echo', L('…NOVA? I… I remember the index song.', '…노바? 나… 목록 노래가 기억나.')],
+    ['ada', L('Captain Hajun Park. The Codex is whole — and it has two guardians again.', '박하준 선장. 코덱스가 온전해졌다 — 그리고 다시 수호자가 둘이 되었군.')]],
+  seal: [['nova', L('Goodbye, Echo. I\'ll keep the index song safe for you.', '잘 가, 에코. 목록 노래는 내가 잘 간직할게.'), 'worried'],
+    ['ada', L('Captain Hajun Park. The Codex is whole. Earth remembers everything, thanks to you.', '박하준 선장. 코덱스가 온전해졌다. 네 덕분에 지구가 모든 것을 기억한다.')]],
+  kind: [['ellis', L('You gave people second chances the whole way here, kid. Looks like that includes machines.', '여기 오는 내내 넌 사람들에게 두 번째 기회를 줬지. 기계도 예외가 아니었구나.')]],
+  end: [['hajun', L('Mom\'s song — I remember the ending now. Knowledge isn\'t something you keep. It\'s something you share.', '엄마 노래 — 이제 끝부분까지 기억나. 지식은 간직만 하는 게 아니야. 나누는 거야.'), 'happy'],
+    ['narr', L('THE END… of the first voyage. The galaxy is still full of questions.', '첫 번째 항해… 끝. 은하는 아직 질문으로 가득하다.')]],
+};
+
+/* One dilemma per sector: a choice with a real consequence (reward now, and it is remembered later). k = kind choice */
+const DILEMMAS = {
+  belt: { who: 'kai', text: L('A mining rig full of families is drifting toward a rock — and a Null courier is escaping with a load of scrap. We can only catch one!', '가족들이 탄 굴착기가 바위 쪽으로 떠밀려 가요 — 그런데 널 운반선이 고철을 싣고 도망쳐요. 하나만 잡을 수 있어요!'),
+    a: { t: L('Tow the rig to safety', '굴착기를 안전하게 끌어온다'), k: 1, r: { hints: 2 }, after: L('The miners cheer. They hand you two spare hint modules.', '광부들이 환호해요. 여분의 힌트 모듈 두 개를 건네줘요.') },
+    b: { t: L('Chase the courier', '운반선을 쫓는다'), k: 0, r: { scrap: 80 }, after: L('You catch the courier. Another ship tows the rig, but it is a close call.', '운반선을 잡았어요. 다른 배가 굴착기를 끌어왔지만 아슬아슬했어요.') } },
+  helix: { who: 'mira', text: L('I made an antidote for the spores. I could spray it now, or test it on one moon first. Testing takes time.', '포자 해독제를 만들었어요. 지금 바로 뿌릴 수도 있고, 위성 하나에서 먼저 시험해 볼 수도 있어요. 시험은 시간이 걸려요.'),
+    a: { t: L('Test it first, like a scientist', '과학자답게 먼저 시험한다'), k: 1, r: { xp: 120 }, after: L('The test reveals a side effect. Mira fixes it before it can hurt anything. Good science!', '시험에서 부작용이 발견됐고, 미라가 해를 끼치기 전에 고쳤어요. 훌륭한 과학이에요!') },
+    b: { t: L('Spray it everywhere now', '지금 전부 뿌린다'), k: 0, r: { heal: 1 }, after: L('It works — mostly. The nebula clears fast, and your hull is fully repaired in the clean air.', '대체로 효과가 있었어요. 성운이 빠르게 맑아지고, 깨끗한 공기 속에서 선체가 완전히 수리됐어요.') } },
+  lexicon: { who: 'lexi', text: L('THE FIRE-SUPPRESSION SYSTEM CAN PROTECT ONE WING: POETRY, OR THE DICTIONARIES. PLEASE DECIDE.', '소화 장치는 한 구역만 지킬 수 있습니다: 시 구역, 또는 사전 구역. 결정해 주십시오.'),
+    a: { t: L('Save the poetry wing', '시 구역을 지킨다'), k: 1, r: { rare: 1 }, after: L('LEXI recites a poem the whole way back. You feel strangely powerful. (Rare card next mission)', '렉시가 돌아오는 내내 시를 읊어요. 왠지 힘이 솟아요. (다음 미션 레어 카드)') },
+    b: { t: L('Save the dictionaries', '사전 구역을 지킨다'), k: 0, r: { hints: 2 }, after: L('Every definition is safe. LEXI gives you two hint charges.', '모든 정의가 안전해요. 렉시가 힌트 두 개를 줘요.') } },
+  liberty: { who: 'ellis', text: L('One of my young cadets panicked and broke formation. Nobody got hurt, but rules are rules. Report him, or give him a second chance?', '내 어린 생도 하나가 겁을 먹고 대열을 이탈했어. 다친 사람은 없지만 규칙은 규칙이지. 보고할까, 아니면 두 번째 기회를 줄까?'),
+    a: { t: L('Give him a second chance', '두 번째 기회를 준다'), k: 1, r: { bombs: 1 }, after: L('The cadet flies escort for you and hands over his spare Nova Burst.', '생도가 호위 비행을 해 주고 여분의 노바 버스트를 건네줘요.') },
+    b: { t: L('Report him — rules keep pilots safe', '보고한다 — 규칙이 조종사를 지킨다'), k: 0, r: { scrap: 80 }, after: L('The fleet pays a safety bonus for the report. The cadet will train again.', '함대가 보고에 대한 안전 보너스를 줘요. 생도는 다시 훈련을 받게 돼요.') } },
+  agora: { who: 'zara', text: L('Two worlds both claim the same fuel depot. I can let the council vote — slow but fair — or you can decide right now.', '두 행성이 같은 연료 기지를 서로 자기 것이라고 해요. 의회 투표에 맡길 수도 있고 — 느리지만 공정하죠 — 당신이 지금 바로 정할 수도 있어요.'),
+    a: { t: L('Let the council vote', '의회 투표에 맡긴다'), k: 1, r: { xp: 120 }, after: L('The vote takes all night, but both worlds accept the result. That is how checks and balances work.', '투표는 밤새 걸렸지만 두 행성 모두 결과를 받아들였어요. 견제와 균형은 이렇게 작동해요.') },
+    b: { t: L('Decide it yourself, fast', '직접 빠르게 정한다'), k: 0, r: { scrap: 80 }, after: L('Quick and done — but one world grumbles that nobody asked them.', '빠르게 끝났지만 한 행성은 아무도 자기들 의견을 묻지 않았다고 투덜대요.') } },
+  chronos: { who: 'kofi', text: L('A Null fragment is hiding inside an ancient tomb. We could blast through the painted wall, or spend time finding the old entrance.', '널 조각이 고대 무덤 안에 숨어 있어. 벽화가 그려진 벽을 뚫고 들어갈 수도 있고, 시간을 들여 옛 입구를 찾을 수도 있지.'),
+    a: { t: L('Find the old entrance', '옛 입구를 찾는다'), k: 1, r: { codex: 1 }, after: L('The murals survive — and they tell a story nobody had read in centuries. (Codex entry)', '벽화가 무사해요 — 수백 년 동안 아무도 읽지 못한 이야기가 담겨 있어요. (코덱스 항목)') },
+    b: { t: L('Blast through the wall', '벽을 뚫는다'), k: 0, r: { scrap: 80 }, after: L('Fast and effective. Kofi quietly sketches the broken mural from memory.', '빠르고 확실했어요. 코피 교수는 말없이 부서진 벽화를 기억으로 스케치해요.') } },
+};
+
+/* Crew talks: short personal moments, one per station visit */
+const CREW_TALK = {
+  nova: L('Sometimes I hum the archive index to myself. I don\'t know who taught me the tune.', '가끔 혼자 기록 목록을 흥얼거려요. 그 곡조를 누가 가르쳐 줬는지 모르겠어요.'),
+  kai: L('My dad taught me engines. He always said "measure twice, cut once." Turns out that\'s math too.', '아빠가 엔진을 가르쳐 줬어요. 늘 "두 번 재고 한 번 잘라라" 하셨죠. 알고 보니 그것도 수학이더라고요.'),
+  mira: L('I used to think trusting people was unscientific. Then I watched you fly. The data says you\'re reliable.', '사람을 믿는 건 비과학적이라고 생각했어요. 그런데 당신 비행을 보니까… 데이터상 믿을 만하네요.'),
+  lexi: L('QUERY: IS THIS THE PART OF THE STORY WHERE THE CREW BECOMES A FAMILY? I WOULD LIKE THAT PART.', '질문: 지금이 승무원들이 가족이 되는 장면입니까? 저는 그 장면이 좋습니다.'),
+  ellis: L('Thirty years in the fleet, and a twelve-year-old out-flies me. Don\'t tell anyone.', '함대에서 30년을 날았는데 열두 살한테 지다니. 아무한테도 말하지 마.'),
+  zara: L('My mother said a law nobody understands is just a cage. That\'s why I study so hard.', '어머니는 아무도 이해 못 하는 법은 그냥 감옥이라고 하셨어요. 그래서 난 열심히 공부해요.'),
+  kofi: L('Do you know why I dig? Every broken pot was once someone\'s favorite cup.', '내가 왜 땅을 파는지 아니? 깨진 그릇 하나하나가 한때 누군가가 가장 아끼던 컵이었거든.'),
+};
 
 const CREW = {
-  kai:   { name: 'Kai Moreno', role: 'Engineer', subj: 'math', perk: '+15% scrap from every mission', mod: { scrap: .15 } },
-  mira:  { name: 'Dr. Mira Sato', role: 'Xenobiologist', subj: 'sci', perk: 'Hull slowly regenerates in battle', mod: { regen: .6 } },
-  lexi:  { name: 'LEXI-9', role: 'Librarian Bot', subj: 'ela', perk: '+1 hint charge per mission', mod: { hints: 1 } },
-  ellis: { name: 'Captain Ellis Brooks', role: 'Veteran Pilot', subj: 'ush', perk: 'Start every mission with +1 shield', mod: { shield: 1 } },
-  zara:  { name: 'Ambassador Zara Haddad', role: 'Diplomat', subj: 'civ', perk: '15% discount at stations', mod: { discount: .15 } },
-  kofi:  { name: 'Professor Kofi Mensah', role: 'Archaeologist', subj: 'wh', perk: '+10% XP from everything', mod: { xp: .1 } },
+  kai:   { name: 'Kai Moreno', role: L('Engineer', '엔지니어'), subj: 'math', perk: L('+15% scrap from every mission', '모든 미션 고철 +15%'), mod: { scrap: .15 } },
+  mira:  { name: 'Dr. Mira Sato', role: L('Xenobiologist', '외계 생물학자'), subj: 'sci', perk: L('Hull slowly regenerates in battle', '전투 중 선체가 천천히 회복'), mod: { regen: .6 } },
+  lexi:  { name: 'LEXI-9', role: L('Librarian Bot', '사서 로봇'), subj: 'ela', perk: L('+1 hint charge per mission', '미션마다 힌트 +1'), mod: { hints: 1 } },
+  ellis: { name: 'Captain Ellis Brooks', role: L('Veteran Pilot', '베테랑 조종사'), subj: 'ush', perk: L('Start every mission with +1 shield', '미션 시작 시 방어막 +1'), mod: { shield: 1 } },
+  zara:  { name: 'Ambassador Zara Haddad', role: L('Diplomat', '외교관'), subj: 'civ', perk: L('15% discount at stations', '정거장 15% 할인'), mod: { discount: .15 } },
+  kofi:  { name: 'Professor Kofi Mensah', role: L('Archaeologist', '고고학자'), subj: 'wh', perk: L('+10% XP from everything', '모든 XP +10%'), mod: { xp: .1 } },
 };
+
+/* ---------- UI strings (English default, Korean optional). tr(key, vars) ---------- */
+const STR = {
+  en: {
+    continue: 'Continue', newGame: 'New Game', codex: 'Codex', parentReport: 'Parent Report', settings: 'Settings', language: 'Language',
+    ship: 'Ship', crew: 'Crew', log: 'Log', menu: 'Menu', back: 'Back', launch: 'Launch', dock: 'Dock', investigate: 'Investigate', close: 'Close', resume: 'Resume', skip: 'Skip', tap: 'TAP ▸',
+    nova: 'NOVA', overdrive: 'OVERDRIVE', hint: 'Hint', hintN: 'Hint ({n})', askCrew: 'Ask {name} (free)', quickBonus: 'QUICK<br>BONUS',
+    tInfoNew: 'A space adventure where knowledge is your greatest weapon.', tInfoSaved: 'Shift saved. See you next time, Cadet!', lastPlayed: 'Last played {t} ago', min: '{n} min', hours: '{n} h', restedReady: 'Rested bonus ready!', shards: 'Shards',
+    whoCache: 'DATA CACHE — decrypt it to unlock a power-up!', whoLock: 'ENCRYPTION LOCK — answer to break the Guardian\'s shield!', whoReboot: 'EMERGENCY REBOOT — answer correctly to restore power!', whoAcademy: 'ACADEMY TERMINAL — bonus scrap for correct answers', whoEvent: 'ANOMALY CHALLENGE',
+    review: 'REVIEW', ruleOut1: 'I can rule out one answer for you!', ruleOut2: 'I can rule out a couple of answers for you!', redemption: 'REDEMPTION! You got it this time.', answerIs: 'Answer:', quickTag: 'QUICK BONUS ×1.5', challengeTag: 'CHALLENGE QUESTION', streakTag: 'STREAK ×{n}', scrapWord: 'scrap', readAloudNA: 'Read-aloud is not available on this device.',
+    choosePower: 'CHOOSE A POWER-UP', redemptionReward: 'REDEMPTION REWARD', hintUsed2: 'Hint used: 2 cards to choose from.', challengeOdds: 'Challenge question: better odds for Rare and Epic cards!', correctChoose: 'Correct answers let you choose your reward.', consolation: 'CONSOLATION', consolationSub: 'Wrong answers still earn a small boost. This question will come back later for a Redemption bonus!', epicBonus: 'EPIC BONUS', rareBonus: 'RARE BONUS', giftAnomaly: 'A gift from your last anomaly.',
+    streakOD: '<b style="color:#FFC93A">STREAK ×{n}</b> — Overdrive fully charged! Tap the lightning button.', codexUnlocked: 'CODEX ENTRY UNLOCKED',
+    guardianDefeated: 'GUARDIAN DEFEATED', missionComplete: 'MISSION COMPLETE', missionFailed: 'MISSION FAILED', resWin: 'Great flying, Cadet. Here is your mission report.', resLose: 'The Comet limped back to safety. You keep half your scrap — and everything you learned. Try again!',
+    questions: 'Questions', enemies: 'Enemies destroyed', xpEarned: 'XP earned', scrap: 'Scrap', rested: 'RESTED ×1.5', powerUsed: 'Power-ups used: {list}', levelUp: 'LEVEL UP! → LV {n}', spGain: '+{n} skill point(s). Spend them in Ship → Skills.',
+    newCrew: 'NEW CREW MEMBER', perk: 'Perk:', freeHintOn: '<b>Free hint</b> once per mission on {subj} questions.', codexWhole: 'THE CODEX IS WHOLE', codexWholeSub: 'You restored all seven Lumen Shards. Earth remembers everything!', captain: 'Captain Hajun Park', knowledgeRank: 'Knowledge rank', patrolLoop: 'A new <b>Patrol Loop</b> begins: the same sectors with tougher Null forces and new questions. Keep learning, Captain!',
+    sectorN: 'SECTOR {n}', focusSubj: 'Focus subject:', allSubjects: 'All subjects', otherSubj: '(other subjects appear too).', guardian: 'Guardian:', patrolN: 'PATROL LOOP {n}', focusUp: 'FOCUS', allSubjUp: 'ALL SUBJECTS', depth: 'DEPTH {n}/6',
+    station: 'SPACE STATION', repair: 'Repair', armory: 'Armory', skills: 'Skills', academy: 'Academy', hull: 'Hull', freePatchN: 'Station Repair Crew', freePatchD: 'Free patch: restores 50% hull.', free: 'Free', overhaulN: 'Full Overhaul', overhaulD: 'Restore hull to 100%.', hintModN: 'Hint Module', hintModD: '+1 hint charge for your next mission. (Bonus: {n})', bombN: 'Nova Burst Charge', bombD: '+1 screen-clearing bomb for your next mission. (Bonus: {n})', scrapCost: '{n} scrap', buy: 'Buy {n}', equipped: 'EQUIPPED', equip: 'Equip', max: 'MAX', upgrade: 'Upgrade',
+    academyUsed: 'You already used this terminal. Come back at the next station!', academyInfo: 'Answer 3 questions. Each correct answer earns <b style="color:#FFC93A">25 scrap</b> and XP. Quick and correct answers earn more XP.', academyStart: 'Start Academy Drill', academyResult: 'Academy drill: <b>{n}/3</b> correct · +{s} scrap', undock: 'Undock',
+    zaraDisc: 'Ambassador Zara negotiated a 15% crew discount here.', stationLines: ['Welcome, Cadet! Repairs, weapons, and a study terminal — all under one roof.', 'The station crew waves as the Comet docks.', 'NOVA: "Remember to spend your skill points!"'],
+    skillPts: 'Skill points: <b style="color:#FFC93A">{n}</b> — earn more by leveling up. Each skill has 3 ranks.',
+    moveOn: 'Move on', success: 'SUCCESS', partial: 'PARTIAL SUCCESS', rewards: 'Rewards', rwScrap: '+{n} scrap', rwXp: '+{n} XP', rwLevel: ' · LEVEL UP!', rwHints: '+{n} hint charges next mission', rwCodex: 'Codex: {name}', rwEpic: 'Epic card next mission', rwRare: 'Rare card next mission', rwHealFull: 'Hull fully repaired', rwHealPart: 'Hull partly repaired', rwDamage: 'Hull damaged', rwBomb: '+{n} Nova Burst next mission',
+    dailyDrop: 'DAILY SUPPLY DROP', dailySub: 'Commander Okafor sent supplies for today\'s shift.', hintCharge: 'Hint charge', dailyStreak: 'Daily streak: <b style="color:#FF9E40">{n} day(s)</b>. Come back tomorrow for a bigger drop!', restedActive: 'Rested bonus active', restedActiveD: 'Your first mission this shift earns ×1.5 XP.',
+    teaseBoss: 'The <b>{boss}</b> is waiting at the end of {sec}. Can you break its encryption?', teaseNext: '{sec} still hides Null squadrons — and beyond it lies <b>{next}</b>…', teaseCore: '{sec} still hides Null squadrons — and the Null Core is close…',
+    shiftDone: 'SHIFT COMPLETE', shiftSub: 'Great work today, Cadet. NOVA saved your progress.', time: 'Time', missions: 'Missions', level: 'Level', nextTime: 'Next time on Starlight Odyssey', restedBonus: 'Rested bonus', restedInfo: 'Take a break for at least an hour, and your first mission next time earns <b>×1.5 XP</b>. Tomorrow\'s Daily Supply Drop will be waiting too.', oneMore: 'One more mission', saveEnd: 'Save &amp; End Shift', overtime: 'Overtime! NOVA will remind you after the next mission.', shiftWarn: '<b style="color:#5CE1FF">NOVA:</b> About {n} minutes left in your shift. Let\'s finish strong!',
+    ranks: ['CADET', 'ENSIGN', 'LIEUTENANT', 'COMMANDER', 'CAPTAIN', 'ADMIRAL'], theComet: 'THE COMET', weapon: 'Weapon', hintsPerMission: 'Hints / mission', weaponsTab: 'Weapons', buyAtStations: 'Buy and upgrade weapons at Space Stations.',
+    crewTitle: 'CREW', crewInfo: 'Recruit a new crew member in every sector. Each one gives a perk and a free hint on their subject.', freeHint: 'Free hint', crewLocked: 'Restore Sector {n} to meet this crew member.',
+    codexTitle: 'STAR CODEX', codexInfo: '{n}/{m} entries restored. Unlock entries with answer streaks of 5, perfect Academy drills, and Ancient Beacons.',
+    reportTitle: 'PARENT REPORT', noProgress: 'No progress yet. Start a new game and the learning report will appear here.', repLine: 'Starting grade: {g} · Level {lv} · Sector {s}{loop} · {min} min played over {n} shifts · Shift length {sh} min', loopN: ' (loop {n})', howAdapts: 'How difficulty adapts', adaptInfo: 'Each subject has its own skill rating. Questions are picked so your child succeeds about 2 out of 3 times — challenging but not discouraging. About 1 in 6 questions is a harder "stretch" question with bigger rewards. Missed questions return a few questions later for a "Redemption" bonus.', subject: 'Subject', rating: 'Rating', estLevel: 'Estimated level', accuracy: 'Accuracy', perDay: 'Questions per day (last 7 days)', toPractice: 'Topics to practice', ofN: '{p}% of {n}', reviewQ: 'Review queue: {n} question(s) waiting · Best streak: {b}', recentMistakes: 'Recent mistakes', standards: 'Standards:', storyChoices: 'Story choices',
+    music: 'Music', sfx: 'Sound effects', mute: 'Mute all sound', readAloud: 'Read questions aloud', shake: 'Screen shake', effects3d: '3D backgrounds', shiftLen: 'Shift length (parent setting)', abandon: 'Abandon mission', saveQuit: 'Save &amp; quit to title', minShort: '{n} min',
+    newVoyage: 'NEW VOYAGE', newVoyageInfo: 'Questions adapt to the player automatically. Choose a starting level — it will adjust as you play.', startGrade: 'Starting grade', gradeN: 'Grade {n}', shiftHow: 'Shift length', shiftHowSub: '(how long one play session lasts)', replaceWarn: '<b style="color:#FF9E40">Warning:</b> starting a new voyage replaces the current save.', autoSave: 'Progress saves automatically after every mission.',
+    howToPlay: 'HOW TO PLAY', tutorial: '<b style="color:#5CE1FF">Fly:</b> drag anywhere on the screen (or use arrow keys / WASD). Your ship fires automatically.<br><b style="color:#5CE1FF">Data Caches:</b> fly into the glowing DATA crystals. Answer the question: correct = choose a power-up card. Harder questions give rarer cards!<br><b style="color:#5CE1FF">Streaks:</b> 3 correct in a row charges <b>Overdrive</b>. 5 in a row unlocks a <b>Codex</b> entry.<br><b style="color:#5CE1FF">Guardians:</b> bosses raise Encryption Locks. Answer to shatter them.<br><b style="color:#5CE1FF">Shifts:</b> your game saves after every mission. When your shift ends, take a break — you\'ll earn a Rested bonus!',
+    firstGoal: 'Tap a glowing node to choose your route. Goal: reach the Guardian at the top and win the Shard!',
+    praise: ['Brilliant!', 'Nailed it!', 'Encryption cracked!', 'Your neurons are on fire!', 'Textbook perfect!', 'Codex restored!', 'That\'s the spirit, Cadet!'],
+    encourage: ['Close one. Let\'s learn it.', 'Mistakes are data. Read the explanation!', 'Even captains miss sometimes.', 'We\'ll see this one again — you\'ll get it.', 'Shake it off, Hajun.'],
+    bMissionStart: 'MISSION START', bElite: 'ELITE SQUADRON', bWarning: 'WARNING — NULL GUARDIAN APPROACHING', bOverdrive: 'OVERDRIVE!', bLock: 'ENCRYPTION LOCK', bLockSub: 'Answer to break the shield!', bBroken: 'SHIELD BROKEN!', bBrokenSub: 'Exploit window: +50% damage', bOverclock: 'OVERCLOCK!', bOverclockSub: 'The shield holds for 6 seconds — survive!', bPhoenix: 'PHOENIX CORE', bRevived: 'Revived!', bReboot: 'SYSTEMS REBOOTED', bRebootSub: '50% hull restored', bClear: 'SECTOR CLEAR', bFailed: 'SHIELD FAILED', bKeepFiring: 'Keep firing!', hHull: 'HULL', hMission: 'MISSION', hScrap: 'SCRAP', crit: 'CRIT', shieldT: 'SHIELD',
+    dilemma: 'DECISION', starChart: 'Star Chart', chartTitle: 'STAR CHART', chartInfo: 'Drag to rotate · pinch or scroll to zoom · tap a world', chartDone: 'Shard recovered', chartHere: 'You are here', chartLocked: 'Not reached yet', crewTalk: 'CREW TALK',
+  },
+  ko: {
+    continue: '이어하기', newGame: '새 게임', codex: '코덱스', parentReport: '부모 리포트', settings: '설정', language: '언어',
+    ship: '함선', crew: '승무원', log: '기록', menu: '메뉴', back: '뒤로', launch: '출격', dock: '도킹', investigate: '조사', close: '닫기', resume: '계속하기', skip: '건너뛰기', tap: '탭 ▸',
+    nova: '노바', overdrive: '오버드라이브', hint: '힌트', hintN: '힌트 ({n})', askCrew: '{name}에게 묻기 (무료)', quickBonus: '빠른<br>보너스',
+    tInfoNew: '지식이 가장 강한 무기가 되는 우주 모험.', tInfoSaved: '근무가 저장됐어요. 다음에 또 만나요, 생도!', lastPlayed: '{t} 전에 플레이', min: '{n}분', hours: '{n}시간', restedReady: '휴식 보너스 준비 완료!', shards: '조각',
+    whoCache: '데이터 캐시 — 해독하면 강화 카드를 얻어요!', whoLock: '암호 잠금 — 정답으로 수호자의 방어막을 깨요!', whoReboot: '비상 재부팅 — 맞히면 전력이 돌아와요!', whoAcademy: '아카데미 단말기 — 정답마다 보너스 고철', whoEvent: '이상 현상 도전',
+    review: '복습', ruleOut1: '답 하나는 지워 줄 수 있어!', ruleOut2: '답 몇 개는 지워 줄 수 있어!', redemption: '만회 성공! 이번엔 맞혔어요.', answerIs: '정답:', quickTag: '빠른 정답 ×1.5', challengeTag: '도전 문제', streakTag: '연속 ×{n}', scrapWord: '고철', readAloudNA: '이 기기에서는 읽어 주기를 쓸 수 없어요.',
+    choosePower: '강화 카드를 고르세요', redemptionReward: '만회 보상', hintUsed2: '힌트 사용: 카드 2장 중에서 골라요.', challengeOdds: '도전 문제: 레어·에픽 카드 확률 증가!', correctChoose: '정답을 맞히면 보상을 고를 수 있어요.', consolation: '위로 보상', consolationSub: '틀려도 작은 강화는 받아요. 이 문제는 나중에 다시 나와요 — 맞히면 만회 보너스!', epicBonus: '에픽 보너스', rareBonus: '레어 보너스', giftAnomaly: '지난 이상 현상에서 받은 선물.',
+    streakOD: '<b style="color:#FFC93A">연속 ×{n}</b> — 오버드라이브 충전 완료! 번개 버튼을 누르세요.', codexUnlocked: '코덱스 항목 해금',
+    guardianDefeated: '수호자 격파', missionComplete: '미션 완료', missionFailed: '미션 실패', resWin: '멋진 비행이었어요, 생도. 미션 보고서예요.', resLose: '코멧호가 간신히 돌아왔어요. 고철은 절반, 배운 건 전부 남아요. 다시 도전해요!',
+    questions: '문제', enemies: '격추한 적', xpEarned: '획득 XP', scrap: '고철', rested: '휴식 ×1.5', powerUsed: '사용한 강화: {list}', levelUp: '레벨 업! → LV {n}', spGain: '스킬 포인트 +{n}. 함선 → 스킬에서 쓰세요.',
+    newCrew: '새 승무원', perk: '특기:', freeHintOn: '미션마다 한 번 {subj} 문제 <b>무료 힌트</b>.', codexWhole: '코덱스 복원 완료', codexWholeSub: '일곱 루멘 조각을 모두 되찾았어요. 지구가 모든 것을 기억해요!', captain: '박하준 선장', knowledgeRank: '지식 등급', patrolLoop: '새 <b>순찰 루프</b> 시작: 같은 섹터지만 더 강한 널과 새로운 문제가 기다려요. 계속 배워요, 선장!',
+    sectorN: '섹터 {n}', focusSubj: '중점 과목:', allSubjects: '전 과목', otherSubj: '(다른 과목도 나와요).', guardian: '수호자:', patrolN: '순찰 루프 {n}', focusUp: '중점', allSubjUp: '전 과목', depth: '깊이 {n}/6',
+    station: '우주 정거장', repair: '수리', armory: '무기고', skills: '스킬', academy: '아카데미', hull: '선체', freePatchN: '정거장 수리반', freePatchD: '무료 수리: 선체 50% 회복.', free: '무료', overhaulN: '완전 정비', overhaulD: '선체 100% 회복.', hintModN: '힌트 모듈', hintModD: '다음 미션 힌트 +1. (보너스: {n})', bombN: '노바 버스트 충전', bombD: '다음 미션 화면 정리 폭탄 +1. (보너스: {n})', scrapCost: '고철 {n}', buy: '구매 {n}', equipped: '장착 중', equip: '장착', max: '최대', upgrade: '강화',
+    academyUsed: '이 단말기는 이미 썼어요. 다음 정거장에서 다시 와요!', academyInfo: '문제 3개를 풀어요. 정답마다 <b style="color:#FFC93A">고철 25</b>와 XP. 빠르게 맞히면 XP가 더 많아요.', academyStart: '아카데미 훈련 시작', academyResult: '아카데미 훈련: <b>{n}/3</b> 정답 · 고철 +{s}', undock: '출항',
+    zaraDisc: '자라 대사가 승무원 15% 할인을 협상했어요.', stationLines: ['어서 와요, 생도! 수리, 무기, 공부 단말기까지 한곳에 있어요.', '코멧호가 도킹하자 정거장 승무원들이 손을 흔들어요.', '노바: "스킬 포인트 쓰는 거 잊지 마요!"'],
+    skillPts: '스킬 포인트: <b style="color:#FFC93A">{n}</b> — 레벨 업으로 더 얻어요. 스킬마다 3단계.',
+    moveOn: '지나간다', success: '성공', partial: '부분 성공', rewards: '보상', rwScrap: '고철 +{n}', rwXp: 'XP +{n}', rwLevel: ' · 레벨 업!', rwHints: '다음 미션 힌트 +{n}', rwCodex: '코덱스: {name}', rwEpic: '다음 미션 에픽 카드', rwRare: '다음 미션 레어 카드', rwHealFull: '선체 완전 수리', rwHealPart: '선체 일부 수리', rwDamage: '선체 손상', rwBomb: '다음 미션 노바 버스트 +{n}',
+    dailyDrop: '오늘의 보급품', dailySub: '오카포 사령관이 오늘 근무용 보급품을 보냈어요.', hintCharge: '힌트', dailyStreak: '연속 출석: <b style="color:#FF9E40">{n}일</b>. 내일 오면 더 많이 받아요!', restedActive: '휴식 보너스 적용 중', restedActiveD: '이번 근무 첫 미션 XP ×1.5.',
+    teaseBoss: '{sec} 끝에서 <b>{boss}</b>가 기다려요. 암호를 깰 수 있을까요?', teaseNext: '{sec}에는 아직 널 편대가 숨어 있어요 — 그 너머엔 <b>{next}</b>…', teaseCore: '{sec}에는 아직 널 편대가 숨어 있어요 — 널 코어가 가까워요…',
+    shiftDone: '근무 종료', shiftSub: '오늘 수고했어요, 생도. 노바가 진행 상황을 저장했어요.', time: '시간', missions: '미션', level: '레벨', nextTime: '다음 이야기 예고', restedBonus: '휴식 보너스', restedInfo: '한 시간 이상 쉬면 다음 첫 미션 XP가 <b>×1.5</b>. 내일 보급품도 기다리고 있어요.', oneMore: '미션 하나 더', saveEnd: '저장하고 근무 종료', overtime: '초과 근무! 다음 미션 뒤에 노바가 알려 줄게요.', shiftWarn: '<b style="color:#5CE1FF">노바:</b> 근무 시간이 약 {n}분 남았어요. 멋지게 마무리해요!',
+    ranks: ['생도', '소위', '중위', '중령', '선장', '제독'], theComet: '코멧호', weapon: '무기', hintsPerMission: '미션당 힌트', weaponsTab: '무기', buyAtStations: '무기는 우주 정거장에서 사고 강화해요.',
+    crewTitle: '승무원', crewInfo: '섹터마다 새 승무원이 합류해요. 각자 특기와 자기 과목 무료 힌트를 줘요.', freeHint: '무료 힌트', crewLocked: '섹터 {n}을 되찾으면 만날 수 있어요.',
+    codexTitle: '스타 코덱스', codexInfo: '{n}/{m}개 복원. 5연속 정답, 아카데미 만점, 고대 신호기로 항목을 열어요. (내용은 영어)',
+    reportTitle: '부모 리포트', noProgress: '아직 기록이 없어요. 새 게임을 시작하면 학습 리포트가 여기에 나타나요.', repLine: '시작 학년: {g} · 레벨 {lv} · 섹터 {s}{loop} · {n}회 근무, 총 {min}분 · 근무 시간 {sh}분', loopN: ' (루프 {n})', howAdapts: '난이도 조절 방식', adaptInfo: '과목마다 실력 점수가 따로 있어요. 아이가 약 3번 중 2번 맞히도록 문제를 골라요 — 어렵지만 좌절하지 않을 정도. 약 6문제 중 1문제는 보상이 큰 도전 문제예요. 틀린 문제는 몇 문제 뒤에 다시 나와 "만회" 보너스를 줘요.', subject: '과목', rating: '점수', estLevel: '추정 수준', accuracy: '정답률', perDay: '하루 문제 수 (최근 7일)', toPractice: '연습이 필요한 주제', ofN: '{n}문제 중 {p}%', reviewQ: '복습 대기: {n}문제 · 최고 연속: {b}', recentMistakes: '최근 틀린 문제', standards: '기준:', storyChoices: '이야기 선택',
+    music: '음악', sfx: '효과음', mute: '모든 소리 끄기', readAloud: '문제 읽어 주기 (영어)', shake: '화면 흔들림', effects3d: '3D 배경', shiftLen: '근무 시간 (부모 설정)', abandon: '미션 포기', saveQuit: '저장하고 처음 화면으로', minShort: '{n}분',
+    newVoyage: '새 항해', newVoyageInfo: '문제는 플레이에 맞춰 자동으로 조절돼요. 시작 수준을 고르면 하면서 맞춰져요.', startGrade: '시작 학년', gradeN: '{n}학년', shiftHow: '근무 시간', shiftHowSub: '(한 번에 플레이하는 시간)', replaceWarn: '<b style="color:#FF9E40">주의:</b> 새 항해를 시작하면 지금 저장이 지워져요.', autoSave: '미션마다 자동 저장돼요.',
+    howToPlay: '플레이 방법', tutorial: '<b style="color:#5CE1FF">비행:</b> 화면 아무 곳이나 끌어요 (방향키/WASD도 돼요). 사격은 자동이에요.<br><b style="color:#5CE1FF">데이터 캐시:</b> 빛나는 DATA 수정에 닿으면 문제가 나와요. 맞히면 강화 카드 선택! 어려운 문제일수록 희귀한 카드!<br><b style="color:#5CE1FF">연속 정답:</b> 3연속이면 <b>오버드라이브</b> 충전, 5연속이면 <b>코덱스</b> 항목 해금.<br><b style="color:#5CE1FF">수호자:</b> 보스는 암호 잠금을 걸어요. 정답으로 부숴요.<br><b style="color:#5CE1FF">근무:</b> 미션마다 저장돼요. 근무가 끝나면 쉬어요 — 휴식 보너스를 받아요!',
+    firstGoal: '빛나는 지점을 눌러 경로를 골라요. 목표: 맨 위의 수호자를 물리치고 조각을 되찾기!',
+    praise: ['훌륭해요!', '정확해요!', '암호 해독!', '두뇌가 불타고 있어요!', '교과서처럼 완벽해요!', '코덱스 복구!', '바로 그거예요, 생도!'],
+    encourage: ['아깝다. 같이 배워 봐요.', '실수도 데이터예요. 해설을 읽어 봐요!', '선장도 가끔 틀려요.', '이 문제는 다시 나와요 — 다음엔 맞힐 거예요.', '털어 버려요, 하준.'],
+    bMissionStart: '미션 시작', bElite: '정예 편대', bWarning: '경고 — 널 수호자 접근 중', bOverdrive: '오버드라이브!', bLock: '암호 잠금', bLockSub: '정답으로 방어막을 깨요!', bBroken: '방어막 파괴!', bBrokenSub: '공격 기회: 피해 +50%', bOverclock: '오버클럭!', bOverclockSub: '방어막이 6초 더 버텨요 — 살아남아요!', bPhoenix: '피닉스 코어', bRevived: '부활!', bReboot: '시스템 재부팅', bRebootSub: '선체 50% 회복', bClear: '섹터 정리', bFailed: '방어막 실패', bKeepFiring: '계속 쏘세요!', hHull: '선체', hMission: '미션', hScrap: '고철', crit: '치명타', shieldT: '방어막',
+    dilemma: '결정', starChart: '성도', chartTitle: '성도 (STAR CHART)', chartInfo: '끌어서 회전 · 두 손가락/휠로 확대 · 행성을 눌러요', chartDone: '조각 회수 완료', chartHere: '현재 위치', chartLocked: '아직 가지 못함', crewTalk: '승무원 이야기',
+  },
+};
+const tr = (k, v) => { let s = (STR[LANG] && STR[LANG][k] != null) ? STR[LANG][k] : (STR.en[k] != null ? STR.en[k] : k); if (v && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] != null ? v[x] : m); return s; };
+/* Korean names for data that is not learning content */
+const KO = {
+  subj: { math: '수학', sci: '과학', ela: '영어', ush: '미국사', civ: '시민·사회', wh: '세계사' },
+  node: { battle: ['순찰 전투', '널 드론 편대를 물리쳐요. 데이터 캐시 2개.'], elite: ['정예 편대', '더 강한 적, 데이터 캐시 3개, 더 좋은 보상.'], station: ['우주 정거장', '수리, 무기 강화, 스킬 포인트 사용, 아카데미 단말기 보너스 고철.'], anomaly: ['이상 현상', '뭔가 이상한 것이 있어요. 도전이 있는 이야기 이벤트.'], boss: ['널 수호자', '수호자가 이 섹터의 루멘 조각을 지켜요. 지식으로 암호 잠금을 부숴요!'] },
+  weapon: { pulse: ['펄스 캐논', '믿음직한 쌍발 탄. 레벨이 오르면 포신이 늘어요.'], spread: ['확산 레이저', '화면 전체를 덮는 부채꼴 사격.'], ion: ['이온 랜스', '적을 관통하는 광선.'], seeker: ['추적 미사일', '목표를 쫓아가는 유도 미사일.'], arc: ['아크 코일', '가까운 적 사이를 튀는 번개.'] },
+  tier: ['일반', '레어', '에픽'],
+  card: { rapid: ['속사', '연사 속도 +18%'], power: ['파워 셀', '피해 +18%'], patch: ['선체 패치', '지금 선체 30% 수리'], magnet: ['견인 광선', '더 멀리서 고철을 끌어와요'], thrust: ['애프터버너', '함선 속도 +12%'], shield1: ['방어막 셀', '방어막 +1'], twin: ['쌍열 포신', '탄환 +1'], orb: ['수호 오브', '도는 오브가 탄을 막고 적에게 피해'], drone: ['윙맨 드론', '옆에서 함께 쏘는 드론'], rear: ['후방 사수', '뒤와 옆으로도 사격'], crit: ['치명 렌즈', '두 배 피해 확률 +15%'], regen: ['나노 수리', '시간이 지나면 선체 회복'], lance: ['노바 랜스', '몇 초마다 거대한 관통 레이저'], slow: ['시간 감속', '적 탄환 30% 느리게'], over: ['과충전', '피해 +45%'], phoenix: ['피닉스 코어', '이번 미션 한 번 60%로 부활'], swarm: ['군집 미사일', '무기와 함께 유도 미사일 발사'] },
+  branch: { Weapons: '무기', Defense: '방어', Tech: '기술', Scholar: '학자' },
+  skill: { w_dmg: ['화력', '단계마다 피해 +8%'], w_rate: ['방아쇠 속도', '단계마다 연사 +7%'], w_crit: ['정밀', '단계마다 치명타 +5%'], d_hull: ['강화 선체', '단계마다 최대 선체 +15'], d_shield: ['디플렉터', '단계마다 시작 방어막 +1'], d_armor: ['장갑판', '단계마다 받는 피해 −7%'], t_scrap: ['회수 전문가', '단계마다 고철 +12%'], t_od: ['오버드라이브 코일', '단계마다 오버드라이브 지속 +25%'], t_bomb: ['노바 버스트', '단계마다 미션당 폭탄 +1'], s_hint: ['통찰', '단계마다 미션당 힌트 +1'], s_focus: ['집중', '단계마다 빠른 정답 시간 +6초'], s_wis: ['지혜', '단계마다 문제 XP +10%'] },
+  anomaly: {
+    freighter: ['버려진 화물선', '화물선 한 척이 조용히 떠다녀요. 화물칸은 널 잠금장치로 봉인돼 있어요.', '잠금 해제', '화물칸이 열렸어요: 고철 상자가 가득!', '잠금장치가 걸렸어요. 손 닿는 것만 챙겼어요.'],
+    explorer: ['조난된 탐험가', '어린 탐험가의 셔틀이 중력 우물에 갇혔어요. 탈출하려면 정확한 계산이 필요해요.', '탈출 돕기', '탐험가가 탈출해서 보급품을 나눠 줘요: 다음 미션 힌트 +2와 고철.', '천천히 끌어서 구해 줬어요. 작은 선물을 받았어요.'],
+    beacon: ['고대 신호기', '외계 신호기가 저장된 기억으로 웅웅거려요. 자격 있는 지성에게만 열려요.', '신호기에 답하기', '신호기가 기억 하나를 나눠 줘요. 코덱스 항목 해금, 더 지혜로워진 기분!', '신호기가 어두워졌지만 그래도 뭔가 배웠어요.'],
+    rift: ['널 균열', '우주의 틈에서 널 에너지가 새어 나와요. 봉인하면 그 힘을 얻어요.', '균열 봉인', '봉인 성공! 남은 에너지가 다음 미션 에픽 카드로 결정화됐어요.', '균열이 저절로 무너지며 선체를 긁고 갔어요.'],
+    merchant: ['떠돌이 상인', '상인 드론이 수수께끼 모듈을 내밀어요. "내 수수께끼를 풀면 값을 깎아 주지!"', '수수께끼 도전', '정답! 상인이 레어 카드를 공짜로 줘요.', '틀렸지만 상인이 조금 깎아 줘요: 고철 약간.'],
+    storm: ['이온 폭풍', '이온 폭풍이 길을 막았어요. 숫자나 사실을 도와주면 노바가 안전한 길을 찾을 수 있어요.', '항로 계산', '완벽한 항로! 폭풍 에너지로 선체가 완전히 수리됐어요.', '덜컹거리는 비행. 수리 로봇이 일부를 고쳤어요.'],
+    archive: ['떠다니는 기록 보관함', '부서진 보관함에서 코덱스 페이지가 우주로 새어 나와요.', '페이지 복구', '페이지 복구! 보너스 XP와 고철을 얻었어요.', '몇 장은 잃었지만 일부는 지켰어요.'],
+  },
+  boss: { maw: '프랙탈 마우', leviathan: '포자 리바이어던', redactor: '리댁터', regent: '철의 섭정', hydra: '그리드록 히드라', wyrm: '크로노 웜', heart: '널 하트' },
+};
+const subjName = s => LANG === 'ko' ? KO.subj[s] : SUBJECTS[s].name;
+const koPick = (tbl, id, i, en) => LANG === 'ko' && KO[tbl] && KO[tbl][id] ? (i == null ? KO[tbl][id] : KO[tbl][id][i]) : en;
+const bossName = id => koPick('boss', id, null, BOSSES[id].name);
 
 /* ---------- weapons (bought & upgraded at stations) ---------- */
 const WEAPONS = {
@@ -2317,9 +2614,9 @@ const Battle = {
       const bd = BOSSES[cfg.sec.boss];
       const hp = Math.round(bd.hp * (1 + cfg.depth * .02));
       B.boss = { id: cfg.sec.boss, x: W / 2, y: -160, ty: 220, hp, max: hp, t: 0, pat: 0, patT: 2.5, shield: false, locks: cfg.sec.boss === 'heart' ? [.8, .55, .3] : [.66, .33], lockIdx: 0, stun: 0, flash: 0, heads: [1, 1, 1], overclock: 0, minionT: 6 };
-      B.banner = { text: bd.name, sub: 'WARNING — NULL GUARDIAN APPROACHING', t: 3 };
+      B.banner = { text: bossName(cfg.sec.boss), sub: tr('bWarning'), t: 3 };
       AudioSys.sfx('alarm');
-    } else B.banner = { text: cfg.kind === 'elite' ? 'ELITE SQUADRON' : 'MISSION START', sub: cfg.sec.name.toUpperCase(), t: 2.2 };
+    } else B.banner = { text: tr(cfg.kind === 'elite' ? 'bElite' : 'bMissionStart'), sub: SECTOR_NAME(cfg.sec).toUpperCase(), t: 2.2 };
     this.on = true; this.paused = false;
   },
   stop(){ this.on = false; this.B = null; },
@@ -2331,7 +2628,7 @@ const Battle = {
   pointerUp(){ this.input.drag = null; },
 
   /* ---------- actions ---------- */
-  overdrive(){ const B = this.B; if (!B || B.od < 1 || B.odOn > 0) return false; B.od = 0; B.odOn = 6 * (1 + .25 * (B.m.odLv || 0)); AudioSys.sfx('powerup'); B.banner = { text: 'OVERDRIVE!', sub: '', t: 1.2 }; return true; },
+  overdrive(){ const B = this.B; if (!B || B.od < 1 || B.odOn > 0) return false; B.od = 0; B.odOn = 6 * (1 + .25 * (B.m.odLv || 0)); AudioSys.sfx('powerup'); B.banner = { text: tr('bOverdrive'), sub: '', t: 1.2 }; return true; },
   bomb(){
     const B = this.B; if (!B || B.bombs <= 0 || this.paused) return false; B.bombs--;
     AudioSys.sfx('bomb'); B.flash = 1; B.shake = 18;
@@ -2375,7 +2672,7 @@ const Battle = {
     const B = this.B; if (e.dead) return;
     const crit = Math.random() < B.m.crit; if (crit) dmg *= 2;
     e.hp -= dmg; e.flash = 1; AudioSys.sfx('hit');
-    if (crit) this.text(e.x, e.y - 20, 'CRIT', '#FFD45C');
+    if (crit) this.text(e.x, e.y - 20, tr('crit'), '#FFD45C');
     if (e.hp <= 0){
       e.dead = true; B.kills++; B.od = Math.min(1, B.od + .035);
       const d = ENEMIES[e.kind];
@@ -2397,14 +2694,14 @@ const Battle = {
   },
   raiseLock(){
     const B = this.B, b = B.boss; b.shield = true; b.lockIdx++; B.eshots.length = 0;
-    AudioSys.sfx('lock'); B.banner = { text: 'ENCRYPTION LOCK', sub: 'Answer to break the shield!', t: 1.4 };
+    AudioSys.sfx('lock'); B.banner = { text: tr('bLock'), sub: tr('bLockSub'), t: 1.4 };
     const isFinal = b.id === 'heart';
     setTimeout(async () => {
       if (!this.on || this.B !== B) return;
       const res = await B.cfg.hooks.onQuestion('lock', { count: isFinal ? 2 : 1 });
       if (!this.on || this.B !== B) return;
-      if (res.ok){ b.shield = false; b.stun = 3; this.hurtBossRaw(b.max * .08); AudioSys.sfx('break'); B.banner = { text: 'SHIELD BROKEN!', sub: 'Exploit window: +50% damage', t: 1.6 }; B.shake = 12; for (let i = 0; i < 30; i++) this.spark(b.x + rand(-100, 100), b.y + rand(-80, 80), '#5CE1FF', 3); }
-      else { b.overclock = 6; B.banner = { text: 'OVERCLOCK!', sub: 'The shield holds for 6 seconds — survive!', t: 1.8 }; AudioSys.sfx('roar'); }
+      if (res.ok){ b.shield = false; b.stun = 3; this.hurtBossRaw(b.max * .08); AudioSys.sfx('break'); B.banner = { text: tr('bBroken'), sub: tr('bBrokenSub'), t: 1.6 }; B.shake = 12; for (let i = 0; i < 30; i++) this.spark(b.x + rand(-100, 100), b.y + rand(-80, 80), '#5CE1FF', 3); }
+      else { b.overclock = 6; B.banner = { text: tr('bOverclock'), sub: tr('bOverclockSub'), t: 1.8 }; AudioSys.sfx('roar'); }
     }, TIME.fast ? 0 : 1200);
   },
   hurtBossRaw(d){ const b = this.B.boss; b.hp = Math.max(1, b.hp - d); b.flash = 1; },
@@ -2418,20 +2715,20 @@ const Battle = {
   },
   damagePlayer(amount){
     const B = this.B, p = B.p; if (p.inv > 0 || B.ended) return;
-    if (p.shield > 0){ p.shield--; p.inv = .8; AudioSys.sfx('shieldHit'); this.text(p.x, p.y - 40, 'SHIELD', '#5CE1FF'); return; }
+    if (p.shield > 0){ p.shield--; p.inv = .8; AudioSys.sfx('shieldHit'); this.text(p.x, p.y - 40, tr('shieldT'), '#5CE1FF'); return; }
     if (B.odOn > 0) amount *= .5;
     p.hp -= amount * B.m.armor; p.inv = 1.1; B.hits++; B.shake = 10; AudioSys.sfx('playerHit'); this.spark(p.x, p.y, '#FF8A3C', 12);
     if (p.hp <= 0){ p.hp = 0; this.onDeath(); }
   },
   async onDeath(){
     const B = this.B, p = B.p;
-    if (B.m.phoenix && !p.phoenixUsed){ p.phoenixUsed = true; p.hp = p.max * .6; p.inv = 2.5; B.eshots.length = 0; AudioSys.sfx('heal'); B.banner = { text: 'PHOENIX CORE', sub: 'Revived!', t: 1.6 }; return; }
+    if (B.m.phoenix && !p.phoenixUsed){ p.phoenixUsed = true; p.hp = p.max * .6; p.inv = 2.5; B.eshots.length = 0; AudioSys.sfx('heal'); B.banner = { text: tr('bPhoenix'), sub: tr('bRevived'), t: 1.6 }; return; }
     if (!p.rebootUsed){
       p.rebootUsed = true; this.paused = true; AudioSys.sfx('alarm');
       const res = await B.cfg.hooks.onQuestion('reboot', {});
       if (this.B !== B) return;
       this.paused = false;
-      if (res.ok){ p.hp = p.max * .5; p.inv = 2.5; B.eshots.length = 0; AudioSys.sfx('heal'); B.banner = { text: 'SYSTEMS REBOOTED', sub: '50% hull restored', t: 1.6 }; return; }
+      if (res.ok){ p.hp = p.max * .5; p.inv = 2.5; B.eshots.length = 0; AudioSys.sfx('heal'); B.banner = { text: tr('bReboot'), sub: tr('bRebootSub'), t: 1.6 }; return; }
     }
     this.explode(p.x, p.y, 40, '#FF8A3C'); AudioSys.sfx('explodeL');
     setTimeout(() => this.finish(false), TIME.fast ? 0 : 1400);
@@ -2517,7 +2814,7 @@ const Battle = {
       const remaining = B.dur - B.t;
       if (remaining > 4){ B.spawnT -= dt; if (B.spawnT <= 0){ B.spawnT = rand(2.6, 3.8) / Math.min(1.6, .85 + B.diff * .18); this.spawnFormation(); } }
       if (B.cachesDone < B.cacheAt.length && B.t >= B.cacheAt[B.cachesDone]){ B.cachesDone++; B.caches.push({ x: rand(110, 430), y: -30, t: 0 }); AudioSys.sfx('cache'); }
-      if (B.t >= B.dur && !B.enemies.some(e => !e.dead && e.y > 0) && !B.caches.length && !B.ended && !B.qOpen){ B.ended = true; AudioSys.sfx('powerup'); B.banner = { text: 'SECTOR CLEAR', sub: '', t: 1.4 }; setTimeout(() => this.finish(true), TIME.fast ? 0 : 1300); }
+      if (B.t >= B.dur && !B.enemies.some(e => !e.dead && e.y > 0) && !B.caches.length && !B.ended && !B.qOpen){ B.ended = true; AudioSys.sfx('powerup'); B.banner = { text: tr('bClear'), sub: '', t: 1.4 }; setTimeout(() => this.finish(true), TIME.fast ? 0 : 1300); }
     } else { this.updateBoss(dt); const b = B.boss; if (b && !b.dead && !b.shield && b.y >= b.ty){ B.bossCacheT = (B.bossCacheT ?? 16) - dt; if (B.bossCacheT <= 0 && !B.caches.length){ B.bossCacheT = 26; B.caches.push({ x: rand(110, 430), y: -30, t: 0 }); AudioSys.sfx('cache'); } } }
     // caches
     for (const c of B.caches){
@@ -2600,7 +2897,7 @@ const Battle = {
     b.t += dt; b.flash = Math.max(0, b.flash - dt * 3); b.stun = Math.max(0, b.stun - dt);
     if (b.y < b.ty){ b.y += 80 * dt; return; }
     b.x = W / 2 + Math.sin(b.t * .5) * 120;
-    if (b.overclock > 0){ b.overclock -= dt; if (b.overclock <= 0){ b.shield = false; AudioSys.sfx('break'); B.banner = { text: 'SHIELD FAILED', sub: 'Keep firing!', t: 1.2 }; } }
+    if (b.overclock > 0){ b.overclock -= dt; if (b.overclock <= 0){ b.shield = false; AudioSys.sfx('break'); B.banner = { text: tr('bFailed'), sub: tr('bKeepFiring'), t: 1.2 }; } }
     if (b.shield && b.overclock <= 0) return; // waiting for the lock question
     if (b.stun > 0) return;
     const speedUp = (b.overclock > 0 ? 1.6 : 1) * (1 + (1 - b.hp / b.max) * .4);
@@ -2661,23 +2958,23 @@ const Battle = {
     const B = this.B, p = B.p;
     // top bar
     g.fillStyle = 'rgba(6,10,26,.62)'; g.fillRect(0, 0, W, 64);
-    g.fillStyle = '#9FB3D9'; g.font = '700 11px "Exo 2", sans-serif'; g.textAlign = 'left'; g.fillText('HULL', 14, 20);
+    g.fillStyle = '#9FB3D9'; g.font = '700 11px "Exo 2", sans-serif'; g.textAlign = 'left'; g.fillText(tr('hHull'), 14, 20);
     rr(g, 14, 26, 170, 12, 6); g.fillStyle = '#1A2244'; g.fill();
     const hk = p.hp / p.max; rr(g, 14, 26, Math.max(0, 170 * hk), 12, 6); g.fillStyle = hk > .5 ? '#5CE1A0' : hk > .25 ? '#FFC93A' : '#FF4A5A'; g.fill();
     for (let i = 0; i < p.shield; i++){ g.save(); g.translate(20 + i * 18, 50); g.fillStyle = '#5CE1FF'; poly(g, [[0, -6], [6, -3], [6, 3], [0, 6], [-6, 3], [-6, -3]]); g.fill(); g.restore(); }
     // mission progress / boss bar
     if (B.boss){
-      const b = B.boss; g.fillStyle = '#FFFFFF'; g.font = '800 12px Orbitron, sans-serif'; g.textAlign = 'center'; g.fillText(BOSSES[b.id].name, W / 2 + 40, 20);
+      const b = B.boss; g.fillStyle = '#FFFFFF'; g.font = '800 12px Orbitron, sans-serif'; g.textAlign = 'center'; g.fillText(bossName(b.id), W / 2 + 40, 20);
       rr(g, 210, 26, 260, 12, 6); g.fillStyle = '#2A1030'; g.fill(); rr(g, 210, 26, 260 * Math.max(0, b.hp / b.max), 12, 6); g.fillStyle = b.shield ? '#5CE1FF' : BOSSES[b.id].color; g.fill();
       for (const L of b.locks){ g.fillStyle = '#FFFFFF'; g.fillRect(210 + 260 * L - 1, 24, 2, 16); }
     } else {
       const k = Math.min(1, B.t / B.dur);
-      g.fillStyle = '#9FB3D9'; g.font = '700 11px "Exo 2", sans-serif'; g.textAlign = 'left'; g.fillText('MISSION', 210, 20);
+      g.fillStyle = '#9FB3D9'; g.font = '700 11px "Exo 2", sans-serif'; g.textAlign = 'left'; g.fillText(tr('hMission'), 210, 20);
       rr(g, 210, 26, 200, 8, 4); g.fillStyle = '#1A2244'; g.fill(); rr(g, 210, 26, 200 * k, 8, 4); g.fillStyle = '#4FC3F7'; g.fill();
       B.cacheAt.forEach((ct, i) => { const x = 210 + 200 * Math.min(1, ct / B.dur); g.fillStyle = i < B.cachesDone ? '#4A5A80' : '#5CE1FF'; poly(g, [[x, 22], [x + 5, 30], [x, 38], [x - 5, 30]]); g.fill(); });
     }
     g.textAlign = 'right'; g.fillStyle = '#FFC93A'; g.font = '800 16px Orbitron, sans-serif'; g.fillText(String(Math.round(B.scrap)), W - 16, 26);
-    g.fillStyle = '#9FB3D9'; g.font = '700 10px "Exo 2", sans-serif'; g.fillText('SCRAP', W - 16, 40);
+    g.fillStyle = '#9FB3D9'; g.font = '700 10px "Exo 2", sans-serif'; g.fillText(tr('hScrap'), W - 16, 40);
     // overdrive meter (bottom left) & bombs drawn by DOM buttons; show meter ring here
     if (B.banner){
       const a = Math.min(1, B.banner.t * 2);
@@ -2770,8 +3067,8 @@ function drawMap(dt){
   // sector planet & shard
   drawPlanet(g, 400, 150, 70, sec.hue, P.sector % 2 === 0, TT);
   if (P.shards <= P.sector){ glow(g, 400, 150, 40 + 6 * Math.sin(TT * 3), '#5CE1FF', .5); }
-  g.fillStyle = '#FFFFFF'; g.font = '900 22px Orbitron, sans-serif'; g.textAlign = 'left'; g.fillText(sec.name.toUpperCase(), 20, 108);
-  g.fillStyle = sec.subj === 'mix' ? '#FF3D6E' : SUBJECTS[sec.subj].color; g.font = '700 13px "Exo 2", sans-serif'; g.fillText(`SECTOR ${P.sector + 1}${P.loop ? ` · PATROL LOOP ${P.loop + 1}` : ''} · FOCUS: ${sec.subj === 'mix' ? 'ALL SUBJECTS' : SUBJECTS[sec.subj].name.toUpperCase()}`, 20, 128);
+  g.fillStyle = '#FFFFFF'; g.font = '900 22px Orbitron, sans-serif'; g.textAlign = 'left'; g.fillText(SECTOR_NAME(sec).toUpperCase(), 20, 108);
+  g.fillStyle = sec.subj === 'mix' ? '#FF3D6E' : SUBJECTS[sec.subj].color; g.font = '700 13px "Exo 2", sans-serif'; g.fillText(`${tr('sectorN', { n: P.sector + 1 })}${P.loop ? ` · ${tr('patrolN', { n: P.loop + 1 })}` : ''} · ${tr('focusUp')}: ${sec.subj === 'mix' ? tr('allSubjUp') : subjName(sec.subj).toUpperCase()}`, 20, 128);
   const avail = availableNodes().map(n => n.id), cleared = new Set(P.map.cleared);
   // edges
   for (const n of P.map.nodes) for (const id of n.next){
@@ -2811,12 +3108,75 @@ function mapTap(x, y){
 function selectNode(n){
   SEL = n.id; AudioSys.sfx('select');
   const info = NODE_INFO[n.type];
-  $('niType').textContent = info.name; $('niType').style.color = info.color;
-  $('niChip').textContent = n.type === 'boss' ? BOSSES[curSector().boss].name : `DEPTH ${n.depth + 1}/6`; $('niChip').style.background = info.color;
-  $('niDesc').textContent = info.desc;
-  $('niGo').textContent = n.type === 'station' ? 'Dock' : n.type === 'anomaly' ? 'Investigate' : 'Launch';
+  $('niType').textContent = koPick('node', n.type, 0, info.name); $('niType').style.color = info.color;
+  $('niChip').textContent = n.type === 'boss' ? bossName(curSector().boss) : tr('depth', { n: n.depth + 1 }); $('niChip').style.background = info.color;
+  $('niDesc').textContent = koPick('node', n.type, 1, info.desc);
+  $('niGo').textContent = tr(n.type === 'station' ? 'dock' : n.type === 'anomaly' ? 'investigate' : 'launch');
   show('nodeInfo', true);
 }
+
+/* ---------------- language ---------------- */
+function applyI18n(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = tr(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(e => { e.innerHTML = tr(e.dataset.i18nHtml); });
+  $('tLang').textContent = LANG === 'ko' ? 'English' : '한국어';
+  document.body.classList.toggle('ko', LANG === 'ko');
+}
+function setLang(l){
+  LANG = l === 'ko' ? 'ko' : 'en'; store.set('star-lang', LANG); applyI18n(); updateHUD();
+  if (SCENE === 'title') refreshTitleInfo();
+}
+
+/* ---------------- story: dilemmas, crew talks, finale ---------------- */
+function ensureStory(p){ if (p && !p.story) p.story = { choices: {}, talks: 0, finale: null }; return p; }
+function choicePanel(title, who, text, opts){
+  return new Promise(res => {
+    $('panelBody').innerHTML = `<h2 style="color:#FFC93A">${title}</h2><div class="row" style="gap:12px;align-items:flex-start;flex-wrap:nowrap"><canvas id="chPic" width="200" height="200" style="width:90px;height:90px;border-radius:16px;background:#0B1230;flex:none"></canvas><div style="flex:1"><div class="hdr" style="font-size:14px;color:${CHARS[who].color}">${loc(CHARS[who].name)}</div><div style="font-family:Lexend,system-ui,sans-serif;font-size:17px;line-height:1.5;margin-top:4px">${loc(text)}</div></div></div>
+      <div style="display:grid;gap:10px;margin-top:14px">${opts.map((o, i) => `<button class="btn ${i ? '' : 'orange'}" data-auto="${i ? '' : '1'}" data-ch="${i}" style="min-height:56px;font-size:16px">${loc(o)}</button>`).join('')}</div>`;
+    drawPortrait($('chPic').getContext('2d'), who === 'echo' ? 'nova' : who, 100, 108, 190, TT, 'neutral');
+    $('panelBody').querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { show('panel', false); AudioSys.sfx('confirm'); res(+b.dataset.ch); });
+    show('panel', true); AudioSys.sfx('chime');
+  });
+}
+async function runDilemma(){
+  const sec = curSector(), D = DILEMMAS[sec.id]; ensureStory(P);
+  if (!D || P.loop || P.story.choices[sec.id] != null || P.map.cleared.length < 2) return;
+  if (D.who !== 'nova' && !P.crew.includes(D.who) && sec.crew !== D.who) return;
+  const i = await choicePanel(tr('dilemma'), D.who, D.text, [D.a.t, D.b.t]);
+  const o = i ? D.b : D.a; P.story.choices[sec.id] = i;
+  const lines = [];
+  if (o.r.scrap){ P.scrap += o.r.scrap; lines.push(tr('rwScrap', { n: o.r.scrap })); }
+  if (o.r.xp){ const gx = gainXP(o.r.xp); lines.push(tr('rwXp', { n: gx.x }) + (gx.ups ? tr('rwLevel') : '')); }
+  if (o.r.hints){ P.bonusHints += o.r.hints; lines.push(tr('rwHints', { n: o.r.hints })); }
+  if (o.r.bombs){ P.bonusBombs += o.r.bombs; lines.push(tr('rwBomb', { n: o.r.bombs })); }
+  if (o.r.rare){ P.nextCards.push(1); lines.push(tr('rwRare')); }
+  if (o.r.heal){ P.hull = maxHull(); lines.push(tr('rwHealFull')); }
+  if (o.r.codex){ const c = unlockCodex(); if (c != null) lines.push(tr('rwCodex', { name: CODEX[c][1] })); }
+  saveGame(); updateHUD();
+  await infoPanel(tr('dilemma'), `<div class="sub" style="font-family:Lexend,system-ui,sans-serif;font-size:17px;color:#C9D6FF">${loc(o.after)}</div><div class="box"><div class="k">${tr('rewards')}</div><div style="margin-top:6px;font-weight:800;color:#FFC93A;line-height:1.6">${lines.join('<br>')}</div></div>`);
+}
+async function crewTalk(){
+  ensureStory(P);
+  const order = ['nova', ...P.crew];
+  const who = order[P.story.talks % order.length]; P.story.talks++;
+  if (!CREW_TALK[who]) return;
+  await say([[who, CREW_TALK[who]]]);
+}
+const kindness = p => Object.keys(DILEMMAS).reduce((n, k) => n + (p.story && p.story.choices[k] != null && DILEMMAS[k][p.story.choices[k] ? 'b' : 'a'].k ? 1 : 0), 0);
+async function runFinale(){
+  ensureStory(P);
+  const i = await choicePanel(tr('dilemma'), 'nova', FINALE.ask, FINALE.opts);
+  P.story.finale = i ? 'seal' : 'restore'; saveGame();
+  if (kindness(P) >= 3) await say(FINALE.kind);
+  await say(i ? FINALE.seal : FINALE.restore);
+  await say(FINALE.end);
+}
+function storyChoicesHTML(p){
+  const ch = p.story && p.story.choices; if (!ch || !Object.keys(ch).length) return '';
+  return `<div style="margin-top:14px;font-weight:800">${tr('storyChoices')}</div>${SECTORS.filter(x => ch[x.id] != null).map(x => `<div class="item" style="padding:8px 12px;font-size:14px"><div style="flex:1"><b style="color:${x.accent}">${SECTOR_NAME(x)}</b> · ${loc(DILEMMAS[x.id][ch[x.id] ? 'b' : 'a'].t)}</div></div>`).join('')}${p.story.finale ? `<div class="item" style="padding:8px 12px;font-size:14px"><div style="flex:1"><b style="color:#FF3D6E">${SECTOR_NAME(SECTORS[6])}</b> · ${loc(FINALE.opts[p.story.finale === 'seal' ? 1 : 0])}</div></div>` : ''}`;
+}
+
 function anyOverlay(){ return !$('panel').hidden || !$('q').hidden || !$('cards').hidden || !$('dlg').hidden; }
 
 /* ---------------- dialogue ---------------- */
@@ -2826,9 +3186,9 @@ function say(lines, opts = {}){
     if (TIME.fast || !lines || !lines.length){ res(); return; }
     let i = 0; const box = $('dlg');
     const showLine = () => {
-      const [who, text, mood] = lines[i]; const C = CHARS[who] || CHARS.narr;
+      const [who, text0, mood] = lines[i], text = loc(text0); const C = CHARS[who] || CHARS.narr;
       box.classList.toggle('narr', who === 'narr');
-      $('dlgName').textContent = C.name; $('dlgName').style.color = C.color;
+      $('dlgName').textContent = loc(C.name); $('dlgName').style.color = C.color;
       DLG = { who, mood: mood || (who === 'hajun' ? 'determined' : 'neutral'), text, shown: 0, t0: performance.now() };
       $('dlgText').textContent = '';
     };
@@ -2844,9 +3204,9 @@ function say(lines, opts = {}){
 function tickDialogue(){
   if (!DLG) return;
   const n = Math.min(DLG.text.length, Math.floor((performance.now() - DLG.t0) / 22));
-  if (n > DLG.shown){ DLG.shown = n; $('dlgText').textContent = DLG.text.slice(0, n); if (n % 3 === 0 && DLG.who !== 'narr') AudioSys.sfx('type', DLG.who === 'null' ? 300 : DLG.who === 'lexi' ? 700 : 1200); }
+  if (n > DLG.shown){ DLG.shown = n; $('dlgText').textContent = DLG.text.slice(0, n); if (n % 3 === 0 && DLG.who !== 'narr') AudioSys.sfx('type', DLG.who === 'null' || DLG.who === 'echo' ? 300 : DLG.who === 'lexi' ? 700 : 1200); }
   const c = $('dlgFace'), x = c.getContext('2d'); x.clearRect(0, 0, 220, 220);
-  if (DLG.who !== 'narr'){ const talking = DLG.shown < DLG.text.length && Math.floor(TT * 10) % 2; drawPortrait(x, DLG.who, 110, 118, 210, TT, talking && DLG.mood === 'neutral' ? 'happy' : DLG.mood); }
+  if (DLG.who !== 'narr'){ const talking = DLG.shown < DLG.text.length && Math.floor(TT * 10) % 2; drawPortrait(x, DLG.who === 'echo' ? 'nova' : DLG.who, 110, 118, 210, TT, talking && DLG.mood === 'neutral' ? 'happy' : DLG.mood); }
 }
 
 /* ---------------- questions ---------------- */
@@ -2859,17 +3219,17 @@ function ask(kind, opts = {}){
     const Q = opts.Q || Learn.next({ focus: sec.subj === 'mix' ? null : sec.subj, harder: kind === 'lock' && P.sector >= 3, noReview: kind === 'reboot' });
     QS = { Q, kind, res, t0: performance.now(), answered: false, hinted: false, limit: (20 + Q.q.length / 14 + 6 * SK('s_focus')) * 1000 };
     const S = SUBJECTS[Q.subj];
-    $('qSubj').textContent = S.name.toUpperCase(); $('qSubj').style.background = S.color;
-    $('qTopic').textContent = Q.topic + (Q.review ? ' · REVIEW' : '');
+    $('qSubj').textContent = subjName(Q.subj).toUpperCase(); $('qSubj').style.background = S.color;
+    $('qTopic').textContent = Q.topic + (Q.review ? ' · ' + tr('review') : '');
     $('qDiff').innerHTML = [1, 2, 3, 4, 5].map(i => `<i class="${i <= Q.d ? 'on' : ''}"></i>`).join('');
-    const who = { cache: 'DATA CACHE — decrypt it to unlock a power-up!', lock: 'ENCRYPTION LOCK — answer to break the Guardian\'s shield!', reboot: 'EMERGENCY REBOOT — answer correctly to restore power!', academy: 'ACADEMY TERMINAL — bonus scrap for correct answers', event: opts.title || 'ANOMALY CHALLENGE' }[kind];
+    const who = { cache: tr('whoCache'), lock: tr('whoLock'), reboot: tr('whoReboot'), academy: tr('whoAcademy'), event: opts.title || tr('whoEvent') }[kind];
     $('qWho').textContent = who;
     $('qTextIn').textContent = Q.q;
     const box = $('qChoices'); box.innerHTML = '';
     Q.choices.forEach((c, i) => { const b = document.createElement('button'); b.className = 'choice'; b.innerHTML = `<span class="key">${'ABCD'[i]}</span><span>${esc(c)}</span>`; b.dataset.v = c; b.onclick = () => answer(c, b); box.appendChild(b); });
     show('qFeed', false); show('qNext', false); show('qHint', true); show('qTimer', true); show('qTimerLbl', true);
     const crew = MISSION ? P.crew.find(c => CREW[c].subj === Q.subj && !MISSION.crewHintUsed[c]) : null;
-    $('qHint').textContent = crew ? `Ask ${{ kai: 'Kai', mira: 'Mira', lexi: 'LEXI', ellis: 'Ellis', zara: 'Zara', kofi: 'Kofi' }[crew]} (free)` : `Hint (${hintsLeft()})`;
+    $('qHint').textContent = crew ? tr('askCrew', { name: LANG === 'ko' ? { kai: '카이', mira: '미라', lexi: '렉시', ellis: '엘리스', zara: '자라', kofi: '코피' }[crew] : { kai: 'Kai', mira: 'Mira', lexi: 'LEXI', ellis: 'Ellis', zara: 'Zara', kofi: 'Kofi' }[crew] }) : tr('hintN', { n: hintsLeft() });
     $('qHint').dataset.crew = crew || '';
     $('qHint').disabled = !crew && hintsLeft() <= 0;
     show('q', true); AudioSys.duck(true); AudioSys.sfx(kind === 'lock' ? 'lock' : 'cache');
@@ -2885,7 +3245,7 @@ function useHint(){
   const wrong = [...$('qChoices').children].filter(b => b.dataset.v !== QS.Q.answer);
   shuffle(wrong).slice(0, Math.max(0, wrong.length - 1)).forEach(b => b.classList.add('gone'));
   $('qHint').disabled = true;
-  if (crew) toast(`<b style="color:${CHARS[crew].color}">${CREW[crew].name}:</b> "I can rule out ${wrong.length - 1 === 1 ? 'one answer' : 'a couple of answers'} for you!"`);
+  if (crew) toast(`<b style="color:${CHARS[crew].color}">${loc(CHARS[crew].name)}:</b> "${tr(wrong.length - 1 === 1 ? 'ruleOut1' : 'ruleOut2')}"`);
 }
 function answer(choice, btn){
   const S = QS; if (!S || S.answered) return;
@@ -2903,12 +3263,12 @@ function answer(choice, btn){
   S.xp = Math.round(xpBase); S.scrap = scrapG;
   if (MISSION){ MISSION.qxp += S.xp; MISSION.qscrap += S.scrap; } else { gainXP(S.xp); P.scrap += S.scrap; }
   const fb = $('qFeed'); fb.className = ok ? 'good' : 'bad';
-  const head = ok ? (r.redemption ? 'REDEMPTION! You got it this time.' : pick(NOVA_PRAISE)) : pick(NOVA_ENCOURAGE);
+  const head = ok ? (r.redemption ? tr('redemption') : pick(tr('praise'))) : pick(tr('encourage'));
   const tags = [];
-  if (ok && quick && !S.hinted) tags.push('QUICK BONUS ×1.5');
-  if (ok && r.hard) tags.push('CHALLENGE QUESTION');
-  if (ok && r.streak >= 3) tags.push(`STREAK ×${r.streak}`);
-  fb.innerHTML = `<b>${esc(head)}</b>${ok ? '' : `<div style="margin-top:4px">Answer: <b style="color:#5CE1A0">${esc(S.Q.answer)}</b></div>`}<div style="margin-top:6px">${esc(S.Q.e)}</div><div class="rw">+${S.xp} XP · +${S.scrap} scrap${tags.length ? ' · ' + tags.join(' · ') : ''}</div>`;
+  if (ok && quick && !S.hinted) tags.push(tr('quickTag'));
+  if (ok && r.hard) tags.push(tr('challengeTag'));
+  if (ok && r.streak >= 3) tags.push(tr('streakTag', { n: r.streak }));
+  fb.innerHTML = `<b>${esc(head)}</b>${ok ? '' : `<div style="margin-top:4px">${tr('answerIs')} <b style="color:#5CE1A0">${esc(S.Q.answer)}</b></div>`}<div style="margin-top:6px">${esc(S.Q.e)}</div><div class="rw">+${S.xp} XP · +${S.scrap} ${tr('scrapWord')}${tags.length ? ' · ' + tags.join(' · ') : ''}</div>`;
   show('qFeed', true); show('qHint', false); show('qTimer', false); show('qTimerLbl', false); show('qNext', true);
   AudioSys.sfx(ok ? 'correct' : 'wrong');
   Clips.play(ok ? 'ok' : 'no');
@@ -2972,7 +3332,7 @@ function chooseCard(cards, title, sub){
     const row = $('cardRow'); row.innerHTML = ''; row.style.gridTemplateColumns = `repeat(${cards.length},1fr)`;
     cards.forEach((c, i) => {
       const d = document.createElement('button'); d.className = 'pcard'; d.style.setProperty('--tc', TIER_COLOR[c.tier]); d.style.animationDelay = (i * .08) + 's';
-      d.innerHTML = `<span class="tier">${TIER_NAME[c.tier].toUpperCase()}</span><canvas width="168" height="168"></canvas><span class="nm">${c.name}</span><span class="ds">${c.desc}</span>`;
+      d.innerHTML = `<span class="tier">${koPick('tier', c.tier, null, TIER_NAME[c.tier]).toUpperCase()}</span><canvas width="168" height="168"></canvas><span class="nm">${koPick('card', c.id, 0, c.name)}</span><span class="ds">${koPick('card', c.id, 1, c.desc)}</span>`;
       cardArt(d.querySelector('canvas'), c.id, c.tier);
       d.onclick = () => { show('cards', false); AudioSys.sfx('powerup'); res(c); };
       row.appendChild(d);
@@ -2981,12 +3341,12 @@ function chooseCard(cards, title, sub){
   });
 }
 const BATTLE_API = { heal(f){ const p = Battle.B && Battle.B.p; if (p) p.hp = Math.min(p.max, p.hp + p.max * f); }, addShield(n){ const p = Battle.B && Battle.B.p; if (p) p.shield += n; } };
-function applyCard(c){ if (!c || !Battle.B) return; c.apply(Battle.B.m, BATTLE_API); MISSION.cards.push(c.id); Battle.text && Battle.text(Battle.B.p.x, Battle.B.p.y - 50, c.name.toUpperCase(), TIER_COLOR[c.tier]); }
+function applyCard(c){ if (!c || !Battle.B) return; c.apply(Battle.B.m, BATTLE_API); MISSION.cards.push(c.id); Battle.text && Battle.text(Battle.B.p.x, Battle.B.p.y - 50, koPick('card', c.id, 0, c.name).toUpperCase(), TIER_COLOR[c.tier]); }
 
 /* ---------------- missions ---------------- */
 async function launchNode(n){
   show('nodeInfo', false); SEL = null;
-  if (n.type === 'station') return runStation(n);
+  if (n.type === 'station'){ await crewTalk(); return runStation(n); }
   if (n.type === 'anomaly') return runAnomaly(n);
   return runBattle(n);
 }
@@ -3004,7 +3364,7 @@ async function runBattle(n){
     hooks: { onQuestion: battleQuestion, onEnd: r => endBattle(n, r) } });
   if (P.nextCards && P.nextCards.length){
     Battle.paused = true;
-    for (const tier of P.nextCards.splice(0)){ const c = await chooseCard(rollCards(3, tier === 2 ? [0, 0, 1] : [0, 1, 0]), tier === 2 ? 'EPIC BONUS' : 'RARE BONUS', 'A gift from your last anomaly.'); applyCard(c); }
+    for (const tier of P.nextCards.splice(0)){ const c = await chooseCard(rollCards(3, tier === 2 ? [0, 0, 1] : [0, 1, 0]), tier === 2 ? tr('epicBonus') : tr('rareBonus'), tr('giftAnomaly')); applyCard(c); }
     Battle.paused = false;
   }
 }
@@ -3024,13 +3384,13 @@ async function battleQuestion(kind, opts){
       if (st >= 3) w = [w[0] - 8, w[1], w[2] + 8];
       if (r.r.redemption) w = [0, 70, 30];
       if (r.hinted) w = [70, 30, 0];
-      const c = await chooseCard(rollCards(r.hinted ? 2 : 3, w), r.r.redemption ? 'REDEMPTION REWARD' : 'CHOOSE A POWER-UP', r.hinted ? 'Hint used: 2 cards to choose from.' : r.r.hard ? 'Challenge question: better odds for Rare and Epic cards!' : 'Correct answers let you choose your reward.');
+      const c = await chooseCard(rollCards(r.hinted ? 2 : 3, w), r.r.redemption ? tr('redemptionReward') : tr('choosePower'), r.hinted ? tr('hintUsed2') : r.r.hard ? tr('challengeOdds') : tr('correctChoose'));
       applyCard(c);
-      if (st > 0 && st % 3 === 0 && Battle.B){ Battle.B.od = 1; toast('<b style="color:#FFC93A">STREAK ×' + st + '</b> — Overdrive fully charged! Tap the lightning button.'); }
+      if (st > 0 && st % 3 === 0 && Battle.B){ Battle.B.od = 1; toast(tr('streakOD', { n: st })); }
       if (st > 0 && st % 5 === 0) unlockCodex();
     } else {
       const c = rollCards(1, [1, 0, 0])[0];
-      await chooseCard([c], 'CONSOLATION', 'Wrong answers still earn a small boost. This question will come back later for a Redemption bonus!');
+      await chooseCard([c], tr('consolation'), tr('consolationSub'));
       applyCard(c);
     }
   }
@@ -3042,7 +3402,7 @@ function unlockCodex(){
   if (!locked.length) return null;
   const sec = curSector(); const pref = locked.filter(i => CODEX[i][0] === sec.subj);
   const i = pick(pref.length ? pref : locked); P.codex.push(i);
-  toast(`<b style="color:#5CE1FF">CODEX ENTRY UNLOCKED</b><br>${CODEX[i][1]}`, 3200); AudioSys.sfx('unlock');
+  toast(`<b style="color:#5CE1FF">${tr('codexUnlocked')}</b><br>${CODEX[i][1]}`, 3200); AudioSys.sfx('unlock');
   return i;
 }
 async function endBattle(n, r){
@@ -3070,17 +3430,17 @@ function showResults(r, o){
   return new Promise(res => {
     const M = MISSION;
     const acc = M.qAsked ? Math.round(M.qOk / M.qAsked * 100) : 0;
-    $('panelBody').innerHTML = `<h2 style="color:${r.win ? '#5CE1A0' : '#FF5A6E'}">${r.win ? (o.boss ? 'GUARDIAN DEFEATED' : 'MISSION COMPLETE') : 'MISSION FAILED'}</h2>
-      <div class="sub">${r.win ? 'Great flying, Cadet. Here is your mission report.' : 'The Comet limped back to safety. You keep half your scrap — and everything you learned. Try again!'}</div>
+    $('panelBody').innerHTML = `<h2 style="color:${r.win ? '#5CE1A0' : '#FF5A6E'}">${r.win ? (o.boss ? tr('guardianDefeated') : tr('missionComplete')) : tr('missionFailed')}</h2>
+      <div class="sub">${r.win ? tr('resWin') : tr('resLose')}</div>
       <div class="grid2">
-        <div class="box"><div class="k">Questions</div><div class="v">${M.qOk}/${M.qAsked} <span style="font-size:14px;color:#9FB3D9">${acc}%</span></div></div>
-        <div class="box"><div class="k">Enemies destroyed</div><div class="v">${r.kills}</div></div>
-        <div class="box"><div class="k">XP earned</div><div class="v" style="color:#B39DFF">+${o.xp}${o.rested ? ' <span style="font-size:12px;color:#5CE1A0">RESTED ×1.5</span>' : ''}</div></div>
-        <div class="box"><div class="k">Scrap</div><div class="v" style="color:#FFC93A">+${o.scrap}</div></div>
+        <div class="box"><div class="k">${tr('questions')}</div><div class="v">${M.qOk}/${M.qAsked} <span style="font-size:14px;color:#9FB3D9">${acc}%</span></div></div>
+        <div class="box"><div class="k">${tr('enemies')}</div><div class="v">${r.kills}</div></div>
+        <div class="box"><div class="k">${tr('xpEarned')}</div><div class="v" style="color:#B39DFF">+${o.xp}${o.rested ? ` <span style="font-size:12px;color:#5CE1A0">${tr('rested')}</span>` : ''}</div></div>
+        <div class="box"><div class="k">${tr('scrap')}</div><div class="v" style="color:#FFC93A">+${o.scrap}</div></div>
       </div>
-      ${M.cards.length ? `<div class="sub" style="margin-top:12px">Power-ups used: ${M.cards.map(id => CARDS.find(c => c.id === id).name).join(', ')}</div>` : ''}
-      ${o.ups ? `<div class="box" style="margin-top:12px; box-shadow:0 0 0 2px #FFC93A inset"><div class="hdr" style="color:#FFC93A; font-size:20px">LEVEL UP! → LV ${P.level}</div><div class="sub" style="margin:4px 0 0">+${o.ups} skill point${o.ups > 1 ? 's' : ''}. Spend ${o.ups > 1 ? 'them' : 'it'} in Ship → Skills.</div></div>` : ''}
-      <div class="row" style="margin-top:16px"><button class="btn orange right" data-auto="1" id="resOk">Continue</button></div>`;
+      ${M.cards.length ? `<div class="sub" style="margin-top:12px">${tr('powerUsed', { list: M.cards.map(id => koPick('card', id, 0, CARDS.find(c => c.id === id).name)).join(', ') })}</div>` : ''}
+      ${o.ups ? `<div class="box" style="margin-top:12px; box-shadow:0 0 0 2px #FFC93A inset"><div class="hdr" style="color:#FFC93A; font-size:20px">${tr('levelUp', { n: P.level })}</div><div class="sub" style="margin:4px 0 0">${tr('spGain', { n: o.ups })}</div></div>` : ''}
+      <div class="row" style="margin-top:16px"><button class="btn orange right" data-auto="1" id="resOk">${tr('continue')}</button></div>`;
     show('panel', true);
     if (o.ups) setTimeout(() => AudioSys.sfx('levelup'), 600);
     $('resOk').onclick = () => { show('panel', false); AudioSys.sfx('confirm'); res(); };
@@ -3093,16 +3453,17 @@ async function completeSector(){
   if (sec.crew && !P.crew.includes(sec.crew)) P.crew.push(sec.crew);
   AudioSys.play('story');
   await say(sec.outro);
-  if (sec.crew){ await infoPanel('NEW CREW MEMBER', `<div class="row" style="gap:14px"><canvas id="crewPic" width="200" height="200" style="width:100px;height:100px;border-radius:16px;background:#0B1230"></canvas><div><div class="hdr" style="font-size:18px;color:${CHARS[sec.crew].color}">${CREW[sec.crew].name}</div><div class="sub" style="margin:4px 0">${CREW[sec.crew].role}</div><div><b>Perk:</b> ${CREW[sec.crew].perk}</div><div style="margin-top:4px"><b>Free hint</b> once per mission on <span style="color:${SUBJECTS[CREW[sec.crew].subj].color}">${SUBJECTS[CREW[sec.crew].subj].name}</span> questions.</div></div></div>`, () => drawPortrait($('crewPic').getContext('2d'), sec.crew, 100, 108, 190, 0, 'happy')); }
+  if (sec.id === 'core' && !P.loop) await runFinale();
+  if (sec.crew){ await infoPanel(tr('newCrew'), `<div class="row" style="gap:14px"><canvas id="crewPic" width="200" height="200" style="width:100px;height:100px;border-radius:16px;background:#0B1230"></canvas><div><div class="hdr" style="font-size:18px;color:${CHARS[sec.crew].color}">${loc(CHARS[sec.crew].name)}</div><div class="sub" style="margin:4px 0">${loc(CREW[sec.crew].role)}</div><div><b>${tr('perk')}</b> ${loc(CREW[sec.crew].perk)}</div><div style="margin-top:4px">${tr('freeHintOn', { subj: `<span style="color:${SUBJECTS[CREW[sec.crew].subj].color}">${subjName(CREW[sec.crew].subj)}</span>` })}</div></div></div>`, () => drawPortrait($('crewPic').getContext('2d'), sec.crew, 100, 108, 190, 0, 'happy')); }
   if (P.sector >= SECTORS.length - 1){
     P.completed = true; P.loop++; P.sector = 0; P.map = genMap(0); saveGame();
-    await infoPanel('THE CODEX IS WHOLE', `<div class="sub">You restored all seven Lumen Shards. Earth remembers everything!</div><div class="box"><div class="k">Captain Hajun Park</div><div class="v">LV ${P.level} · Knowledge rank: ${rankOf(Learn.overall())}</div></div><div class="sub" style="margin-top:12px">A new <b>Patrol Loop</b> begins: the same sectors with tougher Null forces and new questions. Keep learning, Captain!</div>`);
+    await infoPanel(tr('codexWhole'), `<div class="sub">${tr('codexWholeSub')}</div><div class="box"><div class="k">${tr('captain')}</div><div class="v">LV ${P.level} · ${tr('knowledgeRank')}: ${rankOf(Learn.overall())}</div></div><div class="sub" style="margin-top:12px">${tr('patrolLoop')}</div>`);
   } else { P.sector++; P.map = genMap(P.sector); P.hull = maxHull(); saveGame(); }
   await backToMap();
 }
 function infoPanel(title, html, after){
   return new Promise(res => {
-    $('panelBody').innerHTML = `<h2>${title}</h2>${html}<div class="row" style="margin-top:16px"><button class="btn orange right" data-auto="1" id="ipOk">Continue</button></div>`;
+    $('panelBody').innerHTML = `<h2>${title}</h2>${html}<div class="row" style="margin-top:16px"><button class="btn orange right" data-auto="1" id="ipOk">${tr('continue')}</button></div>`;
     show('panel', true); after && after(); AudioSys.sfx('unlock');
     $('ipOk').onclick = () => { show('panel', false); AudioSys.sfx('confirm'); res(); };
   });
@@ -3113,11 +3474,12 @@ async function backToMap(){
   const sec = curSector();
   const key = `${P.loop}-${P.sector}`;
   if (!P.seenIntro[key]){ P.seenIntro[key] = true; saveGame(); await sectorCard(); SCENE = 'story'; await say(sec.intro); SCENE = 'map'; }
+  await runDilemma();
   await checkShift();
 }
 function sectorCard(){
   const sec = curSector();
-  return infoPanel(`SECTOR ${P.sector + 1}`, `<div class="hdr" style="font-size:28px;color:${sec.accent}">${sec.name.toUpperCase()}</div><div class="sub" style="margin-top:6px">Focus subject: <b style="color:${sec.subj === 'mix' ? '#FF3D6E' : SUBJECTS[sec.subj].color}">${sec.subj === 'mix' ? 'All subjects' : SUBJECTS[sec.subj].name}</b> (other subjects appear too).</div><div class="sub">Guardian: <b>${BOSSES[sec.boss].name}</b></div>`);
+  return infoPanel(tr('sectorN', { n: P.sector + 1 }), `<div class="hdr" style="font-size:28px;color:${sec.accent}">${SECTOR_NAME(sec).toUpperCase()}</div><div class="sub" style="margin-top:6px">${tr('focusSubj')} <b style="color:${sec.subj === 'mix' ? '#FF3D6E' : SUBJECTS[sec.subj].color}">${sec.subj === 'mix' ? tr('allSubjects') : subjName(sec.subj)}</b> ${tr('otherSubj')}</div><div class="sub">${tr('guardian')} <b>${bossName(sec.boss)}</b></div>`);
 }
 
 /* ---------------- station ---------------- */
@@ -3129,26 +3491,26 @@ function runStation(n){
     const cost = c => Math.round(c * disc);
     const render = () => {
       const mh = maxHull();
-      const tabs = ['repair', 'armory', 'skills', 'academy'].map(t => `<button class="tab ${ST.tab === t ? 'on' : ''}" data-tab="${t}">${{ repair: 'Repair', armory: 'Armory', skills: `Skills${P.sp ? ` (${P.sp})` : ''}`, academy: 'Academy' }[t]}</button>`).join('');
+      const tabs = ['repair', 'armory', 'skills', 'academy'].map(t => `<button class="tab ${ST.tab === t ? 'on' : ''}" data-tab="${t}">${t === 'skills' ? tr('skills') + (P.sp ? ` (${P.sp})` : '') : tr(t)}</button>`).join('');
       let body = '';
       if (ST.tab === 'repair'){
-        body = `<div class="box"><div class="k">Hull</div><div class="v">${Math.round(P.hull)}/${mh}</div><div class="bar" style="margin-top:8px"><i style="width:${P.hull / mh * 100}%;background:#5CE1A0"></i></div></div>
-          <div class="item"><div style="flex:1"><div class="nm">Station Repair Crew</div><div class="ds">Free patch: restores 50% hull.</div></div><button class="btn small" data-act="free" ${ST.freeRepair && P.hull < mh ? '' : 'disabled'}>Free</button></div>
-          <div class="item"><div style="flex:1"><div class="nm">Full Overhaul</div><div class="ds">Restore hull to 100%.</div></div><button class="btn small orange" data-act="full" ${P.scrap >= cost(30) && P.hull < mh ? '' : 'disabled'}>${cost(30)} scrap</button></div>
-          <div class="item"><div style="flex:1"><div class="nm">Hint Module</div><div class="ds">+1 hint charge for your next mission. (Bonus: ${P.bonusHints})</div></div><button class="btn small orange" data-act="hint" ${P.scrap >= cost(25) ? '' : 'disabled'}>${cost(25)} scrap</button></div>
-          <div class="item"><div style="flex:1"><div class="nm">Nova Burst Charge</div><div class="ds">+1 screen-clearing bomb for your next mission. (Bonus: ${P.bonusBombs})</div></div><button class="btn small orange" data-act="bomb" ${P.scrap >= cost(40) ? '' : 'disabled'}>${cost(40)} scrap</button></div>`;
+        body = `<div class="box"><div class="k">${tr('hull')}</div><div class="v">${Math.round(P.hull)}/${mh}</div><div class="bar" style="margin-top:8px"><i style="width:${P.hull / mh * 100}%;background:#5CE1A0"></i></div></div>
+          <div class="item"><div style="flex:1"><div class="nm">${tr('freePatchN')}</div><div class="ds">${tr('freePatchD')}</div></div><button class="btn small" data-act="free" ${ST.freeRepair && P.hull < mh ? '' : 'disabled'}>${tr('free')}</button></div>
+          <div class="item"><div style="flex:1"><div class="nm">${tr('overhaulN')}</div><div class="ds">${tr('overhaulD')}</div></div><button class="btn small orange" data-act="full" ${P.scrap >= cost(30) && P.hull < mh ? '' : 'disabled'}>${tr('scrapCost', { n: cost(30) })}</button></div>
+          <div class="item"><div style="flex:1"><div class="nm">${tr('hintModN')}</div><div class="ds">${tr('hintModD', { n: P.bonusHints })}</div></div><button class="btn small orange" data-act="hint" ${P.scrap >= cost(25) ? '' : 'disabled'}>${tr('scrapCost', { n: cost(25) })}</button></div>
+          <div class="item"><div style="flex:1"><div class="nm">${tr('bombN')}</div><div class="ds">${tr('bombD', { n: P.bonusBombs })}</div></div><button class="btn small orange" data-act="bomb" ${P.scrap >= cost(40) ? '' : 'disabled'}>${tr('scrapCost', { n: cost(40) })}</button></div>`;
       } else if (ST.tab === 'armory'){
         body = Object.entries(WEAPONS).map(([id, w]) => {
           const lv = P.weapons[id], owned = !!lv, eq = P.weapon === id;
-          const btn = !owned ? `<button class="btn small orange" data-buy="${id}" ${P.scrap >= cost(w.cost) ? '' : 'disabled'}>Buy ${cost(w.cost)}</button>`
-            : `${lv < 5 ? `<button class="btn small orange" data-up="${id}" ${P.scrap >= cost(WEAPON_UPGRADE_COST(lv)) ? '' : 'disabled'}>Lv${lv + 1}: ${cost(WEAPON_UPGRADE_COST(lv))}</button>` : '<span class="lv">MAX</span>'} ${eq ? '<span class="chip" style="background:#5CE1A0">EQUIPPED</span>' : `<button class="btn small" data-eq="${id}">Equip</button>`}`;
-          return `<div class="item"><div style="width:10px;height:44px;border-radius:5px;background:${w.color}"></div><div style="flex:1"><div class="nm">${w.name} ${owned ? `<span class="lv">LV ${lv}</span>` : ''}</div><div class="ds">${w.desc}</div></div><div class="row" style="justify-content:flex-end;max-width:180px">${btn}</div></div>`;
+          const btn = !owned ? `<button class="btn small orange" data-buy="${id}" ${P.scrap >= cost(w.cost) ? '' : 'disabled'}>${tr('buy', { n: cost(w.cost) })}</button>`
+            : `${lv < 5 ? `<button class="btn small orange" data-up="${id}" ${P.scrap >= cost(WEAPON_UPGRADE_COST(lv)) ? '' : 'disabled'}>Lv${lv + 1}: ${cost(WEAPON_UPGRADE_COST(lv))}</button>` : `<span class="lv">${tr('max')}</span>`} ${eq ? `<span class="chip" style="background:#5CE1A0">${tr('equipped')}</span>` : `<button class="btn small" data-eq="${id}">${tr('equip')}</button>`}`;
+          return `<div class="item"><div style="width:10px;height:44px;border-radius:5px;background:${w.color}"></div><div style="flex:1"><div class="nm">${koPick('weapon', id, 0, w.name)} ${owned ? `<span class="lv">LV ${lv}</span>` : ''}</div><div class="ds">${koPick('weapon', id, 1, w.desc)}</div></div><div class="row" style="justify-content:flex-end;max-width:180px">${btn}</div></div>`;
         }).join('');
       } else if (ST.tab === 'skills'){ body = skillTreeHTML(); }
       else if (ST.tab === 'academy'){
-        body = ST.academy ? `<div class="sub">You already used this terminal. Come back at the next station!</div>` : `<div class="sub">Answer 3 questions. Each correct answer earns <b style="color:#FFC93A">25 scrap</b> and XP. Quick and correct answers earn more XP.</div><button class="btn orange" data-act="academy" style="width:100%">Start Academy Drill</button>`;
+        body = ST.academy ? `<div class="sub">${tr('academyUsed')}</div>` : `<div class="sub">${tr('academyInfo')}</div><button class="btn orange" data-act="academy" style="width:100%">${tr('academyStart')}</button>`;
       }
-      $('panelBody').innerHTML = `<div class="row"><h2>SPACE STATION</h2><span class="chip right" style="background:#FFC93A">${P.scrap} SCRAP</span></div><div class="sub">${zaraLine()}</div><div class="tabRow">${tabs}</div>${body}<div class="row" style="margin-top:14px"><button class="btn orange right" data-auto="1" id="stLeave">Undock</button></div>`;
+      $('panelBody').innerHTML = `<div class="row"><h2>${tr('station')}</h2><span class="chip right" style="background:#FFC93A">${P.scrap} ${tr('hScrap')}</span></div><div class="sub">${zaraLine()}</div><div class="tabRow">${tabs}</div>${body}<div class="row" style="margin-top:14px"><button class="btn orange right" data-auto="1" id="stLeave">${tr('undock')}</button></div>`;
       $('panelBody').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { ST.tab = b.dataset.tab; AudioSys.sfx('tap'); render(); });
       $('panelBody').querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
         const a = b.dataset.act;
@@ -3156,7 +3518,7 @@ function runStation(n){
         if (a === 'full'){ P.scrap -= cost(30); P.hull = mh; AudioSys.sfx('heal'); }
         if (a === 'hint'){ P.scrap -= cost(25); P.bonusHints++; AudioSys.sfx('coin'); }
         if (a === 'bomb'){ P.scrap -= cost(40); P.bonusBombs++; AudioSys.sfx('coin'); }
-        if (a === 'academy'){ ST.academy = true; show('panel', false); let ok = 0; for (let i = 0; i < 3; i++){ const r = await ask('academy'); if (r.ok){ ok++; P.scrap += 25; } } toast(`Academy drill: <b>${ok}/3</b> correct · +${ok * 25} scrap`); if (ok === 3) unlockCodex(); show('panel', true); }
+        if (a === 'academy'){ ST.academy = true; show('panel', false); let ok = 0; for (let i = 0; i < 3; i++){ const r = await ask('academy'); if (r.ok){ ok++; P.scrap += 25; } } toast(tr('academyResult', { n: ok, s: ok * 25 })); if (ok === 3) unlockCodex(); show('panel', true); }
         updateHUD(); saveGame(); render();
       });
       $('panelBody').querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { const id = b.dataset.buy; P.scrap -= cost(WEAPONS[id].cost); P.weapons[id] = 1; P.weapon = id; AudioSys.sfx('unlock'); saveGame(); updateHUD(); render(); });
@@ -3169,11 +3531,11 @@ function runStation(n){
   });
 }
 function zaraLine(){
-  if (P.crew.includes('zara')) return 'Ambassador Zara negotiated a 15% crew discount here.';
-  return pick(['Welcome, Cadet! Repairs, weapons, and a study terminal — all under one roof.', 'The station crew waves as the Comet docks.', 'NOVA: "Remember to spend your skill points!"']);
+  if (P.crew.includes('zara')) return tr('zaraDisc');
+  return pick(tr('stationLines'));
 }
 function skillTreeHTML(){
-  return `<div class="sub">Skill points: <b style="color:#FFC93A">${P.sp}</b> — earn more by leveling up. Each skill has 3 ranks.</div><div class="skillGrid">${SKILLTREE.map(br => br.skills.map(s => { const rk = SK(s.id); return `<div class="skill" style="--bc:${br.color}"><div style="font-size:11px;font-weight:800;color:${br.color};letter-spacing:1px">${br.branch.toUpperCase()}</div><div style="font-weight:800">${s.name}</div><div class="pips">${[0, 1, 2].map(i => `<i class="${i < rk ? 'on' : ''}"></i>`).join('')}</div><div style="font-size:12px;color:#9FB3D9;min-height:32px">${s.desc}</div><button class="btn small" style="width:100%;margin-top:6px" data-skill="${s.id}" ${P.sp > 0 && rk < 3 ? '' : 'disabled'}>${rk >= 3 ? 'MAX' : 'Upgrade'}</button></div>`; }).join('')).join('')}</div>`;
+  return `<div class="sub">${tr('skillPts', { n: P.sp })}</div><div class="skillGrid">${SKILLTREE.map(br => br.skills.map(s => { const rk = SK(s.id); return `<div class="skill" style="--bc:${br.color}"><div style="font-size:11px;font-weight:800;color:${br.color};letter-spacing:1px">${koPick('branch', br.branch, null, br.branch).toUpperCase()}</div><div style="font-weight:800">${koPick('skill', s.id, 0, s.name)}</div><div class="pips">${[0, 1, 2].map(i => `<i class="${i < rk ? 'on' : ''}"></i>`).join('')}</div><div style="font-size:12px;color:#9FB3D9;min-height:32px">${koPick('skill', s.id, 1, s.desc)}</div><button class="btn small" style="width:100%;margin-top:6px" data-skill="${s.id}" ${P.sp > 0 && rk < 3 ? '' : 'disabled'}>${rk >= 3 ? tr('max') : tr('upgrade')}</button></div>`; }).join('')).join('')}</div>`;
 }
 function bindSkillButtons(rerender){ $('panelBody').querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { const id = b.dataset.skill; if (P.sp <= 0 || SK(id) >= 3) return; P.sp--; P.skills[id] = SK(id) + 1; if (id === 'd_hull') P.hull += 15; AudioSys.sfx('levelup'); saveGame(); updateHUD(); rerender(); }); }
 
@@ -3181,9 +3543,10 @@ function bindSkillButtons(rerender){ $('panelBody').querySelectorAll('[data-skil
 function runAnomaly(n){
   return new Promise(res => {
     AudioSys.play('event');
-    const A = pick(ANOMALIES); FREEPOOL = 1;
+    const A0 = pick(ANOMALIES); FREEPOOL = 1;
+    const A = Object.assign({}, A0, LANG === 'ko' && KO.anomaly[A0.id] ? { title: KO.anomaly[A0.id][0], text: KO.anomaly[A0.id][1], ask: KO.anomaly[A0.id][2], good: KO.anomaly[A0.id][3], bad: KO.anomaly[A0.id][4] } : {});
     $('panelBody').innerHTML = `<div class="row"><h2 style="color:#FFC93A">${A.title.toUpperCase()}</h2></div><canvas id="anoArt" width="944" height="320" style="width:100%;height:160px;border-radius:16px;margin:6px 0 10px"></canvas><div class="sub" style="font-family:Lexend,system-ui,sans-serif;color:#C9D6FF;font-size:17px">${A.text}</div>
-      <div class="row" style="margin-top:12px"><button class="btn ghost small" id="anoSkip">Move on</button><button class="btn orange right" data-auto="1" id="anoGo">${A.ask}</button></div>`;
+      <div class="row" style="margin-top:12px"><button class="btn ghost small" id="anoSkip">${tr('moveOn')}</button><button class="btn orange right" data-auto="1" id="anoGo">${A.ask}</button></div>`;
     const art = $('anoArt').getContext('2d'); art.scale(2, 2); drawSpaceBG(art, 472, 160, curSector(), TT, 0); drawPlanet(art, 360, 80, 46, curSector().hue + 40, true, 0); drawPortrait(art, 'nova', 70, 84, 120, TT, 'neutral');
     if (A.id === 'freighter' || A.id === 'archive') drawEnemy(art, 'carrier', 230, 80, 40, 0, '#FFC93A', 0);
     if (A.id === 'rift') { glow(art, 240, 80, 60, '#FF3D6E', .8); }
@@ -3194,16 +3557,16 @@ function runAnomaly(n){
       show('panel', false);
       const r = await ask('event', { title: A.title.toUpperCase() });
       const rw = r.ok ? A.reward.good : A.reward.bad, lines = [];
-      if (rw.scrap){ P.scrap += rw.scrap; lines.push(`+${rw.scrap} scrap`); }
-      if (rw.xp){ const gx = gainXP(rw.xp); lines.push(`+${gx.x} XP${gx.ups ? ' · LEVEL UP!' : ''}`); }
-      if (rw.hints){ P.bonusHints += rw.hints; lines.push(`+${rw.hints} hint charges next mission`); }
-      if (rw.codex){ const i = unlockCodex(); if (i != null) lines.push(`Codex: ${CODEX[i][1]}`); }
-      if (rw.epic){ P.nextCards.push(2); lines.push('Epic card next mission'); }
-      if (rw.rare){ P.nextCards.push(1); lines.push('Rare card next mission'); }
-      if (rw.common){ P.scrap += 15; lines.push('+15 scrap'); }
-      if (rw.heal){ P.hull = Math.min(maxHull(), P.hull + maxHull() * rw.heal); lines.push(rw.heal >= 1 ? 'Hull fully repaired' : 'Hull partly repaired'); }
-      if (rw.damage){ P.hull = Math.max(maxHull() * .4, P.hull - maxHull() * rw.damage); lines.push('Hull damaged'); }
-      await infoPanel(r.ok ? 'SUCCESS' : 'PARTIAL SUCCESS', `<div class="sub" style="font-family:Lexend,system-ui,sans-serif;font-size:17px;color:#C9D6FF">${r.ok ? A.good : A.bad}</div><div class="box"><div class="k">Rewards</div><div style="margin-top:6px;font-weight:800;color:#FFC93A;line-height:1.6">${lines.join('<br>')}</div></div>`);
+      if (rw.scrap){ P.scrap += rw.scrap; lines.push(tr('rwScrap', { n: rw.scrap })); }
+      if (rw.xp){ const gx = gainXP(rw.xp); lines.push(tr('rwXp', { n: gx.x }) + (gx.ups ? tr('rwLevel') : '')); }
+      if (rw.hints){ P.bonusHints += rw.hints; lines.push(tr('rwHints', { n: rw.hints })); }
+      if (rw.codex){ const i = unlockCodex(); if (i != null) lines.push(tr('rwCodex', { name: CODEX[i][1] })); }
+      if (rw.epic){ P.nextCards.push(2); lines.push(tr('rwEpic')); }
+      if (rw.rare){ P.nextCards.push(1); lines.push(tr('rwRare')); }
+      if (rw.common){ P.scrap += 15; lines.push(tr('rwScrap', { n: 15 })); }
+      if (rw.heal){ P.hull = Math.min(maxHull(), P.hull + maxHull() * rw.heal); lines.push(tr(rw.heal >= 1 ? 'rwHealFull' : 'rwHealPart')); }
+      if (rw.damage){ P.hull = Math.max(maxHull() * .4, P.hull - maxHull() * rw.damage); lines.push(tr('rwDamage')); }
+      await infoPanel(r.ok ? tr('success') : tr('partial'), `<div class="sub" style="font-family:Lexend,system-ui,sans-serif;font-size:17px;color:#C9D6FF">${r.ok ? A.good : A.bad}</div><div class="box"><div class="k">${tr('rewards')}</div><div style="margin-top:6px;font-weight:800;color:#FFC93A;line-height:1.6">${lines.join('<br>')}</div></div>`);
       updateHUD(); done();
     };
   });
@@ -3220,13 +3583,13 @@ async function dailyDrop(){
   const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   P.daily.streak = P.daily.last === y ? P.daily.streak + 1 : 1; P.daily.last = d;
   const scrap = 40 + 10 * Math.min(5, P.daily.streak - 1); P.scrap += scrap; P.bonusHints += 1; saveGame();
-  await infoPanel('DAILY SUPPLY DROP', `<div class="sub">Commander Okafor sent supplies for today's shift.</div><div class="grid2"><div class="box"><div class="k">Scrap</div><div class="v" style="color:#FFC93A">+${scrap}</div></div><div class="box"><div class="k">Hint charge</div><div class="v" style="color:#5CE1FF">+1</div></div></div><div class="sub" style="margin-top:12px">Daily streak: <b style="color:#FF9E40">${P.daily.streak} day${P.daily.streak > 1 ? 's' : ''}</b>. Come back tomorrow for a bigger drop!</div>${P.rested ? '<div class="box" style="margin-top:10px;box-shadow:0 0 0 2px #5CE1A0 inset"><div class="k" style="color:#5CE1A0">Rested bonus active</div><div style="margin-top:4px">Your first mission this shift earns ×1.5 XP.</div></div>' : ''}`);
+  await infoPanel(tr('dailyDrop'), `<div class="sub">${tr('dailySub')}</div><div class="grid2"><div class="box"><div class="k">${tr('scrap')}</div><div class="v" style="color:#FFC93A">+${scrap}</div></div><div class="box"><div class="k">${tr('hintCharge')}</div><div class="v" style="color:#5CE1FF">+1</div></div></div><div class="sub" style="margin-top:12px">${tr('dailyStreak', { n: P.daily.streak })}</div>${P.rested ? `<div class="box" style="margin-top:10px;box-shadow:0 0 0 2px #5CE1A0 inset"><div class="k" style="color:#5CE1A0">${tr('restedActive')}</div><div style="margin-top:4px">${tr('restedActiveD')}</div></div>` : ''}`);
 }
 function nextTeaser(){
   const sec = curSector(), av = P.map ? availableNodes() : [];
-  if (av.some(n => n.type === 'boss')) return `The <b>${BOSSES[sec.boss].name}</b> is waiting at the end of ${sec.name}. Can you break its encryption?`;
+  if (av.some(n => n.type === 'boss')) return tr('teaseBoss', { boss: bossName(sec.boss), sec: SECTOR_NAME(sec) });
   const nxt = SECTORS[P.sector + 1];
-  return `${sec.name} still hides Null squadrons — and ${nxt ? `beyond it lies <b>${nxt.name}</b>` : 'the Null Core is close'}…`;
+  return nxt ? tr('teaseNext', { sec: SECTOR_NAME(sec), next: SECTOR_NAME(nxt) }) : tr('teaseCore', { sec: SECTOR_NAME(sec) });
 }
 async function checkShift(){
   if (!SESSION || SCENE !== 'map') return;
@@ -3238,22 +3601,22 @@ function shiftComplete(){
   return new Promise(res => {
     AudioSys.play('story');
     const acc = SESSION.qAsked ? Math.round(SESSION.qOk / SESSION.qAsked * 100) : 0;
-    $('panelBody').innerHTML = `<h2>SHIFT COMPLETE</h2><div class="sub">Great work today, Cadet. NOVA saved your progress.</div>
-      <div class="grid2"><div class="box"><div class="k">Time</div><div class="v">${fmtTime(SESSION.activeMs)}</div></div><div class="box"><div class="k">Missions</div><div class="v">${SESSION.missions}</div></div>
-      <div class="box"><div class="k">Questions</div><div class="v">${SESSION.qOk}/${SESSION.qAsked} <span style="font-size:13px;color:#9FB3D9">${acc}%</span></div></div><div class="box"><div class="k">Level</div><div class="v">${SESSION.lv0} → ${P.level}</div></div></div>
-      <div class="box" style="margin-top:12px"><div class="k">Next time on Starlight Odyssey</div><div style="margin-top:6px;font-family:Lexend,system-ui,sans-serif;line-height:1.5">${nextTeaser()}</div></div>
-      <div class="box" style="margin-top:10px;box-shadow:0 0 0 2px #5CE1A0 inset"><div class="k" style="color:#5CE1A0">Rested bonus</div><div style="margin-top:4px">Take a break for at least an hour, and your first mission next time earns <b>×1.5 XP</b>. Tomorrow's Daily Supply Drop will be waiting too.</div></div>
-      <div class="row" style="margin-top:16px"><button class="btn ghost small" id="shMore">One more mission</button><button class="btn orange right" data-auto="1" id="shEnd">Save &amp; End Shift</button></div>`;
+    $('panelBody').innerHTML = `<h2>${tr('shiftDone')}</h2><div class="sub">${tr('shiftSub')}</div>
+      <div class="grid2"><div class="box"><div class="k">${tr('time')}</div><div class="v">${fmtTime(SESSION.activeMs)}</div></div><div class="box"><div class="k">${tr('missions')}</div><div class="v">${SESSION.missions}</div></div>
+      <div class="box"><div class="k">${tr('questions')}</div><div class="v">${SESSION.qOk}/${SESSION.qAsked} <span style="font-size:13px;color:#9FB3D9">${acc}%</span></div></div><div class="box"><div class="k">${tr('level')}</div><div class="v">${SESSION.lv0} → ${P.level}</div></div></div>
+      <div class="box" style="margin-top:12px"><div class="k">${tr('nextTime')}</div><div style="margin-top:6px;font-family:Lexend,system-ui,sans-serif;line-height:1.5">${nextTeaser()}</div></div>
+      <div class="box" style="margin-top:10px;box-shadow:0 0 0 2px #5CE1A0 inset"><div class="k" style="color:#5CE1A0">${tr('restedBonus')}</div><div style="margin-top:4px">${tr('restedInfo')}</div></div>
+      <div class="row" style="margin-top:16px"><button class="btn ghost small" id="shMore">${tr('oneMore')}</button><button class="btn orange right" data-auto="1" id="shEnd">${tr('saveEnd')}</button></div>`;
     show('panel', true); AudioSys.sfx('chime');
     $('shEnd').onclick = () => { show('panel', false); P.lastEnd = Date.now(); saveGame(); SESSION = null; goTitle(true); res(); };
-    $('shMore').onclick = () => { show('panel', false); SESSION.overtime = true; SESSION.overtimeMissions = SESSION.missions; toast('Overtime! NOVA will remind you after the next mission.'); AudioSys.play('map'); res(); };
+    $('shMore').onclick = () => { show('panel', false); SESSION.overtime = true; SESSION.overtimeMissions = SESSION.missions; toast(tr('overtime')); AudioSys.play('map'); res(); };
   });
 }
 
 /* ---------------- HUD & panels ---------------- */
 function updateHUD(){
   if (!P) return;
-  $('hudLvN').textContent = P.level; $('hudRank').textContent = ['CADET', 'ENSIGN', 'LIEUTENANT', 'COMMANDER', 'CAPTAIN', 'ADMIRAL'][Math.min(5, Math.floor((P.level - 1) / 5))];
+  $('hudLvN').textContent = P.level; $('hudRank').textContent = tr('ranks')[Math.min(5, Math.floor((P.level - 1) / 5))];
   $('hudXp').style.width = (P.xp / xpNeed(P.level) * 100) + '%';
   $('hudScrap').querySelector('b').textContent = P.scrap;
   $('hudShard').querySelector('b').textContent = `${Math.min(7, P.shards)}/7`;
@@ -3262,12 +3625,12 @@ function updateHUD(){
 function shipPanel(tab = 'stats'){
   const render = () => {
     const mh = maxHull(), w = WEAPONS[P.weapon];
-    const tabs = ['stats', 'skills', 'weapons'].map(t => `<button class="tab ${tab === t ? 'on' : ''}" data-tab="${t}">${{ stats: 'Ship', skills: `Skills${P.sp ? ` (${P.sp})` : ''}`, weapons: 'Weapons' }[t]}</button>`).join('');
+    const tabs = ['stats', 'skills', 'weapons'].map(t => `<button class="tab ${tab === t ? 'on' : ''}" data-tab="${t}">${t === 'stats' ? tr('ship') : t === 'skills' ? tr('skills') + (P.sp ? ` (${P.sp})` : '') : tr('weaponsTab')}</button>`).join('');
     let body = '';
-    if (tab === 'stats') body = `<canvas id="shipPic" width="944" height="360" style="width:100%;height:180px;border-radius:16px;background:#0B1230"></canvas><div class="grid2" style="margin-top:10px"><div class="box"><div class="k">Hull</div><div class="v">${Math.round(P.hull)}/${mh}</div></div><div class="box"><div class="k">Weapon</div><div class="v" style="font-size:16px;color:${w.color}">${w.name} LV${P.weapons[P.weapon]}</div></div><div class="box"><div class="k">Level</div><div class="v">${P.level} <span style="font-size:13px;color:#9FB3D9">${P.xp}/${xpNeed(P.level)} XP</span></div></div><div class="box"><div class="k">Hints / mission</div><div class="v">${2 + SK('s_hint') + crewMod('hints')}${P.bonusHints ? ` +${P.bonusHints}` : ''}</div></div></div>`;
+    if (tab === 'stats') body = `<canvas id="shipPic" width="944" height="360" style="width:100%;height:180px;border-radius:16px;background:#0B1230"></canvas><div class="grid2" style="margin-top:10px"><div class="box"><div class="k">${tr('hull')}</div><div class="v">${Math.round(P.hull)}/${mh}</div></div><div class="box"><div class="k">${tr('weapon')}</div><div class="v" style="font-size:16px;color:${w.color}">${koPick('weapon', P.weapon, 0, w.name)} LV${P.weapons[P.weapon]}</div></div><div class="box"><div class="k">${tr('level')}</div><div class="v">${P.level} <span style="font-size:13px;color:#9FB3D9">${P.xp}/${xpNeed(P.level)} XP</span></div></div><div class="box"><div class="k">${tr('hintsPerMission')}</div><div class="v">${2 + SK('s_hint') + crewMod('hints')}${P.bonusHints ? ` +${P.bonusHints}` : ''}</div></div></div>`;
     else if (tab === 'skills') body = skillTreeHTML();
-    else body = Object.entries(WEAPONS).filter(([id]) => P.weapons[id]).map(([id, ww]) => `<div class="item"><div style="width:10px;height:40px;border-radius:5px;background:${ww.color}"></div><div style="flex:1"><div class="nm">${ww.name} <span class="lv">LV ${P.weapons[id]}</span></div><div class="ds">${ww.desc}</div></div>${P.weapon === id ? '<span class="chip" style="background:#5CE1A0">EQUIPPED</span>' : `<button class="btn small" data-eq="${id}">Equip</button>`}</div>`).join('') + '<div class="sub">Buy and upgrade weapons at Space Stations.</div>';
-    $('panelBody').innerHTML = `<h2>THE COMET</h2><div class="tabRow">${tabs}</div>${body}<div class="row" style="margin-top:14px"><button class="btn orange right" data-auto="1" id="spClose">Close</button></div>`;
+    else body = Object.entries(WEAPONS).filter(([id]) => P.weapons[id]).map(([id, ww]) => `<div class="item"><div style="width:10px;height:40px;border-radius:5px;background:${ww.color}"></div><div style="flex:1"><div class="nm">${koPick('weapon', id, 0, ww.name)} <span class="lv">LV ${P.weapons[id]}</span></div><div class="ds">${koPick('weapon', id, 1, ww.desc)}</div></div>${P.weapon === id ? `<span class="chip" style="background:#5CE1A0">${tr('equipped')}</span>` : `<button class="btn small" data-eq="${id}">${tr('equip')}</button>`}</div>`).join('') + `<div class="sub">${tr('buyAtStations')}</div>`;
+    $('panelBody').innerHTML = `<h2>${tr('theComet')}</h2><div class="tabRow">${tabs}</div>${body}<div class="row" style="margin-top:14px"><button class="btn orange right" data-auto="1" id="spClose">${tr('close')}</button></div>`;
     if (tab === 'stats'){ const x = $('shipPic').getContext('2d'); x.scale(2, 2); drawSpaceBG(x, 472, 180, curSector(), TT, TT * 30); drawShip(x, 236, 96, 110, TT, { weapon: P.weapon, thrust: 1 }); }
     $('panelBody').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; AudioSys.sfx('tap'); render(); });
     $('panelBody').querySelectorAll('[data-eq]').forEach(b => b.onclick = () => { P.weapon = b.dataset.eq; AudioSys.sfx('select'); saveGame(); render(); });
@@ -3278,56 +3641,60 @@ function shipPanel(tab = 'stats'){
 }
 function crewPanel(){
   const all = Object.keys(CREW);
-  $('panelBody').innerHTML = `<h2>CREW</h2><div class="sub">Recruit a new crew member in every sector. Each one gives a perk and a free hint on their subject.</div>
-    ${all.map(id => { const c = CREW[id], has = P.crew.includes(id); return `<div class="item"><canvas data-por="${has ? id : ''}" width="120" height="120" style="width:60px;height:60px;border-radius:12px;background:#0B1230;flex:none"></canvas><div style="flex:1"><div class="nm" style="color:${has ? CHARS[id].color : '#4A5A80'}">${has ? c.name : '???'}</div><div class="ds">${has ? `${c.role} · ${c.perk} · Free hint: ${SUBJECTS[c.subj].name}` : `Joins after ${SECTORS.find(s => s.crew === id).name}`}</div></div></div>`; }).join('')}
-    <div class="row" style="margin-top:12px"><button class="btn orange right" data-auto="1" id="crClose">Close</button></div>`;
+  $('panelBody').innerHTML = `<h2>${tr('crewTitle')}</h2><div class="sub">${tr('crewInfo')}</div>
+    ${all.map(id => { const c = CREW[id], has = P.crew.includes(id); return `<div class="item"><canvas data-por="${has ? id : ''}" width="120" height="120" style="width:60px;height:60px;border-radius:12px;background:#0B1230;flex:none"></canvas><div style="flex:1"><div class="nm" style="color:${has ? CHARS[id].color : '#4A5A80'}">${has ? loc(CHARS[id].name) : '???'}</div><div class="ds">${has ? `${loc(c.role)} · ${loc(c.perk)} · ${tr('freeHint')}: ${subjName(c.subj)}` : tr('crewLocked', { n: SECTORS.findIndex(s => s.crew === id) + 1 })}</div></div></div>`; }).join('')}
+    <div class="row" style="margin-top:12px"><button class="btn orange right" data-auto="1" id="crClose">${tr('close')}</button></div>`;
   $('panelBody').querySelectorAll('[data-por]').forEach(c => { if (c.dataset.por) drawPortrait(c.getContext('2d'), c.dataset.por, 60, 66, 110, 0, 'happy'); });
   $('crClose').onclick = () => show('panel', false);
   show('panel', true); AudioSys.sfx('page');
 }
 function codexPanel(p = P){
   const have = p ? p.codex : [];
-  $('panelBody').innerHTML = `<h2>STAR CODEX</h2><div class="sub">${have.length}/${CODEX.length} entries restored. Unlock entries with answer streaks of 5, perfect Academy drills, and Ancient Beacons.</div>
+  $('panelBody').innerHTML = `<h2>${tr('codexTitle')}</h2><div class="sub">${tr('codexInfo', { n: have.length, m: CODEX.length })}</div>
     <div class="codexGrid">${CODEX.map((c, i) => have.includes(i) ? `<div class="cdx" style="box-shadow:0 0 0 1.5px ${SUBJECTS[c[0]].color} inset"><b style="color:${SUBJECTS[c[0]].color}">${c[1]}</b>${c[2]}</div>` : `<div class="cdx locked" style="box-shadow:0 0 0 1px ${rgba(SUBJECTS[c[0]].color, .35)} inset">? ? ?</div>`).join('')}</div>
-    <div class="row" style="margin-top:12px"><button class="btn orange right" data-auto="1" id="cxClose">Close</button></div>`;
+    <div class="row" style="margin-top:12px"><button class="btn orange right" data-auto="1" id="cxClose">${tr('close')}</button></div>`;
   $('cxClose').onclick = () => show('panel', false);
   show('panel', true); AudioSys.sfx('page');
 }
 function reportPanel(p = P){
-  if (!p){ $('panelBody').innerHTML = `<h2>PARENT REPORT</h2><div class="sub">No progress yet. Start a new game and the learning report will appear here.</div><div class="row"><button class="btn orange right" data-auto="1" id="rpClose">Close</button></div>`; $('rpClose').onclick = () => show('panel', false); show('panel', true); return; }
+  if (!p){ $('panelBody').innerHTML = `<h2>${tr('reportTitle')}</h2><div class="sub">${tr('noProgress')}</div><div class="row"><button class="btn orange right" data-auto="1" id="rpClose">${tr('close')}</button></div>`; $('rpClose').onclick = () => show('panel', false); show('panel', true); return; }
   const L = p.learn; Learn.attach(L);
-  const rows = SUBJ_KEYS.map(s => { const st = L.stats[s] || { att: 0, ok: 0 }, r = L.rating[s]; return `<tr><td><span style="color:${SUBJECTS[s].color};font-weight:800">${SUBJECTS[s].name}</span></td><td>${r}<br><span style="font-size:11px;color:#9FB3D9">${rankOf(r)}</span></td><td>${gradeEst(r)}</td><td>${st.att ? Math.round(st.ok / st.att * 100) + '%' : '—'}<br><span style="font-size:11px;color:#9FB3D9">${st.ok}/${st.att}</span></td></tr>`; }).join('');
+  const rows = SUBJ_KEYS.map(s => { const st = L.stats[s] || { att: 0, ok: 0 }, r = L.rating[s]; return `<tr><td><span style="color:${SUBJECTS[s].color};font-weight:800">${subjName(s)}</span></td><td>${r}<br><span style="font-size:11px;color:#9FB3D9">${rankOf(r)}</span></td><td>${gradeEst(r)}</td><td>${st.att ? Math.round(st.ok / st.att * 100) + '%' : '—'}<br><span style="font-size:11px;color:#9FB3D9">${st.ok}/${st.att}</span></td></tr>`; }).join('');
   const weak = Learn.weakTopics(6);
   const days = [...Array(7)].map((_, i) => { const d = new Date(Date.now() - (6 - i) * 864e5).toISOString().slice(0, 10); return { d, q: (L.daily[d] || {}).att || 0, min: Math.round((p.playDays[d] || 0) / 60) }; });
   const maxQ = Math.max(5, ...days.map(x => x.q));
   const totalMin = Math.round(p.stats.playMs / 60000);
-  $('panelBody').innerHTML = `<h2>PARENT REPORT</h2>
-    <div class="sub">Starting grade: ${L.grade} · Level ${p.level} · Sector ${p.sector + 1}${p.loop ? ` (loop ${p.loop + 1})` : ''} · ${totalMin} min played over ${p.stats.sessions} shifts · Shift length ${p.shiftMin} min</div>
-    <div class="box"><div class="k">How difficulty adapts</div><div style="font-size:14px;line-height:1.5;margin-top:4px">Each subject has its own skill rating. Questions are picked so your child succeeds about 2 out of 3 times — challenging but not discouraging. About 1 in 6 questions is a harder "stretch" question with bigger rewards. Missed questions return a few questions later for a "Redemption" bonus.</div></div>
-    <table class="rep" style="margin-top:12px"><tr><th>Subject</th><th>Rating</th><th>Estimated level</th><th>Accuracy</th></tr>${rows}</table>
-    <div style="margin-top:14px;font-weight:800">Questions per day (last 7 days)</div>
+  $('panelBody').innerHTML = `<h2>${tr('reportTitle')}</h2>
+    <div class="sub">${tr('repLine', { g: L.grade, lv: p.level, s: p.sector + 1, loop: p.loop ? tr('loopN', { n: p.loop + 1 }) : '', min: totalMin, n: p.stats.sessions, sh: p.shiftMin })}</div>
+    <div class="box"><div class="k">${tr('howAdapts')}</div><div style="font-size:14px;line-height:1.5;margin-top:4px">${tr('adaptInfo')}</div></div>
+    <table class="rep" style="margin-top:12px"><tr><th>${tr('subject')}</th><th>${tr('rating')}</th><th>${tr('estLevel')}</th><th>${tr('accuracy')}</th></tr>${rows}</table>
+    <div style="margin-top:14px;font-weight:800">${tr('perDay')}</div>
     <div class="days">${days.map(x => `<div><span>${x.q}</span><i style="height:${Math.round(x.q / maxQ * 60)}px"></i><span>${x.d.slice(5)}</span></div>`).join('')}</div>
-    ${weak.length ? `<div style="margin-top:14px;font-weight:800">Topics to practice</div>${weak.map(w => `<div class="item" style="padding:8px 12px"><div style="flex:1"><span style="color:${SUBJECTS[w.subj].color};font-weight:800">${SUBJECTS[w.subj].name}</span> · ${esc(w.topic)}</div><span class="lv">${Math.round(w.acc * 100)}% of ${w.att}</span></div>`).join('')}` : ''}
-    <div style="margin-top:14px;font-weight:800">Review queue: ${L.review.length} question${L.review.length === 1 ? '' : 's'} waiting · Best streak: ${L.bestStreak}</div>
-    ${L.mistakes.length ? `<div style="margin-top:12px;font-weight:800">Recent mistakes</div>${L.mistakes.slice(0, 8).map(m => `<div class="mist"><span style="color:${SUBJECTS[m.subj].color};font-weight:700">${SUBJECTS[m.subj].name} · ${esc(m.topic)}</span><br>${esc(m.q)}<br><b style="color:#5CE1A0">${esc(m.a)}</b> — <span style="color:#9FB3D9">${esc(m.e)}</span></div>`).join('')}` : ''}
-    <div class="sub" style="margin-top:10px">Standards: ${SUBJ_KEYS.map(s => `${SUBJECTS[s].name}: ${SUBJECTS[s].std}`).join(' · ')}</div>
-    <div class="row" style="margin-top:12px"><button class="btn orange right" data-auto="1" id="rpClose">Close</button></div>`;
+    ${weak.length ? `<div style="margin-top:14px;font-weight:800">${tr('toPractice')}</div>${weak.map(w => `<div class="item" style="padding:8px 12px"><div style="flex:1"><span style="color:${SUBJECTS[w.subj].color};font-weight:800">${subjName(w.subj)}</span> · ${esc(w.topic)}</div><span class="lv">${tr('ofN', { p: Math.round(w.acc * 100), n: w.att })}</span></div>`).join('')}` : ''}
+    <div style="margin-top:14px;font-weight:800">${tr('reviewQ', { n: L.review.length, b: L.bestStreak })}</div>
+    ${L.mistakes.length ? `<div style="margin-top:12px;font-weight:800">${tr('recentMistakes')}</div>${L.mistakes.slice(0, 8).map(m => `<div class="mist"><span style="color:${SUBJECTS[m.subj].color};font-weight:700">${subjName(m.subj)} · ${esc(m.topic)}</span><br>${esc(m.q)}<br><b style="color:#5CE1A0">${esc(m.a)}</b> — <span style="color:#9FB3D9">${esc(m.e)}</span></div>`).join('')}` : ''}
+    ${storyChoicesHTML(p)}<div class="sub" style="margin-top:10px">${tr('standards')} ${SUBJ_KEYS.map(s => `${subjName(s)}: ${SUBJECTS[s].std}`).join(' · ')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn orange right" data-auto="1" id="rpClose">${tr('close')}</button></div>`;
   $('rpClose').onclick = () => { show('panel', false); if (P) Learn.attach(P.learn); };
   show('panel', true); AudioSys.sfx('page');
 }
 function settingsPanel(fromBattle){
   const p = P || loadGame();
   const render = () => {
-    $('panelBody').innerHTML = `<h2>SETTINGS</h2>
-      <div class="setRow"><span>Music</span><input type="range" min="0" max="1" step=".05" value="${AudioSys.musicVol}" id="sMusic"></div>
-      <div class="setRow"><span>Sound effects</span><input type="range" min="0" max="1" step=".05" value="${AudioSys.sfxVol}" id="sSfx"></div>
-      <div class="setRow"><span>Read questions aloud</span><button class="tgl ${Voice.on ? 'on' : ''}" id="sVoice"></button></div>
-      ${P ? `<div class="setRow"><span>Screen shake</span><button class="tgl ${P.settings.shake ? 'on' : ''}" id="sShake"></button></div>
-      <div class="setRow" style="display:block"><div style="margin-bottom:8px">Shift length (parent setting)</div><div class="seg" id="sShift">${[20, 30, 45, 60].map(m => `<button data-m="${m}" class="${P.shiftMin === m ? 'on' : ''}">${m} min</button>`).join('')}</div></div>` : ''}
-      <div class="row" style="margin-top:16px">${fromBattle ? '<button class="btn ghost small" id="sQuit">Abandon mission</button>' : P && SCENE === 'map' ? '<button class="btn ghost small" id="sTitle">Save &amp; quit to title</button>' : ''}<button class="btn orange right" data-auto="1" id="sClose">${fromBattle ? 'Resume' : 'Close'}</button></div>`;
+    $('panelBody').innerHTML = `<h2>${tr('settings').toUpperCase()}</h2>
+      <div class="setRow"><span>${tr('language')}</span><div class="seg" style="width:200px"><button data-lang="en" class="${LANG === 'en' ? 'on' : ''}">English</button><button data-lang="ko" class="${LANG === 'ko' ? 'on' : ''}">한국어</button></div></div>
+      <div class="setRow"><span>${tr('music')}</span><input type="range" min="0" max="1" step=".05" value="${AudioSys.musicVol}" id="sMusic"></div>
+      <div class="setRow"><span>${tr('sfx')}</span><input type="range" min="0" max="1" step=".05" value="${AudioSys.sfxVol}" id="sSfx"></div>
+      <div class="setRow"><span>${tr('mute')}</span><button class="tgl ${AudioSys.muted ? 'on' : ''}" id="sMute"></button></div>
+      <div class="setRow"><span>${tr('readAloud')}</span><button class="tgl ${Voice.on ? 'on' : ''}" id="sVoice"></button></div>
+      ${P ? `<div class="setRow"><span>${tr('shake')}</span><button class="tgl ${P.settings.shake ? 'on' : ''}" id="sShake"></button></div>
+      <div class="setRow" style="display:block"><div style="margin-bottom:8px">${tr('shiftLen')}</div><div class="seg" id="sShift">${[20, 30, 45, 60].map(m => `<button data-m="${m}" class="${P.shiftMin === m ? 'on' : ''}">${tr('minShort', { n: m })}</button>`).join('')}</div></div>` : ''}
+      <div class="row" style="margin-top:16px">${fromBattle ? `<button class="btn ghost small" id="sQuit">${tr('abandon')}</button>` : P && SCENE === 'map' ? `<button class="btn ghost small" id="sTitle">${tr('saveQuit')}</button>` : ''}<button class="btn orange right" data-auto="1" id="sClose">${fromBattle ? tr('resume') : tr('close')}</button></div>`;
     $('sMusic').oninput = e => AudioSys.setMusic(+e.target.value);
     $('sSfx').oninput = e => { AudioSys.setSfx(+e.target.value); AudioSys.sfx('tap'); };
     $('sVoice').onclick = () => { Voice.on = !Voice.on; store.set('star-voice', Voice.on); render(); };
+    $('sMute').onclick = () => { AudioSys.setMuted(!AudioSys.muted); render(); };
+    $('panelBody').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); AudioSys.sfx('tap'); render(); });
     if ($('sShake')) $('sShake').onclick = () => { P.settings.shake = !P.settings.shake; saveGame(); render(); };
     $('panelBody').querySelectorAll('#sShift button').forEach(b => b.onclick = () => { P.shiftMin = +b.dataset.m; saveGame(); updateHUD(); render(); });
     $('sClose').onclick = () => { show('panel', false); if (fromBattle) Battle.paused = false; };
@@ -3339,11 +3706,11 @@ function settingsPanel(fromBattle){
 function newGamePanel(){
   let grade = 7, shift = 30;
   const render = () => {
-    $('panelBody').innerHTML = `<h2>NEW VOYAGE</h2><div class="sub">Questions adapt to the player automatically. Choose a starting level — it will adjust as you play.</div>
-      <div style="font-weight:800;margin:6px 0 8px">Starting grade</div><div class="seg" id="ngGrade">${[6, 7, 8].map(gr => `<button data-g="${gr}" class="${grade === gr ? 'on' : ''}">Grade ${gr}</button>`).join('')}</div>
-      <div style="font-weight:800;margin:16px 0 8px">Shift length <span style="color:#9FB3D9;font-weight:600">(how long one play session lasts)</span></div><div class="seg" id="ngShift">${[20, 30, 45, 60].map(m => `<button data-m="${m}" class="${shift === m ? 'on' : ''}">${m} min</button>`).join('')}</div>
-      <div class="sub" style="margin-top:12px">${loadGame() ? '<b style="color:#FF9E40">Warning:</b> starting a new voyage replaces the current save.' : 'Progress saves automatically after every mission.'}</div>
-      <div class="row" style="margin-top:14px"><button class="btn ghost small" id="ngBack">Back</button><button class="btn orange right" data-auto="1" id="ngGo">Launch</button></div>`;
+    $('panelBody').innerHTML = `<h2>${tr('newVoyage')}</h2><div class="sub">${tr('newVoyageInfo')}</div>
+      <div style="font-weight:800;margin:6px 0 8px">${tr('startGrade')}</div><div class="seg" id="ngGrade">${[6, 7, 8].map(gr => `<button data-g="${gr}" class="${grade === gr ? 'on' : ''}">${tr('gradeN', { n: gr })}</button>`).join('')}</div>
+      <div style="font-weight:800;margin:16px 0 8px">${tr('shiftHow')} <span style="color:#9FB3D9;font-weight:600">${tr('shiftHowSub')}</span></div><div class="seg" id="ngShift">${[20, 30, 45, 60].map(m => `<button data-m="${m}" class="${shift === m ? 'on' : ''}">${tr('minShort', { n: m })}</button>`).join('')}</div>
+      <div class="sub" style="margin-top:12px">${loadGame() ? tr('replaceWarn') : tr('autoSave')}</div>
+      <div class="row" style="margin-top:14px"><button class="btn ghost small" id="ngBack">${tr('back')}</button><button class="btn orange right" data-auto="1" id="ngGo">${tr('launch')}</button></div>`;
     $('panelBody').querySelectorAll('#ngGrade button').forEach(b => b.onclick = () => { grade = +b.dataset.g; AudioSys.sfx('tap'); render(); });
     $('panelBody').querySelectorAll('#ngShift button').forEach(b => b.onclick = () => { shift = +b.dataset.m; AudioSys.sfx('tap'); render(); });
     $('ngBack').onclick = () => show('panel', false);
@@ -3358,21 +3725,17 @@ function pauseMenu(){
 
 /* ---------------- start / continue / title ---------------- */
 async function startNew(grade, shift){
-  P = newProfile(grade, shift); Learn.attach(P.learn); P.map = genMap(0); saveGame();
+  P = ensureStory(newProfile(grade, shift)); Learn.attach(P.learn); P.map = genMap(0); saveGame();
   startSession();
   show('title', false); SCENE = 'story'; AudioSys.play('story');
   await say(PROLOGUE);
   P.prologue = true; P.daily.last = today(); P.daily.streak = 1; saveGame();
-  await infoPanel('HOW TO PLAY', `<div style="font-family:Lexend,system-ui,sans-serif;line-height:1.6;font-size:16px">
-    <b style="color:#5CE1FF">Fly:</b> drag anywhere on the screen (or use arrow keys / WASD). Your ship fires automatically.<br>
-    <b style="color:#5CE1FF">Data Caches:</b> fly into the glowing DATA crystals. Answer the question: correct = choose a power-up card. Harder questions give rarer cards!<br>
-    <b style="color:#5CE1FF">Streaks:</b> 3 correct in a row charges <b>Overdrive</b>. 5 in a row unlocks a <b>Codex</b> entry.<br>
-    <b style="color:#5CE1FF">Guardians:</b> bosses raise Encryption Locks. Answer to shatter them.<br>
-    <b style="color:#5CE1FF">Shifts:</b> your game saves after every mission. When your shift ends, take a break — you'll earn a Rested bonus!</div>`);
+  await infoPanel(tr('howToPlay'), `<div style="font-family:Lexend,system-ui,sans-serif;line-height:1.6;font-size:16px">${tr('tutorial')}</div>`);
+  toast(tr('firstGoal'), 5200);
   await backToMap();
 }
 async function continueGame(){
-  P = loadGame(); if (!P) return; Learn.attach(P.learn);
+  P = ensureStory(loadGame()); if (!P) return; Learn.attach(P.learn);
   if (!P.map) P.map = genMap(P.sector);
   startSession(); show('title', false);
   await backToMap();
@@ -3380,14 +3743,17 @@ async function continueGame(){
 }
 function goTitle(ended){
   SCENE = 'title'; show('title', true); ['mapHud', 'mapBar', 'bBtns', 'nodeInfo'].forEach(id => show(id, false));
+  refreshTitleInfo(ended);
+  AudioSys.play('title');
+}
+function refreshTitleInfo(ended){
   const sv = loadGame();
   show('tContinue', !!sv);
   if (sv){
     const ago = sv.savedAt ? Math.round((Date.now() - sv.savedAt) / 60000) : 0;
     const restedReady = sv.lastEnd && Date.now() - sv.lastEnd >= 3600000;
-    $('tInfo').innerHTML = `${SECTORS[sv.sector].name} · LV ${sv.level} · ${Math.min(7, sv.shards)}/7 Shards<br>${ended ? 'Shift saved. See you next time, Cadet!' : `Last played ${ago < 60 ? ago + ' min' : Math.round(ago / 60) + ' h'} ago`}${restedReady ? ' · <b>Rested bonus ready!</b>' : ''}`;
-  } else $('tInfo').textContent = 'A space adventure where knowledge is your greatest weapon.';
-  AudioSys.play('title');
+    $('tInfo').innerHTML = `${SECTOR_NAME(SECTORS[sv.sector])} · LV ${sv.level} · ${Math.min(7, sv.shards)}/7 ${tr('shards')}<br>${ended ? tr('tInfoSaved') : tr('lastPlayed', { t: ago < 60 ? tr('min', { n: ago }) : tr('hours', { n: Math.round(ago / 60) }) })}${restedReady ? ` · <b>${tr('restedReady')}</b>` : ''}`;
+  } else $('tInfo').textContent = tr('tInfoNew');
 }
 function drawTitle(){
   const sec = { id: 'title', hue: 220, sky: ['#060A1A', '#141C48'], prop: 'none' };
@@ -3413,7 +3779,7 @@ function tick(dt){
   tickDialogue(); tickQuestion();
   if (SESSION && P && (SCENE === 'map' || SCENE === 'battle' || SCENE === 'story') && !(SCENE === 'battle' && Battle.paused && !$('panel').hidden)){
     SESSION.activeMs += dt * 1000; P.stats.playMs += dt * 1000; const d = today(); P.playDays[d] = (P.playDays[d] || 0) + dt;
-    if (!SESSION.warned && SESSION.activeMs >= P.shiftMin * 60000 * .8){ SESSION.warned = true; toast(`<b style="color:#5CE1FF">NOVA:</b> About ${Math.max(1, Math.round(P.shiftMin * .2))} minutes left in your shift. Let's finish strong!`, 4000); }
+    if (!SESSION.warned && SESSION.activeMs >= P.shiftMin * 60000 * .8){ SESSION.warned = true; toast(tr('shiftWarn', { n: Math.max(1, Math.round(P.shiftMin * .2)) }), 4000); }
     if (Math.floor(TT * 2) !== Math.floor((TT - dt) * 2)) updateHUD();
   }
   if (SCENE === 'title' || SCENE === 'boot'){ drawTitle(); return; }
@@ -3482,7 +3848,7 @@ $('btnBomb').onclick = () => Battle.bomb();
 $('btnPause').onclick = () => pauseMenu();
 $('qHint').onclick = () => useHint();
 $('qNext').onclick = () => closeQuestion();
-$('qSpk').onclick = () => { if (QS && !Voice.say(QS.Q.q)) toast('Read-aloud is not available on this device.'); };
+$('qSpk').onclick = () => { if (QS && !Voice.say(QS.Q.q)) toast(tr('readAloudNA')); };
 $('niGo').onclick = () => { const n = SEL && nodeById(SEL); if (n){ AudioSys.sfx('warp'); launchNode(n); } };
 $('niCancel').onclick = () => { show('nodeInfo', false); SEL = null; };
 $('mbShip').onclick = () => shipPanel();
@@ -3495,6 +3861,7 @@ $('tContinue').onclick = () => { AudioSys.init(); AudioSys.sfx('confirm'); conti
 $('tReport').onclick = () => { AudioSys.init(); reportPanel(loadGame()); };
 $('tSettings').onclick = () => { AudioSys.init(); settingsPanel(false); };
 $('tCodex').onclick = () => { AudioSys.init(); codexPanel(loadGame()); };
+$('tLang').onclick = () => { AudioSys.init(); AudioSys.sfx('tap'); setLang(LANG === 'ko' ? 'en' : 'ko'); };
 
 /* ---------------- test hooks ---------------- */
 window.__star = {
@@ -3518,10 +3885,11 @@ const _dmg = Battle.damagePlayer.bind(Battle); Battle.damagePlayer = function(a)
 
 /* ---------------- boot ---------------- */
 fit();
+applyI18n();
 goTitle();
 requestAnimationFrame(frame);
 
-Clips.setOk(() => AudioSys.sfxVol > .02);
+Clips.setOk(() => !AudioSys.muted && AudioSys.sfxVol > .02);
 
 })();
 </script>
