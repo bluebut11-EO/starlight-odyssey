@@ -180,6 +180,17 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 .tgl.on{background:var(--cyan)} .tgl.on:after{left:30px}
 
 /* title */
+#intro{position:absolute; inset:0; z-index:60; background:#060A1A; cursor:pointer}
+#introCv{position:absolute; left:0; top:0; width:540px; height:960px}
+#inSkip{position:absolute; top:14px; right:14px; z-index:2}
+#inBox{position:absolute; left:18px; right:18px; bottom:24px; padding:18px 20px 14px; border-radius:20px; background:rgba(14,21,48,.9); box-shadow:0 0 0 1.5px var(--line) inset; text-align:center}
+#inText{font-size:21px; line-height:1.45; font-weight:600; min-height:92px}
+#inText b{color:var(--gold, #FFC93A)}
+.inTap{margin-top:10px; font-size:16px; color:#5CE1FF; font-weight:800}
+#inNav{display:flex; align-items:center; justify-content:space-between; margin-top:12px}
+#inDots{display:flex; gap:8px}
+#inDots i{width:10px; height:10px; border-radius:50%; background:#2A3A70}
+#inDots i.on{background:#5CE1FF}
 #title{position:absolute; inset:0; z-index:15; pointer-events:none; display:flex; flex-direction:column; align-items:center}
 #title > *{pointer-events:auto}
 .logo{margin-top:120px; text-align:center}
@@ -249,9 +260,11 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
       <button class="btn orange" id="tContinue" data-i18n="continue">Continue</button>
       <button class="btn" id="tNew" data-i18n="newGame">New Game</button>
       <div class="row"><button class="btn ghost small" style="flex:1" id="tCodex" data-i18n="codex">Codex</button><button class="btn ghost small" style="flex:1" id="tReport" data-i18n="parentReport">Parent Report</button><button class="btn ghost small" style="flex:1" id="tSettings" data-i18n="settings">Settings</button></div>
-      <button class="btn ghost small" id="tLang" style="align-self:center;min-width:160px">한국어 / English</button>
+      <div class="row" style="justify-content:center"><button class="btn ghost small" id="tIntro" style="min-width:160px" data-i18n="introBtn">Intro</button><button class="btn ghost small" id="tLang" style="min-width:160px">한국어 / English</button></div>
     </div>
   </div>
+
+  <div id="intro" hidden><canvas id="introCv" width="540" height="960" aria-hidden="true"></canvas><button class="btn ghost small" id="inSkip" data-i18n="skip">Skip</button><div id="inBox"><div id="inText" aria-live="polite"></div><div id="inNav"><div id="inDots"></div><button class="btn small" id="inNext">Next</button></div></div></div>
 
   <div id="dlg" hidden><canvas id="dlgFace" width="220" height="220"></canvas><div style="flex:1; min-width:0"><div id="dlgName"></div><div id="dlgText"></div></div><div id="dlgNext" data-i18n="tap">TAP ▸</div><button class="btn ghost small" id="dlgSkip" data-i18n="skip">Skip</button></div>
 
@@ -277,7 +290,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 (() => {
 /* Title art & motion: local media/ copy first, online copy second, drawn title if both fail. */
 (function titleMedia(){
-  const HOOKS = { ok: () => !AudioSys.muted && AudioSys.sfxVol > .02, duck: () => {}, voice: () => Clips.play('title', { force: true }) };
+  const HOOKS = { ok: () => !AudioSys.muted && AudioSys.sfxVol > .02 && !INTRO.open, duck: () => {}, voice: () => Clips.play('title', { force: true }) };
   const box = document.getElementById('titleMedia'); if (!box) return;
   const host = box.parentElement, imgs = box.querySelectorAll('img'), main = box.querySelector('.main'), blur = box.querySelector('.blur'), vid = box.querySelector('video');
   const IMG = JSON.parse(box.dataset.img || '[]'), VID = JSON.parse(box.dataset.vid || '[]');
@@ -1974,6 +1987,12 @@ const STR = {
   en: {
     continue: 'Continue', newGame: 'New Game', codex: 'Codex', parentReport: 'Parent Report', settings: 'Settings', language: 'Language',
     ship: 'Ship', crew: 'Crew', log: 'Log', menu: 'Menu', back: 'Back', launch: 'Launch', dock: 'Dock', investigate: 'Investigate', close: 'Close', resume: 'Resume', skip: 'Skip', tap: 'TAP ▸',
+    intro1: '<b>Made for Hajun and Hana</b> — and for every kid who loves to play and learn.',
+    intro2: 'The year is 2187. The <b>Codex</b> held everything people ever learned — until the Null shattered it into <b>7 Lumen Shards</b>. Now Earth is slowly forgetting.',
+    intro3: 'Hajun\'s mom always hummed a song while fixing engines. Now, when Hajun tries to hum it… <b>the middle is gone</b>.',
+    intro4: 'So Hajun flies the Comet with NOVA, the ship\'s AI, to bring the Shards home. Every Shard brings back <b>a piece of the song</b>.',
+    intro5: '<b>How to play:</b> pick a spot on the map, fly and dodge, answer the Data Cache questions, then choose power-up cards. Beat each Guardian to win a Shard!',
+    introHow: ['Pick a spot', 'Fly & dodge', 'Answer', 'Pick a card'], introTap: 'Tap to begin ▸', introNext: 'Next ▸', introStart: 'Start ▸', introBtn: 'Intro', introWatch: 'Game intro', introPlay: 'Watch',
     nova: 'NOVA', overdrive: 'OVERDRIVE', hint: 'Hint', hintN: 'Hint ({n})', askCrew: 'Ask {name} (free)', quickBonus: 'QUICK<br>BONUS',
     tInfoNew: 'A space adventure where knowledge is your greatest weapon.', tInfoSaved: 'Shift saved. See you next time, Cadet!', lastPlayed: 'Last played {t} ago', min: '{n} min', hours: '{n} h', restedReady: 'Rested bonus ready!', shards: 'Shards',
     whoCache: 'DATA CACHE — decrypt it to unlock a power-up!', whoLock: 'ENCRYPTION LOCK — answer to break the Guardian\'s shield!', whoReboot: 'EMERGENCY REBOOT — answer correctly to restore power!', whoAcademy: 'ACADEMY TERMINAL — bonus scrap for correct answers', whoEvent: 'ANOMALY CHALLENGE',
@@ -2008,6 +2027,12 @@ const STR = {
   ko: {
     continue: '이어하기', newGame: '새 게임', codex: '코덱스', parentReport: '부모 리포트', settings: '설정', language: '언어',
     ship: '함선', crew: '승무원', log: '기록', menu: '메뉴', back: '뒤로', launch: '출격', dock: '도킹', investigate: '조사', close: '닫기', resume: '계속하기', skip: '건너뛰기', tap: '탭 ▸',
+    intro1: '<b>하준이와 하나를 위해</b>, 그리고 놀며 배우는 모든 아이들을 위해 만들었어요.',
+    intro2: '2187년, 사람들이 배운 모든 것은 <b>코덱스</b>에 담겨 있었어요. 그런데 \'널\'이 코덱스를 <b>루멘 조각 7개</b>로 부숴 버렸고, 지구는 조금씩 잊어 가고 있어요.',
+    intro3: '엄마는 엔진을 고칠 때마다 노래를 흥얼거리셨어요. 그런데 하준이가 따라 부르려 하면… <b>중간 부분이 사라지고 없어요</b>.',
+    intro4: '그래서 하준이는 함선 AI 노바와 함께 코멧호를 타고 조각을 되찾으러 떠나요. 조각을 찾을 때마다 <b>노래가 한 소절씩</b> 돌아와요.',
+    intro5: '<b>이렇게 놀아요:</b> 지도에서 갈 곳을 고르고, 날아다니며 피하고, 데이터 캐시 문제를 풀고, 강화 카드를 골라요. 수호자를 물리치면 조각을 얻어요!',
+    introHow: ['갈 곳 고르기', '날며 피하기', '문제 풀기', '카드 고르기'], introTap: '탭해서 시작 ▸', introNext: '다음 ▸', introStart: '시작 ▸', introBtn: '게임 소개', introWatch: '게임 소개', introPlay: '보기',
     nova: '노바', overdrive: '오버드라이브', hint: '힌트', hintN: '힌트 ({n})', askCrew: '{name}에게 묻기 (무료)', quickBonus: '빠른<br>보너스',
     tInfoNew: '지식이 가장 강한 무기가 되는 우주 모험.', tInfoSaved: '근무가 저장됐어요. 다음에 또 만나요, 생도!', lastPlayed: '{t} 전에 플레이', min: '{n}분', hours: '{n}시간', restedReady: '휴식 보너스 준비 완료!', shards: '조각',
     whoCache: '데이터 캐시 — 해독하면 강화 카드를 얻어요!', whoLock: '암호 잠금 — 정답으로 수호자의 방어막을 깨요!', whoReboot: '비상 재부팅 — 맞히면 전력이 돌아와요!', whoAcademy: '아카데미 단말기 — 정답마다 보너스 고철', whoEvent: '이상 현상 도전',
@@ -3374,7 +3399,92 @@ function storyChoicesHTML(p){
   return `<div style="margin-top:14px;font-weight:800">${tr('storyChoices')}</div>${SECTORS.filter(x => ch[x.id] != null).map(x => `<div class="item" style="padding:8px 12px;font-size:14px"><div style="flex:1"><b style="color:${x.accent}">${SECTOR_NAME(x)}</b> · ${loc(DILEMMAS[x.id][ch[x.id] ? 'b' : 'a'].t)}</div></div>`).join('')}${p.story.finale ? `<div class="item" style="padding:8px 12px;font-size:14px"><div style="flex:1"><b style="color:#FF3D6E">${SECTOR_NAME(SECTORS[6])}</b> · ${loc(FINALE.opts[p.story.finale === 'seal' ? 1 : 0])}</div></div>` : ''}`;
 }
 
-function anyOverlay(){ return !$('panel').hidden || !$('q').hidden || !$('cards').hidden || !$('dlg').hidden; }
+/* ---------------- Game intro (first launch once, Skip anytime, replay from the title/settings) ---------------- */
+const INTRO = {
+  open: false, i: 0, t: 0, started: false, DUR: 5.5,
+  calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
+  img: (() => { const im = new Image(); im.src = 'media/title.png'; return im; })(),
+  show(){
+    this.open = true; this.i = 0; this.t = 0; this.started = false;
+    show('intro', true); this.render(); this.text();
+    this.cv = $('introCv'); this.x = this.cv.getContext('2d');
+    const loop = now => { if (!this.open) return; const dt = Math.min(.05, (now - (this.last || now)) / 1000); this.last = now; this.step(dt); requestAnimationFrame(loop); };
+    this.last = 0; requestAnimationFrame(loop);
+  },
+  text(){
+    const k = ['intro1', 'intro2', 'intro3', 'intro4', 'intro5'][this.i];
+    $('inText').innerHTML = tr(k) + (this.i === 0 && !this.started ? `<div class="inTap">${tr('introTap')}</div>` : '');
+    $('inDots').innerHTML = [0, 1, 2, 3, 4].map(j => `<i class="${j === this.i ? 'on' : ''}"></i>`).join('');
+    $('inNext').textContent = this.i === 4 ? tr('introStart') : tr('introNext');
+    $('inSkip').textContent = tr('skip');
+  },
+  next(){
+    AudioSys.init();
+    if (!this.started){ this.started = true; this.t = 0; AudioSys.play('story'); AudioSys.shards = 0; this.text(); return; }
+    if (this.i >= 4){ this.close(); return; }
+    this.i++; this.t = 0; AudioSys.sfx('page');
+    if (this.i === 3){ AudioSys.shards = 7; }               // every Shard brings back a piece of the song
+    this.text();
+  },
+  close(){
+    if (!this.open) return; this.open = false; show('intro', false); store.set('star-intro-seen', 1);
+    AudioSys.shards = 0; if (SCENE === 'title') AudioSys.play('title');
+  },
+  step(dt){
+    this.t += dt;
+    if (this.started && this.t > this.DUR && this.i < 4){ this.next(); }
+    this.render();
+  },
+  render(){
+    const c = this.cv || $('introCv'), x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+    const w = Math.round(W * KS * dpr), h = Math.round(H * KS * dpr); if (c.width !== w || c.height !== h){ c.width = w; c.height = h; }
+    x.setTransform(w / W, 0, 0, h / H, 0, 0);
+    const t = this.calm ? 0 : this.t, T = this.calm ? 0 : TT, k = Math.min(1, this.t / 1.2);
+    x.drawImage(nebulaCanvas(SECTORS[[0, 6, 2, 3, 1][this.i]]), 0, -((T * 6) % 440)); x.fillStyle = 'rgba(6,10,26,.35)'; x.fillRect(0, 0, W, H);
+    STARS.forEach((layer, L) => { const sz = [1, 1.4, 2.1][L]; for (const s of layer){ const yy = (s.y * H + T * 8 * (L + 1)) % H; x.fillStyle = `rgba(255,255,255,${(.3 + .5 * s.s) * (L === 2 ? .6 + .4 * Math.sin(T * 1.5 + s.x * 40) : 1)})`; x.fillRect(s.x * W, yy, sz, sz); } });
+    x.save(); x.globalAlpha = k;
+    const cx = W / 2, cy = 380;
+    if (this.i === 0){
+      if (this.img.complete && this.img.naturalWidth){ x.globalAlpha = .35 * k; const s = Math.max(W / this.img.naturalWidth, H / this.img.naturalHeight); x.drawImage(this.img, (W - this.img.naturalWidth * s) / 2, (H - this.img.naturalHeight * s) / 2, this.img.naturalWidth * s, this.img.naturalHeight * s); x.globalAlpha = k; }
+      for (let j = 0; j < 2; j++) glow(x, cx + (j ? 70 : -70), cy + Math.sin(T * 1.2 + j) * 8, 46, j ? '#FF9E40' : '#5CE1FF', .55);
+      x.fillStyle = '#FFFFFF'; x.font = '900 34px Orbitron, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('★', cx, cy + 12);
+    } else if (this.i === 1){
+      // the Codex crystal breaks into seven Lumen Shards that drift apart
+      const sp = Math.min(1, this.t / 3) * 150;
+      glow(x, cx, cy, 120 - sp * .4, '#5CE1FF', .5);
+      for (let j = 0; j < 7; j++){ const a = j / 7 * TAU + T * .2, r = sp * (.7 + (j % 3) * .2); x.save(); x.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r); x.rotate(a + T); glow(x, 0, 0, 26, SECTORS[j].accent, .7); poly(x, [[0, -18], [9, 0], [0, 18], [-9, 0]]); x.fillStyle = SECTORS[j].accent; x.fill(); x.restore(); }
+      drawPlanet(x, cx, 760, 130, 205, false, T); x.fillStyle = `rgba(6,10,26,${.25 + .25 * Math.min(1, this.t / 4)})`; ell(x, cx, 760, 130, 130); x.fill();
+    } else if (this.i === 2){
+      // Hajun remembers a parent's song — the middle notes are missing
+      x.fillStyle = 'rgba(14,21,48,.85)'; ell(x, cx, cy + 10, 150, 150); x.fill();
+      drawPortrait(x, 'hajun', cx, cy + 20, 260, T, this.t > 3 ? 'worried' : 'neutral');
+      for (let j = 0; j < 7; j++){ const missing = j >= 2 && j <= 4, px = 80 + j * 63, py = 160 + Math.sin(T * 2 + j) * 10; x.globalAlpha = k * (missing ? .18 + .1 * Math.sin(T * 3 + j) : 1); x.fillStyle = missing ? '#56648C' : '#FFC93A'; x.font = '700 44px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText(missing ? '?' : '♪', px, py); }
+    } else if (this.i === 3){
+      // the Comet and NOVA bring the Shards home; the song comes back
+      const sx = cx + Math.sin(T * .8) * 90, sy = cy + 80 + Math.cos(T * .6) * 20;
+      for (let j = 0; j < 14; j++) glow(x, sx, sy + 40 + j * 8, 12 - j * .6, '#FF9E40', .25);
+      drawShip(x, sx, sy, 90, T, { weapon: 'pulse', thrust: 1, tilt: Math.cos(T * .8) * .3 });
+      const got = Math.min(7, Math.floor(this.t / .8));
+      for (let j = 0; j < 7; j++){ const px = 90 + j * 60, py = 170; glow(x, px, py, 22, j < got ? SECTORS[j].accent : '#2A3A70', j < got ? .8 : .3); x.save(); x.translate(px, py); poly(x, [[0, -14], [7, 0], [0, 14], [-7, 0]]); x.fillStyle = j < got ? SECTORS[j].accent : '#2A3A70'; x.fill(); x.restore(); }
+      for (let j = 0; j < got; j++){ x.fillStyle = '#FFC93A'; x.font = '700 30px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('♪', 90 + j * 60, 235 + Math.sin(T * 3 + j) * 6); }
+    } else {
+      // how to play: map → fly → question → card
+      const steps = [['map', '#5CE1FF'], ['fly', '#FF9E40'], ['q', '#FFC93A'], ['card', '#E070FF']];
+      steps.forEach(([id, col], j) => { const px = 135 + (j % 2) * 270, py = 250 + Math.floor(j / 2) * 230, on = this.t > j * .6;
+        x.globalAlpha = k * (on ? 1 : .25); rr(x, px - 110, py - 90, 220, 180, 22); x.fillStyle = 'rgba(14,21,48,.92)'; x.fill(); x.strokeStyle = col; x.lineWidth = 3; x.stroke();
+        if (id === 'map'){ for (let n = 0; n < 3; n++){ ell(x, px - 50 + n * 50, py - 10 - (n % 2) * 30, 16, 16); x.fillStyle = '#0E1530'; x.fill(); x.strokeStyle = n === 2 ? '#FF3D6E' : '#4FC3F7'; x.stroke(); } }
+        if (id === 'fly') drawShip(x, px, py - 10, 60, T, { weapon: 'pulse', thrust: 1 });
+        if (id === 'q'){ x.fillStyle = '#FFC93A'; x.font = '900 60px Orbitron, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('?', px, py + 10); }
+        if (id === 'card'){ for (let n = 0; n < 3; n++){ rr(x, px - 66 + n * 46, py - 46, 40, 64, 8); x.fillStyle = ['#1A2654', '#1A2654', '#2A1A54'][n]; x.fill(); x.strokeStyle = TIER_COLOR[n]; x.stroke(); } }
+        x.fillStyle = '#FFFFFF'; x.font = '800 20px "Exo 2", system-ui, sans-serif'; x.textAlign = 'center'; x.fillText(tr('introHow')[j], px, py + 70);
+        if (j < 3){ x.fillStyle = col; x.font = '900 30px system-ui, sans-serif'; x.fillText(j % 2 ? '↙' : '→', j % 2 ? px - 135 : px + 135, j % 2 ? py + 115 : py + 10); }
+      });
+    }
+    x.restore();
+  },
+};
+
+function anyOverlay(){ return INTRO.open || !$('panel').hidden || !$('q').hidden || !$('cards').hidden || !$('dlg').hidden; }
 
 /* ---------------- dialogue ---------------- */
 let DLG = null;
@@ -3880,6 +3990,7 @@ function settingsPanel(fromBattle){
   const render = () => {
     $('panelBody').innerHTML = `<h2>${tr('settings').toUpperCase()}</h2>
       <div class="setRow"><span>${tr('language')}</span><div class="seg" style="width:200px"><button data-lang="en" class="${LANG === 'en' ? 'on' : ''}">English</button><button data-lang="ko" class="${LANG === 'ko' ? 'on' : ''}">한국어</button></div></div>
+      ${SCENE === 'title' ? `<div class="setRow"><span>${tr('introWatch')}</span><button class="btn ghost small" id="sIntro">${tr('introPlay')}</button></div>` : ''}
       <div class="setRow"><span>${tr('music')}</span><input type="range" min="0" max="1" step=".05" value="${AudioSys.musicVol}" id="sMusic"></div>
       <div class="setRow"><span>${tr('sfx')}</span><input type="range" min="0" max="1" step=".05" value="${AudioSys.sfxVol}" id="sSfx"></div>
       <div class="setRow"><span>${tr('mute')}</span><button class="tgl ${AudioSys.muted ? 'on' : ''}" id="sMute"></button></div>
@@ -3893,6 +4004,7 @@ function settingsPanel(fromBattle){
     $('sVoice').onclick = () => { Voice.on = !Voice.on; store.set('star-voice', Voice.on); render(); };
     if ($('s3d')) $('s3d').onclick = () => { BG3D.want = !BG3D.want; store.set('star-3d', BG3D.want); render(); };
     $('sMute').onclick = () => { AudioSys.setMuted(!AudioSys.muted); render(); };
+    if ($('sIntro')) $('sIntro').onclick = () => { AudioSys.sfx('tap'); $('sClose').click(); INTRO.show(); };
     $('panelBody').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); AudioSys.sfx('tap'); render(); });
     if ($('sShake')) $('sShake').onclick = () => { P.settings.shake = !P.settings.shake; saveGame(); render(); };
     $('panelBody').querySelectorAll('#sShift button').forEach(b => b.onclick = () => { P.shiftMin = +b.dataset.m; saveGame(); updateHUD(); render(); });
@@ -4022,6 +4134,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden){ save
 /* ---------------- Android back button / browser back ---------------- */
 function handleBack(){
   AudioSys.init();
+  if (INTRO.open){ INTRO.close(); return true; }
   if (!$('q').hidden || !$('cards').hidden) return true;            // finish the question / pick a card first
   if (!$('dlg').hidden){ $('dlg').click(); return true; }
   if (CHART.open){ CHART.hide(); return true; }
@@ -4066,6 +4179,9 @@ $('tContinue').onclick = () => { AudioSys.init(); AudioSys.sfx('confirm'); conti
 $('tReport').onclick = () => { AudioSys.init(); reportPanel(loadGame()); };
 $('tSettings').onclick = () => { AudioSys.init(); settingsPanel(false); };
 $('tCodex').onclick = () => { AudioSys.init(); codexPanel(loadGame()); };
+$('tIntro').onclick = () => { AudioSys.init(); AudioSys.sfx('tap'); INTRO.show(); };
+$('intro').onclick = e => { if (e.target.closest('#inSkip')) return; INTRO.next(); };
+$('inSkip').onclick = () => { AudioSys.init(); AudioSys.sfx('tap'); INTRO.close(); };
 $('tLang').onclick = () => { AudioSys.init(); AudioSys.sfx('tap'); setLang(LANG === 'ko' ? 'en' : 'ko'); };
 
 /* ---------------- test hooks ---------------- */
@@ -4094,6 +4210,7 @@ fit();
 applyI18n();
 goTitle();
 requestAnimationFrame(frame);
+if (!store.get('star-intro-seen', 0) && !/[?&]nointro\b/.test(location.search)) INTRO.show();   // first launch (and once after this update)
 
 Clips.setOk(() => !AudioSys.muted && AudioSys.sfxVol > .02);
 
