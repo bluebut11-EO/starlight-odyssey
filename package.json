@@ -1,6 +1,6 @@
 {
   "name": "starlight-odyssey",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Hajun's Quest: a space RPG-shooter with adaptive grade 6-8 questions",
   "scripts": {
