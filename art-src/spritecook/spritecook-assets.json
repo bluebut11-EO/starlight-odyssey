@@ -1,0 +1,233 @@
+{
+ "note": "SpriteCook source paintings for Starlight Odyssey (detailed mode, gemini-nano-banana-2.1, style guide = the title painting asset style-title). Game copies are cropped webp files in www/media/art/. Fetch any original again from SpriteCook by asset_id.",
+ "assets": [
+  {
+   "file": "ship.png",
+   "asset_id": "7ab85b01-282d-4c6f-9ca3-1c35cb517f33",
+   "sha12": "a5f7059dfaf3",
+   "label": "ship"
+  },
+  {
+   "file": "drone.png",
+   "asset_id": "dcd35668-7324-4992-a969-26afb7409353",
+   "sha12": "dca328512300",
+   "label": "drone"
+  },
+  {
+   "file": "swooper.png",
+   "asset_id": "eab9bbcb-4bf6-4a48-95f1-1c3ba166dff2",
+   "sha12": "00427939ad81",
+   "label": "swooper"
+  },
+  {
+   "file": "tank.png",
+   "asset_id": "813f3b58-82c5-4aa5-bc28-0233b7c2931e",
+   "sha12": "f67888336497",
+   "label": "tank"
+  },
+  {
+   "file": "sniper.png",
+   "asset_id": "3ca89e9a-b13c-4dae-bbeb-62189f0b4b0a",
+   "sha12": "f51291e0556e",
+   "label": "sniper"
+  },
+  {
+   "file": "spinner.png",
+   "asset_id": "51d08eb3-9ab2-49e9-9bed-50fe17cafc37",
+   "sha12": "9e0df2a6d8f2",
+   "label": "spinner"
+  },
+  {
+   "file": "mine.png",
+   "asset_id": "a5b6f0fa-0e43-4827-96d3-92ccf3d5dddd",
+   "sha12": "09e1dd4d8de1",
+   "label": "mine"
+  },
+  {
+   "file": "carrier.png",
+   "asset_id": "d5b72034-e0c7-4f0e-87b7-66268a60720a",
+   "sha12": "8581c4d300f7",
+   "label": "carrier"
+  },
+  {
+   "file": "boss-maw.png",
+   "asset_id": "1bcaa6ad-342d-4bad-b8ee-95458e0ca081",
+   "sha12": "ed30ad9e07bb",
+   "label": "boss-maw"
+  },
+  {
+   "file": "boss-leviathan.png",
+   "asset_id": "9438cc63-1561-4780-9f50-aa4f3826264c",
+   "sha12": "907dfca7e03b",
+   "label": "boss-leviathan"
+  },
+  {
+   "file": null,
+   "asset_id": "31c6bff7-13cd-4947-a9cf-e29a21c8192a",
+   "sha12": null,
+   "label": "style-title"
+  },
+  {
+   "file": "boss-redactor.png",
+   "asset_id": "45330c8e-75e5-4050-a485-823bad0208e5",
+   "sha12": "c806a78b6ab8",
+   "label": "boss-redactor"
+  },
+  {
+   "file": "boss-regent.png",
+   "asset_id": "61384fd0-2e93-4a59-a617-4a61cd303cdf",
+   "sha12": "513235472cbd",
+   "label": "boss-regent"
+  },
+  {
+   "file": "boss-hydra-body.png",
+   "asset_id": "ee9ee1fc-408f-429d-9f00-caeab399d2eb",
+   "sha12": "81a1242ac2cb",
+   "label": "boss-hydra-body"
+  },
+  {
+   "file": "boss-hydra-head.png",
+   "asset_id": "369e048f-6d05-4a63-b277-e09e256a48da",
+   "sha12": "38491b54e7b5",
+   "label": "boss-hydra-head"
+  },
+  {
+   "file": "boss-heart.png",
+   "asset_id": "a9137d17-cfa5-4713-aefd-77d2df741136",
+   "sha12": "32168e962910",
+   "label": "boss-heart"
+  },
+  {
+   "file": "boss-wyrm-head.png",
+   "asset_id": "d8baa959-b691-49af-8498-631291ea20c2",
+   "sha12": "bc5057484a8f",
+   "label": "boss-wyrm-head"
+  },
+  {
+   "file": "boss-wyrm-seg.png",
+   "asset_id": "c6ff7ebd-782e-4b80-8734-5528a09efd89",
+   "sha12": "dea20edab4a9",
+   "label": "boss-wyrm-seg"
+  },
+  {
+   "file": "portrait/hajun.png",
+   "asset_id": "1f480038-1717-4267-825a-bb07a621d9bb",
+   "sha12": "0f9c614d0a3a",
+   "label": "portrait/hajun"
+  },
+  {
+   "file": "portrait/ada.png",
+   "asset_id": "1f48c300-d30c-4c2f-a69a-681b7fae90fb",
+   "sha12": "ae62300843d6",
+   "label": "portrait/ada"
+  },
+  {
+   "file": "portrait/kai.png",
+   "asset_id": "21197e7d-82b3-45c4-99bf-feba6368997e",
+   "sha12": "f33b942fe381",
+   "label": "portrait/kai"
+  },
+  {
+   "file": "portrait/mira.png",
+   "asset_id": "5b5e7a1d-79b3-4f02-8095-22efa5c0f0be",
+   "sha12": "f16450f0787a",
+   "label": "portrait/mira"
+  },
+  {
+   "file": "portrait/lexi.png",
+   "asset_id": "7818a0b7-dcde-4dff-87ef-3ef19ecd9cbb",
+   "sha12": "fce4c579593a",
+   "label": "portrait/lexi"
+  },
+  {
+   "file": "portrait/ellis.png",
+   "asset_id": "3ab89583-292c-4220-994b-3dae920f5129",
+   "sha12": "298db1879496",
+   "label": "portrait/ellis"
+  },
+  {
+   "file": "portrait/zara.png",
+   "asset_id": "3989cf87-b20b-4689-a1d0-87404b4df278",
+   "sha12": "2bab72e72b77",
+   "label": "portrait/zara"
+  },
+  {
+   "file": "portrait/kofi.png",
+   "asset_id": "0dd4ad72-a43f-4748-a6de-dab430c53fa9",
+   "sha12": "394c48571929",
+   "label": "portrait/kofi"
+  },
+  {
+   "file": "portrait/nova.png",
+   "asset_id": "051d86e7-90df-4df4-90c7-f56198007e1b",
+   "sha12": "a511cdc558aa",
+   "label": "portrait/nova"
+  },
+  {
+   "file": "portrait/null.png",
+   "asset_id": "fff08a92-3dc9-4f52-80b0-a5ad2b7b2376",
+   "sha12": "c1792f2c3330",
+   "label": "portrait/null"
+  },
+  {
+   "file": "portrait/hajun-happy.png",
+   "asset_id": "cf644dfb-06e5-4359-b043-53ccd2413410",
+   "sha12": "b25822f79b0d",
+   "label": "portrait/hajun-happy"
+  },
+  {
+   "file": "portrait/hajun-worried.png",
+   "asset_id": "bc1aa77a-3a22-42ff-b80a-d54bad376f6a",
+   "sha12": "7f543f0c0bb6",
+   "label": "portrait/hajun-worried"
+  },
+  {
+   "file": "planet/p32.png",
+   "asset_id": "39506793-f43d-4cfd-b443-2413628b5dd1",
+   "sha12": "247ea37b8af8",
+   "label": "planet/p32"
+  },
+  {
+   "file": "planet/p140.png",
+   "asset_id": "0934e5ad-3fa1-4fee-8009-7c20cdab11b1",
+   "sha12": "88f7188b42a9",
+   "label": "planet/p140"
+  },
+  {
+   "file": "planet/p38.png",
+   "asset_id": "4a76be7b-7312-4cd3-a20d-f29f91a40abe",
+   "sha12": "5de51011a51a",
+   "label": "planet/p38"
+  },
+  {
+   "file": "planet/p350.png",
+   "asset_id": "53b140f7-1420-41b2-96c1-8929ffe5ea3d",
+   "sha12": "60ab8bd9d78b",
+   "label": "planet/p350"
+  },
+  {
+   "file": "planet/p265.png",
+   "asset_id": "eb818bce-dee7-4452-ad50-fe825edb7a98",
+   "sha12": "c6bdc1c5f675",
+   "label": "planet/p265"
+  },
+  {
+   "file": "planet/p48.png",
+   "asset_id": "36d20b16-b108-47bb-8b4b-988b320050f7",
+   "sha12": "6c71a3556c48",
+   "label": "planet/p48"
+  },
+  {
+   "file": "planet/p205.png",
+   "asset_id": "e52c4010-508a-44e5-aea5-25578d75808c",
+   "sha12": "a08012e913fd",
+   "label": "planet/p205"
+  },
+  {
+   "file": "planet/p300.png",
+   "asset_id": "d65d30fb-5fa3-4fff-91b8-2c067545e23b",
+   "sha12": "796cdc70668c",
+   "label": "planet/p300"
+  }
+ ]
+}

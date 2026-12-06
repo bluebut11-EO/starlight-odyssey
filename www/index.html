@@ -2249,10 +2249,35 @@ function glowSprite(color, r){
 function glow(g, x, y, r, color, a = 1){ const s = glowSprite(color, Math.max(4, Math.round(r / 4) * 4)); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.drawImage(s, x - r, y - r, r * 2, r * 2); g.restore(); }
 
 /* ---------- player ship: the Comet ---------- */
+/* ---------- painted art (media/art, SpriteCook) ----------
+   Each picture replaces the matching hand-drawn shape when it has loaded; until then (or if a file is
+   missing) the canvas drawing below is used, so the game never waits on these. */
+const ART = {};
+function artImg(path){ let im = ART[path]; if (!im){ im = new Image(); im.decoding = 'async'; im.src = 'media/art/' + path + '.webp'; ART[path] = im; } return im; }
+function artOk(path){ const im = artImg(path); return im.complete && im.naturalWidth > 0 ? im : null; }
+// draws a picture fitted inside a w×h box centred on (x, y)
+function fitArt(g, im, x, y, w, h){ const r = Math.min(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * r, ih = im.naturalHeight * r; g.drawImage(im, x - iw / 2, y - ih / 2, iw, ih); return [iw, ih]; }
+const PLANET_ART = [32, 140, 38, 350, 265, 48, 205, 300];
+const PORTRAIT_ART = { hajun: 1, nova: 1, ada: 1, kai: 1, mira: 1, lexi: 1, ellis: 1, zara: 1, kofi: 1, null: 1 };
+['ship', 'enemy/drone', 'enemy/swooper', 'enemy/tank', 'enemy/sniper', 'enemy/spinner', 'enemy/mine', 'enemy/carrier',
+ 'boss/maw', 'boss/leviathan', 'boss/redactor', 'boss/regent', 'boss/hydra-body', 'boss/hydra-head', 'boss/wyrm-head', 'boss/wyrm-seg', 'boss/heart',
+ 'portrait/hajun-happy', 'portrait/hajun-worried', ...Object.keys(PORTRAIT_ART).map(k => 'portrait/' + k), ...PLANET_ART.map(h => 'planet/p' + h)].forEach(artImg);
+
 function drawShip(g, x, y, s, t, o = {}){
   g.save(); g.translate(x, y); g.rotate((o.tilt || 0) * .25); const k = s / 50; g.scale(k, k);
   // engine flames
   const fl = 14 + Math.sin(t * 40) * 3 + (o.thrust || 0) * 10;
+  const pic = artOk('ship');
+  if (pic){   // painted ship: 56 wide, nose at -30, engine nozzles at ±6.6 on the bottom edge (y 24)
+    for (const ex of [-6.6, 6.6]){
+      glow(g, ex, 24, 16, o.od ? '#FFD45C' : '#FF8A3C', .9);
+      g.fillStyle = o.od ? '#FFF2A8' : '#FFB46B'; g.beginPath(); g.moveTo(ex - 4, 22); g.quadraticCurveTo(ex, 22 + fl * 1.3, ex + 4, 22); g.fill();
+      g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(ex - 2, 22); g.quadraticCurveTo(ex, 22 + fl * .6, ex + 2, 22); g.fill();
+    }
+    fitArt(g, pic, 0, -3, 56, 54);
+    shipMods(g, o);
+    g.restore(); shipAura(g, x, y, s, t, o); return;
+  }
   for (const ex of [-9, 9]){
     glow(g, ex, 22, 16, o.od ? '#FFD45C' : '#FF8A3C', .9);
     g.fillStyle = o.od ? '#FFF2A8' : '#FFB46B'; g.beginPath(); g.moveTo(ex - 4, 18); g.quadraticCurveTo(ex, 18 + fl * 1.3, ex + 4, 18); g.fill();
@@ -2265,17 +2290,13 @@ function drawShip(g, x, y, s, t, o = {}){
   g.fillStyle = '#FF8A3C'; poly(g, [[-30, 14], [-31, 20], [-26, 20]]); g.fill(); poly(g, [[30, 14], [31, 20], [26, 20]]); g.fill();
   g.strokeStyle = '#4FC3F7'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-9, 4); g.lineTo(-24, 15); g.moveTo(9, 4); g.lineTo(24, 15); g.stroke();
   // weapon mods
-  const wc = WEAPONS[o.weapon || 'pulse'].color;
-  if (o.weapon === 'spread'){ for (const sx of [-28, 28]){ rr(g, sx - 2.5, 8, 5, 9, 2); g.fillStyle = '#FFD45C'; g.fill(); glow(g, sx, 8, 6, '#FFD45C', .7); } }
-  if (o.weapon === 'seeker'){ for (const sx of [-18, 18]){ rr(g, sx - 3, 4, 6, 14, 3); g.fillStyle = '#D8DEE8'; g.fill(); g.fillStyle = '#FF5A3C'; g.fillRect(sx - 3, 4, 6, 4); } }
-  if (o.weapon === 'arc'){ g.strokeStyle = '#8CFFB0'; g.lineWidth = 2; for (const sx of [-17, 17]){ g.beginPath(); g.arc(sx, 10, 4, 0, TAU); g.stroke(); } }
+  shipMods(g, o);
   // nacelles
   for (const ex of [-9, 9]){ rr(g, ex - 5, 6, 10, 15, 4); g.fillStyle = '#B9C4D8'; g.fill(); g.strokeStyle = '#0B1430'; g.stroke(); g.fillStyle = '#5A6680'; g.fillRect(ex - 4, 17, 8, 3); }
   // fuselage
   const fg = g.createLinearGradient(-8, 0, 8, 0); fg.addColorStop(0, '#C9D3E6'); fg.addColorStop(.5, '#FFFFFF'); fg.addColorStop(1, '#AEB9CF');
   g.beginPath(); g.moveTo(0, -28); g.bezierCurveTo(7, -18, 9, 0, 8, 16); g.lineTo(-8, 16); g.bezierCurveTo(-9, 0, -7, -18, 0, -28); g.fillStyle = fg; g.fill(); g.strokeStyle = '#0B1430'; g.lineWidth = 1.6; g.stroke();
   g.fillStyle = '#2C6BED'; g.beginPath(); g.moveTo(0, -24); g.lineTo(2.5, 10); g.lineTo(-2.5, 10); g.closePath(); g.fill();
-  if (o.weapon === 'ion'){ glow(g, 0, -26, 9, '#C08BFF', .9); }
   // cockpit
   const cg = g.createLinearGradient(0, -18, 0, -4); cg.addColorStop(0, '#9FF3FF'); cg.addColorStop(1, '#1E78C8');
   ell(g, 0, -10, 4.2, 8); g.fillStyle = cg; g.fill(); g.strokeStyle = '#0B1430'; g.lineWidth = 1.2; g.stroke();
@@ -2283,6 +2304,16 @@ function drawShip(g, x, y, s, t, o = {}){
   // tiny decal
   g.fillStyle = '#FF8A3C'; g.fillRect(-6, 12, 12, 2);
   g.restore();
+  shipAura(g, x, y, s, t, o);
+}
+// add-ons the player bought: drawn over either ship body
+function shipMods(g, o){
+  if (o.weapon === 'spread'){ for (const sx of [-28, 28]){ rr(g, sx - 2.5, 8, 5, 9, 2); g.fillStyle = '#FFD45C'; g.fill(); glow(g, sx, 8, 6, '#FFD45C', .7); } }
+  if (o.weapon === 'seeker'){ for (const sx of [-18, 18]){ rr(g, sx - 3, 4, 6, 14, 3); g.fillStyle = '#D8DEE8'; g.fill(); g.fillStyle = '#FF5A3C'; g.fillRect(sx - 3, 4, 6, 4); } }
+  if (o.weapon === 'arc'){ g.strokeStyle = '#8CFFB0'; g.lineWidth = 2; for (const sx of [-17, 17]){ g.beginPath(); g.arc(sx, 10, 4, 0, TAU); g.stroke(); } }
+  if (o.weapon === 'ion'){ glow(g, 0, -26, 9, '#C08BFF', .9); }
+}
+function shipAura(g, x, y, s, t, o){
   // shield bubble
   if (o.shield > 0){
     g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(92,225,255,${.35 + .15 * Math.sin(t * 6)})`; g.lineWidth = 2;
@@ -2298,9 +2329,20 @@ function crystal(g, pts, light){
   poly(g, pts); const gr = g.createLinearGradient(0, -20, 0, 20); gr.addColorStop(0, light || '#3A2A5E'); gr.addColorStop(1, NULL_BODY); g.fillStyle = gr; g.fill();
   g.strokeStyle = NULL_EDGE; g.lineWidth = 1.5; g.stroke();
 }
+// painted enemies: box size (in the 20-unit body scale), where the glowing core sits, and how the body turns
+const ENEMY_PAINT = { drone: { w: 40, h: 44, cy: -4 }, swooper: { w: 50, h: 36, cy: -1, turn: 'ang' }, tank: { w: 46, h: 46, cy: -2 }, sniper: { w: 32, h: 50, cy: -4 },
+  spinner: { w: 48, h: 48, cy: 0, turn: 2.2 }, mine: { w: 42, h: 42, cy: 0, turn: 1 }, carrier: { w: 60, h: 58, cy: -5 } };
 function drawEnemy(g, kind, x, y, r, t, accent, flash, ang = 0){
   g.save(); g.translate(x, y); const k = r / 20; g.scale(k, k);
   const pulse = .7 + .3 * Math.sin(t * 6 + x * .05);
+  const pic = artOk('enemy/' + kind), pp = ENEMY_PAINT[kind];
+  if (pic && pp){
+    if (pp.turn === 'ang') g.rotate(ang); else if (pp.turn) g.rotate(t * pp.turn);
+    fitArt(g, pic, 0, 0, pp.w, pp.h);
+    glow(g, 0, pp.cy, 12, kind === 'mine' ? '#FF3D6E' : accent, pulse * .55);   // sector colour on the core
+    if (flash > 0){ g.globalCompositeOperation = 'lighter'; g.globalAlpha = flash * .8; ell(g, 0, 0, pp.w * .42, pp.h * .42); g.fillStyle = '#FFFFFF'; g.fill(); }
+    g.restore(); return;
+  }
   switch (kind){
     case 'drone':
       crystal(g, [[0, 20], [16, 0], [10, -14], [0, -18], [-10, -14], [-16, 0]]);
@@ -2340,11 +2382,58 @@ function drawEnemy(g, kind, x, y, r, t, accent, flash, ang = 0){
 }
 
 /* ---------- bosses ---------- */
+// painted bosses; false when the picture is missing so the canvas drawing runs instead
+function paintBoss(g, id, t, st, col, pulse){
+  const one = p => artOk('boss/' + p);
+  const breathe = 1 + Math.sin(t * 2) * .02 + (st.attack ? .04 : 0);
+  switch (id){
+    case 'maw': case 'leviathan': case 'redactor': case 'regent': {
+      const im = one(id); if (!im) return false;
+      g.save(); g.scale(breathe, breathe); fitArt(g, im, 0, id === 'leviathan' ? 8 : 6, 176, 176); g.restore();
+      const core = { maw: [0, 30, 26], leviathan: [0, 40, 22], redactor: [0, 66, 18], regent: [0, 12, 16] }[id];
+      glow(g, core[0], core[1], core[2] + 8 * pulse, col, .45);
+      return true; }
+    case 'heart': {
+      const im = one('heart'); if (!im) return false;
+      const beat = 1 + .06 * Math.max(0, Math.sin(t * 5)) + (st.attack ? .05 : 0);
+      for (let i = 0; i < 8; i++){ const a = t * .6 + i * TAU / 8, d = 98 + Math.sin(t * 2 + i) * 6; g.save(); g.translate(Math.cos(a) * d, Math.sin(a) * d * .6); g.rotate(a); crystal(g, [[0, -14], [8, 0], [0, 14], [-8, 0]]); glow(g, 0, 0, 8, col, .6); g.restore(); }
+      g.save(); g.scale(beat, beat); fitArt(g, im, 0, 0, 180, 180); g.restore();
+      glow(g, 0, 0, 50 * beat, col, .3 + .25 * pulse);
+      return true; }
+    case 'hydra': {
+      const body = one('hydra-body'), head = one('hydra-head'); if (!body || !head) return false;
+      for (let h = -1; h <= 1; h++){   // necks behind the body, heads drawn after it
+        const hx = h * 48 + Math.sin(t * 1.6 + h) * 10, hy = -44 + Math.cos(t * 1.3 + h * 2) * 10 - (h === 0 ? 14 : 0);
+        if (st.heads && st.heads[h + 1] === 0) continue;
+        g.strokeStyle = '#2C2052'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(h * 28, 10); g.quadraticCurveTo(h * 40, -10, hx, hy); g.stroke();
+        g.strokeStyle = rgba(col, .5); g.lineWidth = 3; g.stroke();
+      }
+      fitArt(g, body, 0, 24, 150, 116);
+      for (let h = -1; h <= 1; h++){
+        const hx = h * 48 + Math.sin(t * 1.6 + h) * 10, hy = -44 + Math.cos(t * 1.3 + h * 2) * 10 - (h === 0 ? 14 : 0);
+        if (st.heads && st.heads[h + 1] === 0){ glow(g, h * 28, 6, 12, '#FF3D6E', .5); continue; }   // a cut neck stub smoulders
+        fitArt(g, head, hx, hy, 62, 62);
+      }
+      glow(g, 0, 22, 24, col, pulse * .5);
+      return true; }
+    case 'wyrm': {
+      const hd = one('wyrm-head'), sg = one('wyrm-seg'); if (!hd || !sg) return false;
+      for (let i = 8; i >= 0; i--){
+        const sx = Math.sin(t * 1.8 - i * .55) * (40 + i * 4), sy = 40 - i * 12 + Math.cos(t * 1.2 - i * .4) * 6, r = 22 - i * 1.2;
+        g.save(); g.translate(sx, -sy + 40);
+        if (i){ g.rotate(t * (i % 2 ? 1 : -1)); fitArt(g, sg, 0, 0, r * 2.9, r * 2.9); }
+        else fitArt(g, hd, 0, 0, r * 3.4, r * 3.4);
+        g.restore();
+      }
+      return true; }
+  }
+  return false;
+}
 function drawBoss(g, id, x, y, s, t, st = {}){
   const B = BOSSES[id], col = B.color, k = s / 100;
   g.save(); g.translate(x, y); g.scale(k, k);
   const pulse = .6 + .4 * Math.sin(t * 4);
-  switch (id){
+  if (!paintBoss(g, id, t, st, col, pulse)) switch (id){
     case 'maw': { // fractal crystal jaw
       const open = 8 + Math.abs(Math.sin(t * 1.5)) * 14 + (st.attack ? 10 : 0);
       for (let i = 0; i < 7; i++){ const a = -Math.PI / 2 + (i - 3) * .32; const L = 70 - Math.abs(i - 3) * 8; g.save(); g.rotate(a + Math.PI / 2); crystal(g, [[0, -20], [10, -L], [-10, -L]], '#4A3418'); g.restore(); }
@@ -2506,6 +2595,15 @@ function drawProps(g, W, H, sec, t, scroll){
 }
 function drawPlanet(g, x, y, r, hue, rings, t = 0){
   glow(g, x, y, r * 1.6, hslHex(hue, 70, 60), .25);
+  const near = PLANET_ART.reduce((b, h) => { const d = Math.abs(((h - hue) % 360 + 540) % 360 - 180); return d < b[1] ? [h, d] : b; }, [0, 999])[0];
+  const pic = artOk('planet/p' + near);
+  if (pic){   // painted globe; a ring passes behind it and in front of it
+    const ring = a0 => { g.save(); g.strokeStyle = hslHex(hue + 30, 50, 75); g.globalAlpha = .7; g.lineWidth = r * .08; g.beginPath(); g.ellipse(x, y, r * 1.7, r * .45, -.3, a0, a0 + Math.PI); g.stroke(); g.restore(); };
+    if (rings) ring(Math.PI);
+    fitArt(g, pic, x, y, r * 2.08, r * 2.08);
+    if (rings) ring(0);
+    return;
+  }
   const gr = g.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r); gr.addColorStop(0, hslHex(hue, 70, 72)); gr.addColorStop(.6, hslHex(hue, 60, 45)); gr.addColorStop(1, hslHex(hue, 60, 18));
   ell(g, x, y, r, r); g.fillStyle = gr; g.fill();
   g.save(); ell(g, x, y, r, r); g.clip(); g.globalAlpha = .25; for (let i = 0; i < 5; i++){ g.fillStyle = hslHex(hue + 20, 60, 30 + i * 8); g.fillRect(x - r, y - r + i * r * .45 + Math.sin(t * .2 + i) * 4, r * 2, r * .18); } g.restore();
@@ -2532,9 +2630,22 @@ function face(g, mood, skin, eyeC = '#1A1A2A', t = 0){
   g.fillStyle = 'rgba(255,120,120,.18)'; ell(g, -16, 6, 5, 3); g.fill(); ell(g, 16, 6, 5, 3); g.fill();
 }
 function headBase(g, skin){ ell(g, 0, 0, 26, 30); g.fillStyle = skin; g.fill(); ell(g, -26, 2, 4, 7); g.fill(); ell(g, 26, 2, 4, 7); g.fill(); }
+function paintedPortrait(who, mood){
+  if (!PORTRAIT_ART[who]) return null;
+  if (who === 'hajun' && (mood === 'happy' || mood === 'worried' || mood === 'surprised')) return artOk('portrait/hajun-' + (mood === 'happy' ? 'happy' : 'worried')) || artOk('portrait/hajun');
+  return artOk('portrait/' + who);
+}
 function drawPortrait(g, who, cx, cy, size, t = 0, mood = 'neutral'){
   g.save(); g.translate(cx, cy); const k = size / 120; g.scale(k, k);
   const bob = Math.sin(t * 1.6) * 1.2; g.translate(0, bob);
+  const pic = paintedPortrait(who, mood);
+  if (pic){   // painted bust: fills the same box as the drawn one (head near the top, shoulders cut by the frame)
+    const r = Math.min(124 / pic.naturalWidth, 134 / pic.naturalHeight), w = pic.naturalWidth * r, h = pic.naturalHeight * r;
+    if (who === 'nova'){ g.globalCompositeOperation = 'lighter'; g.globalAlpha = .82 + .12 * Math.sin(t * 9); glow(g, 0, 0, 60, '#5CE1FF', .25); }
+    if (who === 'null') glow(g, 0, 0, 60, '#FF3D6E', .2 + .1 * Math.sin(t * 3));
+    g.drawImage(pic, -w / 2, 74 - h, w, h);
+    g.restore(); return;
+  }
   switch (who){
     case 'hajun': {
       const skin = '#F2C8A0';
@@ -3513,7 +3624,7 @@ function tickDialogue(){
   const n = Math.min(DLG.text.length, Math.floor((performance.now() - DLG.t0) / 22));
   if (n > DLG.shown){ DLG.shown = n; $('dlgText').textContent = DLG.text.slice(0, n); if (n % 3 === 0 && DLG.who !== 'narr') AudioSys.sfx('type', DLG.who === 'null' || DLG.who === 'echo' ? 300 : DLG.who === 'lexi' ? 700 : 1200); }
   const c = $('dlgFace'), x = c.getContext('2d'); x.clearRect(0, 0, 220, 220);
-  if (DLG.who !== 'narr'){ const talking = DLG.shown < DLG.text.length && Math.floor(TT * 10) % 2; drawPortrait(x, DLG.who === 'echo' ? 'nova' : DLG.who, 110, 118, 210, TT, talking && DLG.mood === 'neutral' ? 'happy' : DLG.mood); }
+  if (DLG.who !== 'narr'){ const talking = DLG.shown < DLG.text.length && Math.floor(TT * 10) % 2; const pw = DLG.who === 'echo' ? 'nova' : DLG.who; drawPortrait(x, pw, 110, 118, 210, TT, talking && DLG.mood === 'neutral' && !paintedPortrait(pw, 'neutral') ? 'happy' : DLG.mood); }
 }
 
 /* ---------------- questions ---------------- */
