@@ -419,7 +419,7 @@ const THEMES = {
 /* Orchestral recordings (js/bgm.js): file name -> loop length in seconds. Each place has a calm version
    (explore) and a battle version; boss fights use the battle version, the final boss its own.
    The code music plays until a file is ready, and for anything without a file. */
-const BGM_FILES = {};
+const BGM_FILES = {"belt": 40.4211, "belt_battle": 33.1034, "helix": 46.8293, "helix_battle": 38.4, "lexicon": 44.1379, "lexicon_battle": 36.2264, "liberty": 43.1461, "liberty_battle": 35.5556, "agora": 45.1765, "agora_battle": 36.9231, "chronos": 48.6076, "chronos_battle": 40.0, "core": 37.6471, "core_battle": 30.9677, "core_boss": 28.2353, "title": 41.7391, "station": 51.8919, "event": 60.0, "story": 50.5263};
 const MODES = {
   title:   { pad: 1, bass: .8, arp: .55, lead: .9, drums: .5, perc: .3, boss: 0, tempo: 1, cut: 5200 },
   explore: { pad: 1, bass: .7, arp: .45, lead: .8, drums: 0, perc: .3, boss: 0, tempo: .82, cut: 3800 },
@@ -531,6 +531,7 @@ const AudioSys = {
     const codeOn = () => { if (S && S.fileOn){ S.fileOn = false; S.next = Math.max(S.next, this.ctx.currentTime + .05); S.bus.gain.cancelScheduledValues(this.ctx.currentTime); S.bus.gain.setTargetAtTime(1, this.ctx.currentTime, .4); } };
     if (!name || !BGM.has(name)){ BGM.stop(.8); codeOn(); return; }
     if (!BGM.bufs[name]) codeOn(); // not downloaded yet: the code music fills in until it is
+    if (S.mode === 'explore') BGM.prefetch([S.theme + '_battle']); // ready before the next fight starts
     BGM.play(name, { fadeIn: .9, fadeOut: .9,
       onStart: () => { if (this.song !== S || this.fileFor(S.theme, S.mode) !== name) return; S.fileOn = true; const t = this.ctx.currentTime; S.bus.gain.cancelScheduledValues(t); S.bus.gain.setTargetAtTime(0, t, .3); },
       onFail: () => { if (this.song === S) codeOn(); } });
