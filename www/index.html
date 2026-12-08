@@ -286,6 +286,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 </div>
 
 <script src="vendor/three.min.js"></script>
+<script src="js/bgm.js"></script>
 <script>
 (() => {
 /* Title art & motion: local media/ copy first, online copy second, drawn title if both fail. */
@@ -415,6 +416,10 @@ const THEMES = {
   story:   { root: 60, scale: 'major', bpm: 76, prog: [0, 4, 5, 3, 0, 4, 3, 0], lead: 'flute', arp: 'bell', drums: '', perc: '', seed: 7,
     mel: 'E5 - G5 - C6 - B5 A5 | G5 - - - D5 - E5 - | C5 - E5 - A5 - G5 E5 | F5 - E5 - D5 - - - | E5 - G5 - C6 - D6 - | B5 - G5 - D5 - G5 - | A5 - C6 - E6 - D6 C6 | C6 - - - - - - .' },
 };
+/* Orchestral recordings (js/bgm.js): file name -> loop length in seconds. Each place has a calm version
+   (explore) and a battle version; boss fights use the battle version, the final boss its own.
+   The code music plays until a file is ready, and for anything without a file. */
+const BGM_FILES = {};
 const MODES = {
   title:   { pad: 1, bass: .8, arp: .55, lead: .9, drums: .5, perc: .3, boss: 0, tempo: 1, cut: 5200 },
   explore: { pad: 1, bass: .7, arp: .45, lead: .8, drums: 0, perc: .3, boss: 0, tempo: .82, cut: 3800 },
@@ -472,6 +477,7 @@ const AudioSys = {
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     this.noise = buf;
     this.timer = setInterval(() => this.tick(), 25);
+    if (window.BGM){ BGM.init(c, this.musicFilter, BGM_FILES, 'media/music/'); BGM.prefetch(['title']); }
     if (this.pending){ const p = this.pending; this.pending = null; this.play(p.name, p.onEnd); }
   },
   setMusic(v){ this.musicVol = v; store.set('star-musicvol', v); this.applyMusicGain(); },
@@ -510,14 +516,33 @@ const AudioSys = {
     this.delay.delayTime.setTargetAtTime(60 / th.bpm * .75, now, .1);
     this.song = { theme, th, mode, bus, layers, step: 0, next: now + .1 };
     this.applyMusicGain();
+    this.syncFile();
+  },
+  /* which recording fits a theme + mode (null = keep the code music) */
+  fileFor(theme, mode){
+    if (theme === 'story') return this.shards >= 5 ? 'story' : null; // the song comes back note by note until then
+    if (mode === 'battle') return theme + '_battle';
+    if (mode === 'boss') return theme === 'core' ? 'core_boss' : theme + '_battle';
+    return theme;
+  },
+  syncFile(){
+    if (!window.BGM) return;
+    const S = this.song, name = S ? this.fileFor(S.theme, S.mode) : null;
+    const codeOn = () => { if (S && S.fileOn){ S.fileOn = false; S.next = Math.max(S.next, this.ctx.currentTime + .05); S.bus.gain.cancelScheduledValues(this.ctx.currentTime); S.bus.gain.setTargetAtTime(1, this.ctx.currentTime, .4); } };
+    if (!name || !BGM.has(name)){ BGM.stop(.8); codeOn(); return; }
+    if (!BGM.bufs[name]) codeOn(); // not downloaded yet: the code music fills in until it is
+    BGM.play(name, { fadeIn: .9, fadeOut: .9,
+      onStart: () => { if (this.song !== S || this.fileFor(S.theme, S.mode) !== name) return; S.fileOn = true; const t = this.ctx.currentTime; S.bus.gain.cancelScheduledValues(t); S.bus.gain.setTargetAtTime(0, t, .3); },
+      onFail: () => { if (this.song === S) codeOn(); } });
   },
   setMode(mode){
     const S = this.song; if (!S || S.mode === mode) return; S.mode = mode;
     const t = this.ctx.currentTime; LAYERS.forEach(l => S.layers[l].gain.setTargetAtTime(MODES[mode][l], t, .7));
     this.applyMusicGain();
+    this.syncFile();
   },
   fadeOut(S, tau){ const t = this.ctx.currentTime; S.dead = true; S.bus.gain.cancelScheduledValues(t); S.bus.gain.setTargetAtTime(0, t, tau * .35); setTimeout(() => { try { S.bus.disconnect(); } catch(e){} }, tau * 3000 + 500); },
-  stop(){ if (this.song && this.ctx){ this.fadeOut(this.song, .6); this.song = null; } },
+  stop(){ if (window.BGM) BGM.stop(.6); if (this.song && this.ctx){ this.fadeOut(this.song, .6); this.song = null; } },
   duck(on){ this.calm(on); },
   calm(on){ this.calmOn = !!on; const S = this.song; if (S && this.ctx){ const t = this.ctx.currentTime, M = MODES[S.mode];
     ['drums', 'perc', 'boss'].forEach(l => S.layers[l].gain.setTargetAtTime(on ? 0 : M[l], t, .5));
@@ -528,7 +553,7 @@ const AudioSys = {
     while (S.next < c.currentTime + .12){
       const M = MODES[S.mode], stepDur = 60 / (S.th.bpm * M.tempo) / 4;
       if (S.next < c.currentTime - .2) S.next = c.currentTime + .02;   // after a stall, re-sync instead of bursting
-      this.schedule(S, S.step, S.next, stepDur);
+      if (!S.fileOn) this.schedule(S, S.step, S.next, stepDur); // a recording is playing: keep time, no notes
       S.step++; S.next += stepDur;
     }
   },
@@ -616,7 +641,7 @@ const AudioSys = {
   },
   /* short fanfare after a mission, then the caller's onEnd (usually back to the map music) */
   stinger(win, onEnd){
-    const c = this.ctx, t = c.currentTime + .05; if (this.song) this.fadeOut(this.song, .4); this.song = null;
+    const c = this.ctx, t = c.currentTime + .05; if (this.song) this.fadeOut(this.song, .4); this.song = null; if (window.BGM) BGM.stop(.4);
     const out = c.createGain(); out.gain.value = 1; out.connect(this.musicFilter); const vs = c.createGain(); vs.gain.value = .4; out.connect(vs); vs.connect(this.verb);
     const th = THEMES[this.sector] || THEMES.belt, r = th.root + 12;
     const notes = win ? [[0, 0, .14], [4, .14, .14], [7, .28, .14], [12, .42, .9]] : [[7, 0, .3], [3, .3, .3], [0, .6, 1.1]];
