@@ -47,7 +47,7 @@ button{font-family:inherit; color:inherit; cursor:pointer; border:none; backgrou
 .btn.orange{background:linear-gradient(180deg,#FFC380,#FF8A3C); box-shadow:0 0 0 2px rgba(255,255,255,.15) inset, 0 6px 18px rgba(255,138,60,.35)}
 .btn.ghost{background:rgba(255,255,255,.06); color:var(--ink); box-shadow:0 0 0 1.5px var(--line) inset}
 .btn.violet{background:linear-gradient(180deg,#D4C6FF,#8E72F0)}
-.btn.small{min-height:40px; font-size:15px; padding:0 14px; border-radius:11px}
+.btn.small{min-height:50px; font-size:16px; padding:0 14px; border-radius:11px}
 .btn[disabled]{filter:grayscale(1) brightness(.6); pointer-events:none}
 .hdr{font-family:Orbitron, system-ui, sans-serif; font-weight:900; letter-spacing:1.5px}
 svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
@@ -63,15 +63,15 @@ svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2
 #hudShift{margin-left:auto}
 #hudShift.warn{box-shadow:0 0 0 1.5px var(--orange) inset; color:var(--orange)}
 #mapBar{position:absolute; left:10px; right:10px; bottom:12px; display:flex; gap:8px; z-index:5}
-#mapBar .btn{flex:1; padding:0 6px; font-size:14px; min-height:54px; flex-direction:column; gap:2px}
-#mapBar .btn svg{width:22px; height:22px}
+#mapBar .btn{flex:1; padding:0 4px; font-size:15px; min-height:64px; flex-direction:column; gap:2px}
+#mapBar .btn svg{width:24px; height:24px}
 
 /* battle buttons */
 #bBtns{position:absolute; left:0; right:0; bottom:16px; height:0; z-index:6; pointer-events:none}
 .roundBtn{position:absolute; width:72px; height:72px; border-radius:50%; pointer-events:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; font-size:11px; letter-spacing:.5px; background:rgba(14,21,48,.75); box-shadow:0 0 0 2px var(--line) inset}
 #btnOD{right:16px; bottom:0} #btnBomb{right:100px; bottom:0}
 #btnOD.ready{box-shadow:0 0 0 3px var(--gold) inset, 0 0 24px rgba(255,201,58,.6); color:var(--gold); animation:pulse 1s infinite}
-#btnPause{position:fixed; right:12px; top:calc(50px + env(safe-area-inset-top,0px)); height:44px; padding:0 14px 0 10px; gap:6px; border-radius:12px; background:rgba(14,21,48,.8); box-shadow:0 0 0 2px #FF8A3C inset; color:var(--ink); font-weight:800; font-size:14px; pointer-events:auto; display:flex; align-items:center; justify-content:center}
+#btnPause{position:fixed; right:12px; top:calc(50px + env(safe-area-inset-top,0px)); height:60px; min-width:96px; padding:0 16px 0 12px; gap:6px; border-radius:14px; background:rgba(14,21,48,.8); box-shadow:0 0 0 2px #FF8A3C inset; color:var(--ink); font-weight:800; font-size:18px; pointer-events:auto; display:flex; align-items:center; justify-content:center}
 #mapBar #mbMenu{box-shadow:0 0 0 2px #FF8A3C inset; color:#FFC380}
 .quick{display:flex; gap:8px}.quick .btn{flex:1; min-height:50px}
 @keyframes pulse{50%{transform:scale(1.06)}}
@@ -98,7 +98,7 @@ svg.ic{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2
 #dlgName{font-family:Orbitron, system-ui, sans-serif; font-size:14px; letter-spacing:1px; margin-bottom:6px}
 #dlgText{font-family:Lexend, system-ui, sans-serif; font-size:19px; line-height:1.45; min-height:80px}
 #dlgNext{position:absolute; right:16px; bottom:10px; font-size:12px; color:var(--muted); animation:bob 1s infinite}
-#dlgSkip{position:absolute; right:12px; top:-44px; pointer-events:auto}
+#dlgSkip{position:absolute; right:12px; top:-60px; pointer-events:auto; min-height:50px; min-width:84px; font-size:18px}
 @keyframes bob{50%{transform:translateY(-3px)}}
 #dlg.narr #dlgFace{display:none}
 #dlg.narr #dlgText{font-style:italic; color:#C9D6FF}
@@ -204,7 +204,8 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 .tInfo b{color:var(--gold)}
 
 #toast{position:absolute; left:50%; top:92px; transform:translateX(-50%); z-index:40; max-width:500px; padding:10px 16px; border-radius:14px; background:rgba(14,21,48,.95); box-shadow:0 0 0 1.5px var(--cyan) inset; font-size:15px; font-weight:700; text-align:center; pointer-events:none; transition:opacity .3s}
-#nodeInfo{position:absolute; left:10px; right:10px; bottom:80px; z-index:7}
+#nodeInfo{position:absolute; left:10px; right:10px; bottom:90px; z-index:7}
+#nodeInfo .btn{min-height:62px; font-size:20px; padding:0 22px}
 #nodeInfo .card{padding:16px}
 .nodeType{font-family:Orbitron, system-ui, sans-serif; font-size:20px}
 
@@ -3447,7 +3448,7 @@ function drawMap(dt){
     if (isC){ g.strokeStyle = '#5CE1A0'; g.lineWidth = 3; g.beginPath(); g.moveTo(n.x + r * .45, n.y + r * .55); g.lineTo(n.x + r * .65, n.y + r * .78); g.lineTo(n.x + r * 1.0, n.y + r * .3); g.stroke(); }
   }
   // the Comet on the current node
-  const at = P.map.cur ? nodeById(P.map.cur) : { x: 270, y: 930 };
+  const at = P.map.cur ? nodeById(P.map.cur) : { x: 270, y: 846 }; // start spot sits above the bottom buttons
   drawShip(g, at.x, at.y + (P.map.cur ? 0 : 0) - 4 + Math.sin(TT * 2) * 4, 34, TT, { weapon: P.weapon });
 }
 function drawNodeIcon(type, x, y, r, c){
