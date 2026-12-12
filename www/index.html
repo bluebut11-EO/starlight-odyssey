@@ -2032,7 +2032,7 @@ const STR = {
     questions: 'Questions', enemies: 'Enemies destroyed', xpEarned: 'XP earned', scrap: 'Scrap', rested: 'RESTED ×1.5', powerUsed: 'Power-ups used: {list}', levelUp: 'LEVEL UP! → LV {n}', spGain: '+{n} skill point(s). Spend them in Ship → Skills.',
     newCrew: 'NEW CREW MEMBER', perk: 'Perk:', freeHintOn: '<b>Free hint</b> once per mission on {subj} questions.', codexWhole: 'THE CODEX IS WHOLE', codexWholeSub: 'You restored all seven Lumen Shards. Earth remembers everything!', captain: 'Captain Hajun Park', knowledgeRank: 'Knowledge rank', patrolLoop: 'A new <b>Patrol Loop</b> begins: the same sectors with tougher Null forces and new questions. Keep learning, Captain!',
     sectorN: 'SECTOR {n}', focusSubj: 'Focus subject:', allSubjects: 'All subjects', otherSubj: '(other subjects appear too).', guardian: 'Guardian:', patrolN: 'PATROL LOOP {n}', focusUp: 'FOCUS', allSubjUp: 'ALL SUBJECTS', depth: 'DEPTH {n}/6',
-    station: 'SPACE STATION', repair: 'Repair', armory: 'Armory', skills: 'Skills', academy: 'Academy', hull: 'Hull', freePatchN: 'Station Repair Crew', freePatchD: 'Free patch: restores 50% hull.', free: 'Free', overhaulN: 'Full Overhaul', overhaulD: 'Restore hull to 100%.', hintModN: 'Hint Module', hintModD: '+1 hint charge for your next mission. (Bonus: {n})', bombN: 'Nova Burst Charge', bombD: '+1 screen-clearing bomb for your next mission. (Bonus: {n})', scrapCost: '{n} scrap', buy: 'Buy {n}', equipped: 'EQUIPPED', equip: 'Equip', max: 'MAX', upgrade: 'Upgrade',
+    station: 'SPACE STATION', frameN: 'Ship frame', frameD: 'A bigger ship: +20 max hull and a wider pickup reach. Enemy shots still need to hit the cockpit.', frameUp: 'The Comet got bigger!', repair: 'Repair', armory: 'Armory', skills: 'Skills', academy: 'Academy', hull: 'Hull', freePatchN: 'Station Repair Crew', freePatchD: 'Free patch: restores 50% hull.', free: 'Free', overhaulN: 'Full Overhaul', overhaulD: 'Restore hull to 100%.', hintModN: 'Hint Module', hintModD: '+1 hint charge for your next mission. (Bonus: {n})', bombN: 'Nova Burst Charge', bombD: '+1 screen-clearing bomb for your next mission. (Bonus: {n})', scrapCost: '{n} scrap', buy: 'Buy {n}', equipped: 'EQUIPPED', equip: 'Equip', max: 'MAX', upgrade: 'Upgrade',
     academyUsed: 'You already used this terminal. Come back at the next station!', academyInfo: 'Answer 3 questions. Each correct answer earns <b style="color:#FFC93A">25 scrap</b> and XP. Quick and correct answers earn more XP.', academyStart: 'Start Academy Drill', academyResult: 'Academy drill: <b>{n}/3</b> correct · +{s} scrap', undock: 'Undock',
     zaraDisc: 'Ambassador Zara negotiated a 15% crew discount here.', stationLines: ['Welcome, Cadet! Repairs, weapons, and a study terminal — all under one roof.', 'The station crew waves as the Comet docks.', 'NOVA: "Remember to spend your skill points!"'],
     skillPts: 'Skill points: <b style="color:#FFC93A">{n}</b> — earn more by leveling up. Each skill has 3 ranks.',
@@ -2072,7 +2072,7 @@ const STR = {
     questions: '문제', enemies: '격추한 적', xpEarned: '획득 XP', scrap: '고철', rested: '휴식 ×1.5', powerUsed: '사용한 강화: {list}', levelUp: '레벨 업! → LV {n}', spGain: '스킬 포인트 +{n}. 함선 → 스킬에서 쓰세요.',
     newCrew: '새 승무원', perk: '특기:', freeHintOn: '미션마다 한 번 {subj} 문제 <b>무료 힌트</b>.', codexWhole: '코덱스 복원 완료', codexWholeSub: '일곱 루멘 조각을 모두 되찾았어요. 지구가 모든 것을 기억해요!', captain: '박하준 선장', knowledgeRank: '지식 등급', patrolLoop: '새 <b>순찰 루프</b> 시작: 같은 섹터지만 더 강한 널과 새로운 문제가 기다려요. 계속 배워요, 선장!',
     sectorN: '섹터 {n}', focusSubj: '중점 과목:', allSubjects: '전 과목', otherSubj: '(다른 과목도 나와요).', guardian: '수호자:', patrolN: '순찰 루프 {n}', focusUp: '중점', allSubjUp: '전 과목', depth: '깊이 {n}/6',
-    station: '우주 정거장', repair: '수리', armory: '무기고', skills: '스킬', academy: '아카데미', hull: '선체', freePatchN: '정거장 수리반', freePatchD: '무료 수리: 선체 50% 회복.', free: '무료', overhaulN: '완전 정비', overhaulD: '선체 100% 회복.', hintModN: '힌트 모듈', hintModD: '다음 미션 힌트 +1. (보너스: {n})', bombN: '노바 버스트 충전', bombD: '다음 미션 화면 정리 폭탄 +1. (보너스: {n})', scrapCost: '고철 {n}', buy: '구매 {n}', equipped: '장착 중', equip: '장착', max: '최대', upgrade: '강화',
+    station: '우주 정거장', frameN: '기체 크기', frameD: '배가 커져요: 최대 체력 +20, 별을 더 멀리서 주워요. 적 총알은 여전히 조종석에 맞아야 아파요.', frameUp: '코멧호가 커졌어요!', repair: '수리', armory: '무기고', skills: '스킬', academy: '아카데미', hull: '선체', freePatchN: '정거장 수리반', freePatchD: '무료 수리: 선체 50% 회복.', free: '무료', overhaulN: '완전 정비', overhaulD: '선체 100% 회복.', hintModN: '힌트 모듈', hintModD: '다음 미션 힌트 +1. (보너스: {n})', bombN: '노바 버스트 충전', bombD: '다음 미션 화면 정리 폭탄 +1. (보너스: {n})', scrapCost: '고철 {n}', buy: '구매 {n}', equipped: '장착 중', equip: '장착', max: '최대', upgrade: '강화',
     academyUsed: '이 단말기는 이미 썼어요. 다음 정거장에서 다시 와요!', academyInfo: '문제 3개를 풀어요. 정답마다 <b style="color:#FFC93A">고철 25</b>와 XP. 빠르게 맞히면 XP가 더 많아요.', academyStart: '아카데미 훈련 시작', academyResult: '아카데미 훈련: <b>{n}/3</b> 정답 · 고철 +{s}', undock: '출항',
     zaraDisc: '자라 대사가 승무원 15% 할인을 협상했어요.', stationLines: ['어서 와요, 생도! 수리, 무기, 공부 단말기까지 한곳에 있어요.', '코멧호가 도킹하자 정거장 승무원들이 손을 흔들어요.', '노바: "스킬 포인트 쓰는 거 잊지 마요!"'],
     skillPts: '스킬 포인트: <b style="color:#FFC93A">{n}</b> — 레벨 업으로 더 얻어요. 스킬마다 3단계.',
@@ -2548,12 +2548,17 @@ function drawCache(g, x, y, t, color){
   g.restore();
   g.fillStyle = '#FFFFFF'; g.font = '700 11px "Exo 2", sans-serif'; g.textAlign = 'center'; g.fillText('DATA', x, y + 28);
 }
+// collectibles are STARS (gold) and a green cross, so they never look like the round enemy bullets
+function starPts(R, r){ const pts = []; for (let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; pts.push([Math.cos(a) * q, Math.sin(a) * q]); } return pts; }
 function drawScrap(g, x, y, t, big){
-  g.save(); g.translate(x, y); g.rotate(t * 3 + x); const s = big ? 7 : 5;
-  g.fillStyle = '#FFC93A'; poly(g, [[0, -s], [s * .8, 0], [0, s], [-s * .8, 0]]); g.fill(); g.fillStyle = '#FFF2B8'; poly(g, [[0, -s], [s * .8, 0], [0, 0]]); g.fill();
-  g.restore(); glow(g, x, y, big ? 14 : 10, '#FFC93A', .5);
+  glow(g, x, y, big ? 22 : 17, '#FFC93A', .45);
+  g.save(); g.translate(x, y); g.rotate(Math.sin(t * 3 + x) * .5); const R = big ? 14 : 11, sc = 1 + Math.sin(t * 8 + x) * .08; g.scale(sc, sc);
+  const pts = starPts(R, R * .48);
+  poly(g, pts); g.fillStyle = '#FFC93A'; g.fill(); g.lineJoin = 'round'; g.lineWidth = 2; g.strokeStyle = '#7A4A00'; g.stroke();
+  poly(g, starPts(R * .55, R * .26)); g.fillStyle = '#FFF2B8'; g.fill();
+  g.restore();
 }
-function drawHeart(g, x, y, t){ glow(g, x, y, 16, '#7CE38B', .7); g.save(); g.translate(x, y); g.fillStyle = '#7CE38B'; g.fillRect(-6, -2, 12, 4); g.fillRect(-2, -6, 4, 12); g.restore(); }
+function drawHeart(g, x, y, t){ glow(g, x, y, 18, '#7CE38B', .7); g.save(); g.translate(x, y); rr(g, -9, -3.5, 18, 7, 2); g.fillStyle = '#7CE38B'; g.fill(); rr(g, -3.5, -9, 7, 18, 2); g.fill(); g.strokeStyle = '#FFFFFF'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-9, -3.5); g.lineTo(-3.5, -3.5); g.lineTo(-3.5, -9); g.lineTo(3.5, -9); g.lineTo(3.5, -3.5); g.lineTo(9, -3.5); g.lineTo(9, 3.5); g.lineTo(3.5, 3.5); g.lineTo(3.5, 9); g.lineTo(-3.5, 9); g.lineTo(-3.5, 3.5); g.lineTo(-9, 3.5); g.closePath(); g.stroke(); g.restore(); }
 
 /* ---------- backgrounds ---------- */
 const STARS = Array.from({ length: 3 }, (_, L) => Array.from({ length: 70 + L * 30 }, (_, i) => ({ x: hash2(i, L, 1), y: hash2(i, L, 2), s: hash2(i, L, 3) })));
@@ -3050,7 +3055,7 @@ const Battle = {
       if (dd < m.magnet){ u.vx += dx / dd * 1600 * dt; u.vy += dy / dd * 1600 * dt; u.vx *= .9; u.vy *= .9; }
       else { u.vy += 120 * dt; u.vx *= .98; if (u.vy > 140) u.vy = 140; }
       u.x += u.vx * dt; u.y += u.vy * dt;
-      if (dd < 26){ u.done = true; if (u.kind === 'scrap'){ B.scrap += u.v; AudioSys.sfx('pickup'); } else { p.hp = Math.min(p.max, p.hp + p.max * .15); AudioSys.sfx('heal'); this.text(p.x, p.y - 40, '+HULL', '#7CE38B'); } }
+      if (dd < 26 + ((B.cfg.frame || 1) - 1) * 5){ u.done = true; if (u.kind === 'scrap'){ B.scrap += u.v; AudioSys.sfx('pickup'); } else { p.hp = Math.min(p.max, p.hp + p.max * .15); AudioSys.sfx('heal'); this.text(p.x, p.y - 40, '+HULL', '#7CE38B'); } }
       if (u.y > H + 30) u.done = true;
     }
     B.pickups = B.pickups.filter(u => !u.done);
@@ -3114,7 +3119,7 @@ const Battle = {
     const p = B.p;
     for (let i = 0; i < B.m.drones; i++){ const s = i % 2 ? 1 : -1, off = 44 + Math.floor(i / 2) * 26; drawShip(g, p.x + s * off, p.y + 10 + Math.sin(t * 4 + i) * 3, 22, t, { weapon: 'pulse' }); }
     for (let i = 0; i < B.m.orbs; i++){ const a = B.t * 3 + i * TAU / B.m.orbs; glow(g, p.x + Math.cos(a) * 58, p.y + Math.sin(a) * 58, 16, '#5CE1FF', .9); ell(g, p.x + Math.cos(a) * 58, p.y + Math.sin(a) * 58, 5, 5); g.fillStyle = '#FFF'; g.fill(); }
-    if (p.hp > 0 || !B.ended){ { g.save(); if (p.inv > 0) g.globalAlpha = .6 + .4 * Math.cos(t * 12); drawShip(g, p.x, p.y, 50, t, { weapon: B.cfg.weapon, tilt: p.tilt, shield: p.shield, od: B.odOn > 0, thrust: p.tx !== undefined ? 1 : 0 }); g.restore(); }; }
+    if (p.hp > 0 || !B.ended){ { g.save(); if (p.inv > 0) g.globalAlpha = .6 + .4 * Math.cos(t * 12); drawShip(g, p.x, p.y, shipSize(50, B.cfg.frame || 1), t, { weapon: B.cfg.weapon, tilt: p.tilt, shield: p.shield, od: B.odOn > 0, thrust: p.tx !== undefined ? 1 : 0 }); g.restore(); }; }
     // enemy shots
     for (const s of B.eshots){ glow(g, s.x, s.y, s.r * 2.6, s.c, .8); ell(g, s.x, s.y, s.r * .55, s.r * .55); g.fillStyle = '#FFFFFF'; g.fill(); }
     // fx
@@ -3381,7 +3386,10 @@ function saveGame(){ if (!P) return; P.savedAt = Date.now(); store.set(SAVE_KEY,
 function loadGame(){ const p = store.get(SAVE_KEY, null); if (!p || p.v !== 1) return null; return p; }
 const SK = id => (P.skills[id] || 0);
 const xpNeed = lv => 150 + (lv - 1) * 100;
-const maxHull = () => 100 + 15 * SK('d_hull');
+const FRAME_MAX = 5, FRAME_COST = lv => 100 + lv * 60;
+const frameLv = () => (P && P.frame) || 1;
+const shipSize = (base, lv = frameLv()) => base * (1 + (lv - 1) * .14); // bigger frame = bigger ship (hit box stays the same)
+const maxHull = () => 100 + 15 * SK('d_hull') + 20 * (frameLv() - 1);
 const crewMod = k => P.crew.reduce((s, c) => s + (CREW[c].mod[k] || 0), 0);
 const curSector = () => SECTORS[P.sector];
 function computeMods(){
@@ -3449,7 +3457,7 @@ function drawMap(dt){
   }
   // the Comet on the current node
   const at = P.map.cur ? nodeById(P.map.cur) : { x: 270, y: 846 }; // start spot sits above the bottom buttons
-  drawShip(g, at.x, at.y + (P.map.cur ? 0 : 0) - 4 + Math.sin(TT * 2) * 4, 34, TT, { weapon: P.weapon });
+  drawShip(g, at.x, at.y - 4 + Math.sin(TT * 2) * 4, shipSize(34), TT, { weapon: P.weapon });
 }
 function drawNodeIcon(type, x, y, r, c){
   g.save(); g.translate(x, y); g.strokeStyle = c; g.fillStyle = c; g.lineWidth = 2.5; const k = r / 28; g.scale(k, k);
@@ -3807,7 +3815,7 @@ async function runBattle(n){
   P.bonusHints = 0;
   const bombs = 1 + SK('t_bomb') + (P.bonusBombs || 0); P.bonusBombs = 0;
   AudioSys.play(n.type === 'boss' ? (sec.id === 'core' ? 'final' : 'boss') : sec.music);
-  Battle.start({ kind: n.type, sec, secIdx: P.sector + P.loop * 3, depth: n.depth + P.loop * 4, mods, weapon: P.weapon, wlv: P.weapons[P.weapon] || 1, hull: P.hull, maxHull: mh, shield: SK('d_shield') + crewMod('shield'), bombs,
+  Battle.start({ kind: n.type, sec, secIdx: P.sector + P.loop * 3, depth: n.depth + P.loop * 4, mods, weapon: P.weapon, wlv: P.weapons[P.weapon] || 1, frame: frameLv(), hull: P.hull, maxHull: mh, shield: SK('d_shield') + crewMod('shield'), bombs,
     hooks: { onQuestion: battleQuestion, onEnd: r => endBattle(n, r) } });
   if (P.nextCards && P.nextCards.length){
     Battle.paused = true;
@@ -3947,7 +3955,8 @@ function runStation(n){
           <div class="item"><div style="flex:1"><div class="nm">${tr('hintModN')}</div><div class="ds">${tr('hintModD', { n: P.bonusHints })}</div></div><button class="btn small orange" data-act="hint" ${P.scrap >= cost(25) ? '' : 'disabled'}>${tr('scrapCost', { n: cost(25) })}</button></div>
           <div class="item"><div style="flex:1"><div class="nm">${tr('bombN')}</div><div class="ds">${tr('bombD', { n: P.bonusBombs })}</div></div><button class="btn small orange" data-act="bomb" ${P.scrap >= cost(40) ? '' : 'disabled'}>${tr('scrapCost', { n: cost(40) })}</button></div>`;
       } else if (ST.tab === 'armory'){
-        body = Object.entries(WEAPONS).map(([id, w]) => {
+        const fl = frameLv();
+        body = `<div class="item"><div style="width:10px;height:44px;border-radius:5px;background:#5CE1FF"></div><div style="flex:1"><div class="nm">${tr('frameN')} <span class="lv">LV ${fl}</span></div><div class="ds">${tr('frameD')}</div></div><div class="row" style="gap:6px">${fl < FRAME_MAX ? `<button class="btn small orange" data-frame="1" ${P.scrap >= cost(FRAME_COST(fl)) ? '' : 'disabled'}>Lv${fl + 1}: ${cost(FRAME_COST(fl))}</button>` : `<span class="lv">${tr('max')}</span>`}</div></div>` + Object.entries(WEAPONS).map(([id, w]) => {
           const lv = P.weapons[id], owned = !!lv, eq = P.weapon === id;
           const btn = !owned ? `<button class="btn small orange" data-buy="${id}" ${P.scrap >= cost(w.cost) ? '' : 'disabled'}>${tr('buy', { n: cost(w.cost) })}</button>`
             : `${lv < 5 ? `<button class="btn small orange" data-up="${id}" ${P.scrap >= cost(WEAPON_UPGRADE_COST(lv)) ? '' : 'disabled'}>Lv${lv + 1}: ${cost(WEAPON_UPGRADE_COST(lv))}</button>` : `<span class="lv">${tr('max')}</span>`} ${eq ? `<span class="chip" style="background:#5CE1A0">${tr('equipped')}</span>` : `<button class="btn small" data-eq="${id}">${tr('equip')}</button>`}`;
@@ -3970,6 +3979,7 @@ function runStation(n){
       });
       $('panelBody').querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { const id = b.dataset.buy; P.scrap -= cost(WEAPONS[id].cost); P.weapons[id] = 1; P.weapon = id; AudioSys.sfx('unlock'); saveGame(); updateHUD(); render(); });
       $('panelBody').querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const id = b.dataset.up; P.scrap -= cost(WEAPON_UPGRADE_COST(P.weapons[id])); P.weapons[id]++; AudioSys.sfx('powerup'); saveGame(); updateHUD(); render(); });
+      $('panelBody').querySelectorAll('[data-frame]').forEach(b => b.onclick = () => { const fl = frameLv(); P.scrap -= cost(FRAME_COST(fl)); P.frame = fl + 1; P.hull = Math.min(maxHull(), P.hull + 20); AudioSys.sfx('powerup'); toast(tr('frameUp')); saveGame(); updateHUD(); render(); });
       $('panelBody').querySelectorAll('[data-eq]').forEach(b => b.onclick = () => { P.weapon = b.dataset.eq; AudioSys.sfx('select'); saveGame(); render(); });
       bindSkillButtons(render);
       $('stLeave').onclick = async () => { show('panel', false); AudioSys.sfx('confirm'); P.map.cleared.push(n.id); P.map.cur = n.id; saveGame(); await backToMap(); res(); };
@@ -4339,7 +4349,7 @@ window.__star = {
   answer(right = true){ if (!QS || QS.answered) return false; const b = [...$('qChoices').children].find(x => right ? x.dataset.v === QS.Q.answer : x.dataset.v !== QS.Q.answer); b && b.click(); return true; },
   launch(type){ const av = availableNodes(); const n = (type && av.find(x => x.type === type)) || av[0]; if (!n) return null; selectNode(n); launchNode(n); return n.type; },
   available(){ return P && P.map ? availableNodes().map(n => n.type) : []; },
-  startNew, continueGame, goTitle, genMap, ask, reportPanel, codexPanel, shipPanel, crewPanel, settingsPanel, shiftComplete,
+  startNew, continueGame, goTitle, runStation, genMap, ask, reportPanel, codexPanel, shipPanel, crewPanel, settingsPanel, shiftComplete,
   setShiftUsed(ms){ if (SESSION) SESSION.activeMs = ms; },
   icon(c, mask){ const x = c.getContext('2d'), N = c.width, k = N / 512; x.save(); x.scale(k, k);
     const gr = x.createRadialGradient(256, 200, 20, 256, 256, 380); gr.addColorStop(0, '#24306A'); gr.addColorStop(1, '#060A1A'); x.fillStyle = gr; x.fillRect(0, 0, 512, 512);
