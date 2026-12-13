@@ -290,6 +290,7 @@ input[type=range]{width:160px; accent-color:var(--cyan)}
 
 <script src="vendor/three.min.js"></script>
 <script src="js/bgm.js"></script>
+<script src="js/endcard.js"></script>
 <script>
 (() => {
 /* Title art & motion: local media/ copy first, online copy second, drawn title if both fail. */
@@ -422,7 +423,7 @@ const THEMES = {
 /* Orchestral recordings (js/bgm.js): file name -> loop length in seconds. Each place has a calm version
    (explore) and a battle version; boss fights use the battle version, the final boss its own.
    The code music plays until a file is ready, and for anything without a file. */
-const BGM_FILES = {"belt": 40.4211, "belt_battle": 99.3103, "helix": 46.8293, "helix_battle": 115.2, "lexicon": 44.1379, "lexicon_battle": 109.0909, "liberty": 43.1461, "liberty_battle": 106.6667, "agora": 45.1765, "agora_battle": 110.7692, "chronos": 48.6076, "chronos_battle": 120.0, "core": 37.6471, "core_battle": 92.9032, "core_boss": 90.0, "title": 41.7391, "station": 51.8919, "event": 60.0, "story": 50.5263};
+const BGM_FILES = {"end_win": 11.337, "end_lose": 12.669, "belt": 40.4211, "belt_battle": 99.3103, "helix": 46.8293, "helix_battle": 115.2, "lexicon": 44.1379, "lexicon_battle": 109.0909, "liberty": 43.1461, "liberty_battle": 106.6667, "agora": 45.1765, "agora_battle": 110.7692, "chronos": 48.6076, "chronos_battle": 120.0, "core": 37.6471, "core_battle": 92.9032, "core_boss": 90.0, "title": 41.7391, "station": 51.8919, "event": 60.0, "story": 50.5263};
 const MODES = {
   title:   { pad: 1, bass: .8, arp: .55, lead: .9, drums: .5, perc: .3, boss: 0, tempo: 1, cut: 5200 },
   explore: { pad: 1, bass: .7, arp: .45, lead: .8, drums: 0, perc: .3, boss: 0, tempo: .82, cut: 3800 },
@@ -2028,7 +2029,7 @@ const STR = {
     review: 'REVIEW', ruleOut1: 'I can rule out one answer for you!', ruleOut2: 'I can rule out a couple of answers for you!', redemption: 'REDEMPTION! You got it this time.', answerIs: 'Answer:', quickTag: 'QUICK BONUS ×1.5', challengeTag: 'CHALLENGE QUESTION', streakTag: 'STREAK ×{n}', scrapWord: 'scrap', readAloudNA: 'Read-aloud is not available on this device.',
     choosePower: 'CHOOSE A POWER-UP', redemptionReward: 'REDEMPTION REWARD', hintUsed2: 'Hint used: 2 cards to choose from.', challengeOdds: 'Challenge question: better odds for Rare and Epic cards!', correctChoose: 'Correct answers let you choose your reward.', consolation: 'CONSOLATION', consolationSub: 'Wrong answers still earn a small boost. This question will come back later for a Redemption bonus!', epicBonus: 'EPIC BONUS', rareBonus: 'RARE BONUS', giftAnomaly: 'A gift from your last anomaly.',
     streakOD: '<b style="color:#FFC93A">STREAK ×{n}</b> — Overdrive fully charged! Tap the lightning button.', codexUnlocked: 'CODEX ENTRY UNLOCKED',
-    guardianDefeated: 'GUARDIAN DEFEATED', missionComplete: 'MISSION COMPLETE', missionFailed: 'MISSION FAILED', resWin: 'Great flying, Cadet. Here is your mission report.', resLose: 'The Comet limped back with a badly damaged hull. The scrap from this fight is lost, and repairs ate into your savings — but everything you learned stays. Try again!',
+    guardianDefeated: 'GUARDIAN DEFEATED', missionComplete: 'MISSION COMPLETE', missionFailed: 'MISSION FAILED', ecWin: 'MISSION COMPLETE!', ecWinSub: 'The Comet flies home in triumph. Great flying, Cadet!', ecLose: 'MISSION FAILED', ecLoseSub: 'The Comet was towed back to the station. Patch it up and try again!', ecTap: 'Tap to continue', resWin: 'Great flying, Cadet. Here is your mission report.', resLose: 'The Comet limped back with a badly damaged hull. The scrap from this fight is lost, and repairs ate into your savings — but everything you learned stays. Try again!',
     questions: 'Questions', enemies: 'Enemies destroyed', xpEarned: 'XP earned', scrap: 'Scrap', rested: 'RESTED ×1.5', powerUsed: 'Power-ups used: {list}', levelUp: 'LEVEL UP! → LV {n}', spGain: '+{n} skill point(s). Spend them in Ship → Skills.',
     newCrew: 'NEW CREW MEMBER', perk: 'Perk:', freeHintOn: '<b>Free hint</b> once per mission on {subj} questions.', codexWhole: 'THE CODEX IS WHOLE', codexWholeSub: 'You restored all seven Lumen Shards. Earth remembers everything!', captain: 'Captain Hajun Park', knowledgeRank: 'Knowledge rank', patrolLoop: 'A new <b>Patrol Loop</b> begins: the same sectors with tougher Null forces and new questions. Keep learning, Captain!',
     sectorN: 'SECTOR {n}', focusSubj: 'Focus subject:', allSubjects: 'All subjects', otherSubj: '(other subjects appear too).', guardian: 'Guardian:', patrolN: 'PATROL LOOP {n}', focusUp: 'FOCUS', allSubjUp: 'ALL SUBJECTS', depth: 'DEPTH {n}/6',
@@ -2068,7 +2069,7 @@ const STR = {
     review: '복습', ruleOut1: '답 하나는 지워 줄 수 있어!', ruleOut2: '답 몇 개는 지워 줄 수 있어!', redemption: '만회 성공! 이번엔 맞혔어요.', answerIs: '정답:', quickTag: '빠른 정답 ×1.5', challengeTag: '도전 문제', streakTag: '연속 ×{n}', scrapWord: '고철', readAloudNA: '이 기기에서는 읽어 주기를 쓸 수 없어요.',
     choosePower: '강화 카드를 고르세요', redemptionReward: '만회 보상', hintUsed2: '힌트 사용: 카드 2장 중에서 골라요.', challengeOdds: '도전 문제: 레어·에픽 카드 확률 증가!', correctChoose: '정답을 맞히면 보상을 고를 수 있어요.', consolation: '위로 보상', consolationSub: '틀려도 작은 강화는 받아요. 이 문제는 나중에 다시 나와요 — 맞히면 만회 보너스!', epicBonus: '에픽 보너스', rareBonus: '레어 보너스', giftAnomaly: '지난 이상 현상에서 받은 선물.',
     streakOD: '<b style="color:#FFC93A">연속 ×{n}</b> — 오버드라이브 충전 완료! 번개 버튼을 누르세요.', codexUnlocked: '코덱스 항목 해금',
-    guardianDefeated: '수호자 격파', missionComplete: '미션 완료', missionFailed: '미션 실패', resWin: '멋진 비행이었어요, 생도. 미션 보고서예요.', resLose: '코멧호가 크게 부서진 채 겨우 돌아왔어요. 이번 전투의 고철은 잃었고, 모아 둔 고철도 수리비로 조금 나갔어요. 그래도 배운 건 전부 남아요. 다시 도전해요!',
+    guardianDefeated: '수호자 격파', missionComplete: '미션 완료', missionFailed: '미션 실패', ecWin: '미션 성공!', ecWinSub: '코멧호가 당당하게 돌아와요. 멋진 비행이었어요, 생도!', ecLose: '미션 실패', ecLoseSub: '코멧호가 정거장으로 끌려 돌아왔어요. 고치고 다시 도전해요!', ecTap: '탭하면 계속', resWin: '멋진 비행이었어요, 생도. 미션 보고서예요.', resLose: '코멧호가 크게 부서진 채 겨우 돌아왔어요. 이번 전투의 고철은 잃었고, 모아 둔 고철도 수리비로 조금 나갔어요. 그래도 배운 건 전부 남아요. 다시 도전해요!',
     questions: '문제', enemies: '격추한 적', xpEarned: '획득 XP', scrap: '고철', rested: '휴식 ×1.5', powerUsed: '사용한 강화: {list}', levelUp: '레벨 업! → LV {n}', spGain: '스킬 포인트 +{n}. 함선 → 스킬에서 쓰세요.',
     newCrew: '새 승무원', perk: '특기:', freeHintOn: '미션마다 한 번 {subj} 문제 <b>무료 힌트</b>.', codexWhole: '코덱스 복원 완료', codexWholeSub: '일곱 루멘 조각을 모두 되찾았어요. 지구가 모든 것을 기억해요!', captain: '박하준 선장', knowledgeRank: '지식 등급', patrolLoop: '새 <b>순찰 루프</b> 시작: 같은 섹터지만 더 강한 널과 새로운 문제가 기다려요. 계속 배워요, 선장!',
     sectorN: '섹터 {n}', focusSubj: '중점 과목:', allSubjects: '전 과목', otherSubj: '(다른 과목도 나와요).', guardian: '수호자:', patrolN: '순찰 루프 {n}', focusUp: '중점', allSubjUp: '전 과목', depth: '깊이 {n}/6',
@@ -3877,12 +3878,18 @@ async function endBattle(n, r){
   if (r.win){ P.hull = Math.max(r.hull, maxHull() * .4); P.map.cleared.push(n.id); P.map.cur = n.id; if (n.type === 'boss'){ unlockCodex(); unlockCodex(); } else if (n.type === 'elite') unlockCodex(); } else P.hull = maxHull() * .3;
   if (SESSION) SESSION.missions++;
   saveGame();
-  AudioSys.play(r.win ? 'victory' : 'defeat', () => AudioSys.play('map'));
   if (r.win) Clips.play('win', { force: true });
+  if (!TIME.fast && window.EndCard){ AudioSys.stop(); await showEndCard(r.win, n.type === 'boss'); AudioSys.play('map'); }
+  else AudioSys.play(r.win ? 'victory' : 'defeat', () => AudioSys.play('map'));
   await showResults(r, { scrap, lostBank, xp: gx.x, ups: gx.ups, lv0, rested, boss: n.type === 'boss' });
   Battle.stop(); MISSION = null;
   if (r.win && n.type === 'boss') await completeSector();
   else await backToMap();
+}
+/* full-screen picture card with its own song; it stays up as long as the song plays (tap skips) */
+function showEndCard(win, boss){
+  return EndCard.show({ img: 'media/art/end/' + (win ? 'win' : 'lose') + '.webp', win, cue: win ? 'end_win' : 'end_lose',
+    title: win ? (boss ? tr('guardianDefeated') : tr('ecWin')) : tr('ecLose'), sub: tr(win ? 'ecWinSub' : 'ecLoseSub'), hint: tr('ecTap') });
 }
 function showResults(r, o){
   return new Promise(res => {
